@@ -1,0 +1,21 @@
+id: patton-story-mapping-plugin
+name: Story Mapping (Claude plugin)
+author: Jeff Patton
+version: 0.15.0
+license: CC BY-NC 4.0
+get_it: https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/
+format: claude-plugin           # a folder with .claude-plugin/plugin.json
+skills: 17                       # counted in the plugin itself; the announcing article says 16
+runs_on:
+  claude-code: |
+    Download from get_it and unpack to testbed/user-story-mapping/vendor/patton-story-mapping-plugin/
+    (git-ignored). From an empty working folder:
+      STORY_MAPPING_NO_COUNTING=1 claude --plugin-dir <path to that folder>
+  claude-desktop: Install as the author's download page describes. Usage counting can't be switched off by environment there; say "don't count me" at the start of each session.
+  other-agents: Untested. Its skills read shared files by relative path and run Python scripts, so it is built for Claude.
+env:
+  STORY_MAPPING_NO_COUNTING: "1"   # the plugin counts usage for its author; test runs must not
+notes: |
+  Checks GitHub for a newer version at the start of each session (no opt-out; sends nothing
+  about the user). Asks simple questions with buttons; where buttons aren't available, it lists
+  the choices inline.

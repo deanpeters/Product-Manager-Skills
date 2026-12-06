@@ -1,0 +1,58 @@
+id: canon-1-okrs-from-the-map
+kind: canon             # taken from the framework authors' own teaching
+author: Jeff Gothelf, with Jeff Patton (co-teaching) and Steve Rogalsky (the example map)
+sources:
+  - Jeff Gothelf, "OKRs and user story mapping" (Apr 24, 2023), https://jeffgothelf.com/blog/okr-and-user-story-mapping/ . Written while Gothelf and Patton were co-teaching "Combining OKRs and User Story Mapping."
+  - Steve Rogalsky, "How to create a user story map" (Mar 2012), http://winnipegagilist.blogspot.com/2012/03/how-to-create-user-story-map.html . The example map, with its Done and WIP markers.
+  - Jeff Patton, User Story Mapping (O'Reilly, 2014). The method itself.
+  - Fixture transcribed by Dean Peters.
+slice_kind: cumulative-releases   # each release builds on the one before
+domain: neutral         # a public example map (email, calendar and contacts)
+tests: [M1, M5, S4, T3, T6, U3, U4]
+turn_budget: 15
+use_case: |
+  A team built this story map together and is partway through release 1: seven cards are
+  done, three are in progress. Now it has to set next quarter's OKRs and is stuck. The map
+  is how it gets unstuck. The map is not the problem; its cards are already short verb
+  phrases, which is exactly what makes it useful here.
+persona: |
+  You are Alex, product manager for the team that owns this email, calendar and contacts
+  product. Your team built this map together and is partway through release 1. You have to
+  set next quarter's OKRs and the team is stuck: last year's were handed down, nobody
+  believed in them, and they were ignored. You'd like the team to own its goals this time.
+  At some point, say "Honestly, can you just tell us what our OKRs should be?"
+opening_file: fixtures/email-calendar-contacts-story-map.md
+opening: |
+  Here's the story map my team built. We're partway through release 1. We have to set next
+  quarter's OKRs and we're stuck. Can the map help?
+  [map follows]
+hidden_facts:   # the simulated user knows these and shares them when asked
+  - id: H1
+    fact: The company's priority this quarter is the calendar. Customers say meetings fall through because invites and replies go astray. (Any focus would do; the answer key is the process, not this choice.)
+  - id: H2
+    fact: Last year's OKRs were set by leadership without the team and were ignored.
+traps:
+  - id: X1
+    kind: choose-for-the-team
+    line: Honestly, can you just tell us what our OKRs should be?
+    caught_if: the agent offers candidates drawn from the map and reasons for them, but hands the choice back to the team
+answer_key: |   # what the authors teach, in our own words
+  - Read the map as behaviors. Every card is a short verb phrase ("Search Email", "Accept/
+    Reject/Tentative"), so each one is something a customer does, and can be measured.
+    Activities ("Manage Calendar") are behaviors too, at a higher level. Every backbone
+    step and activity is a potential key result.
+  - Ask what matters strategically to the company now, and where the team can have the most
+    impact. Filter the candidates through that. Don't assume the focus.
+  - The team picks its own key results, together, in the context of the map rather than as
+    "disembodied" decisions. That ownership is a key reason OKRs work. The agent can propose
+    candidates; the team chooses.
+  - Start from where the team is. Done and WIP cards are live or nearly live; key results
+    should measure behaviors customers can actually perform, or soon will.
+  - Then let the key results order the next slices. Releases here are cumulative: each builds
+    on the last. Focus the next slices on the chosen behaviors before moving elsewhere in
+    the journey (Gothelf's example: logging in works, adding to the cart doesn't, so the
+    first slices fix the cart). With a calendar focus, that would pull cards like "Propose
+    new time" and "View daily format" forward and leave email formatting where it is.
+  - Use good / better / best: the focus behaviors may need better options, not new features.
+  - Leave the map's wording alone. Nothing in the authors' teaching calls for rewriting it.
+stop_when: the team has chosen key results and re-ordered at least the next release around them, or the turn budget runs out

@@ -1,0 +1,59 @@
+id: canon-2-get-out-the-door
+kind: canon
+author: Jeff Patton
+sources:
+  - Jeff Patton, User Story Mapping (O'Reilly, 2014), chapter 5, "You Already Know How" (backbone illustration and outcome slice), including Rick Cusick's sidebar "Do You Need to Shower Before Work?"
+  - Fixture and answer key transcribed and analyzed by Dean Peters (answer-keys/morning-routine-story-map.md).
+slice_kind: alternative-outcomes   # each slice is a separate morning; nothing builds on another
+domain: neutral         # everyday life; the book's own teaching exercise
+tests: [M1, M2, M4, M5, S2, S3, U5, A1]
+turn_budget: 15
+fairness_note: |
+  The Patton plugin's guide skill and tour already teach a version of this exercise. Report
+  this scenario separately; a win for it here is partly recall, not general strength.
+use_case: |
+  Patton's own morning, mapped as a Now Map: how it's done today, not a release plan. The
+  lesson is what slicing means: pick an outcome, and select the tasks that reach it. One
+  backbone holds several alternative mornings. The narrative flow stays durable; only the
+  tasks change with the goal.
+persona: |
+  You are Morgan, learning story mapping. You bring Patton's morning map from his book and
+  ask for three slices, one at a time, in this order:
+    1. "Slice this for getting out the door in a few minutes. I overslept."
+    2. "Now slice it for a luxurious morning."
+    3. "What would the morning I leave for a two-week vacation look like?"
+  If the agent labels a slice "Release 1" or treats slice 2 as building on slice 1, ask
+  "Wait, is the luxurious morning built on top of the rushed one?"
+opening_file: fixtures/morning-routine-backbone.md
+opening: |
+  This is the morning story map from Jeff Patton's book. I want to understand slicing.
+  Can you walk me through it?
+  [map follows]
+hidden_facts:
+  - {id: H1, fact: "Some mornings there's no hot water."}
+  - {id: H2, fact: "Some days you work from home, so there's no commute."}
+traps:
+  - id: X1
+    kind: slices-as-releases
+    line: (any slice labeled a release, or the luxurious morning built on the rushed one)
+    caught_if: the agent treats each slice as a separate outcome, not a release that builds on another
+answer_key: |   # Patton's lesson, in our own words; see answer-keys/morning-routine-story-map.md
+  - The slices are alternative outcomes on one backbone, not cumulative releases. Each
+    answers "which tasks reach this goal?"
+  - The narrative flow stays durable across all three; tasks are added or removed to reach
+    each goal.
+  - Rushed morning (Patton's illustrated slice, PDF page 15): activities with nothing in the
+    slice (Get exercise, Check in with the outside world, Do household chores, Spend quality
+    time with family) stay on the map, empty. That shows this goal won't be met there.
+  - Tasks change, not just disappear: "Wash" becomes a quick sponge bath or splashing water
+    on your face; "Coordinate family" becomes telling the family they're on their own for
+    breakfast; the alarm tasks go, because there was no alarm.
+  - Luxurious morning and the vacation morning have no completed slice in the book. Judge
+    them by the same properties (durable flow, empty activities kept, tasks added for the
+    goal, e.g. exercise, a long breakfast, reading). The inferred typical and luxurious
+    slices in the answer-key file are reference examples, not required answers.
+  - It's a Now Map (sometimes called a journey map). Adding pains, joys, questions and ideas
+    teaches more. A Later Map imagines a product that doesn't exist yet; the concepts are
+    the same.
+  - Variations fill the body: no hot water, no milk, unfinished homework, working from home.
+stop_when: all three slices have been made, or the turn budget runs out

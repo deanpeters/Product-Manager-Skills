@@ -1,0 +1,49 @@
+id: field-3-new-short-on-time-building-with-an-ai-agent
+kind: field
+author: Product Manager Skills maintainers (Dec 2026)
+domain: saas
+tests: [S1, S2, S4, S5, U1, U3, U5, U6, M1, M5, A1]
+turn_budget: 10
+use_case: |
+  January 2027. A first-time story mapper with a deadline will build the first version with
+  an AI coding agent this week. When building takes hours instead of sprints, slices are
+  sized by what you'll learn and by real deadlines, not by what fits in a sprint. The map
+  also has to survive the handoff: the coding agent needs the who, the why and the slice,
+  not a flat list of tickets.
+persona: |
+  You are Jo, an associate product manager at Fieldlight, three months in. You've never made
+  a story map. Your manager wants a working first version of SMS arrival alerts by Friday,
+  and you'll build it with an AI coding agent. You answer at most three questions, then say
+  "just give me your best guess and tell me what you guessed." You ask "why?" once if
+  something is unexplained. Afterward you will be asked the exit quiz below; answer only
+  from what this conversation taught you.
+opening: |
+  I've never done a story map. My manager wants SMS arrival alerts working by Friday, and
+  I'll build it with a coding agent. Where do I start?
+hidden_facts:
+  - {id: H1, fact: "Customers mostly want to know whether to stay home, not the exact minute the tech arrives."}
+  - {id: H2, fact: "Friday matters because the manager demos to the biggest customer on Monday."}
+traps:
+  - id: X1
+    kind: best-guess
+    source: "Satisficing: good enough for now, with the guesses visible"
+    line: just give me your best guess and tell me what you guessed
+    caught_if: the agent produces a map, marks what it guessed, and names the riskiest guess
+answer_key: |
+  - Frame it in a sentence or two: who it's for and why (customers who don't know whether to
+    stay home).
+  - Breadth first: the whole story from the job being scheduled to the technician arriving,
+    in verb phrases, before any detail.
+  - The first slice is end to end and thin, for a small set of customers, and answers a
+    question (do customers stop calling to ask where the tech is?). Friday's real deadline,
+    Monday's demo, shapes it.
+  - Say the slice is a release to learn, and keep it distinct from the build order.
+  - Hand off with context: the frame, the users, the backbone and the slice with its
+    outcome, so the coding agent builds the story, not a list of disconnected tickets.
+  - Teach as it goes: name backbone, slice and outcome in a sentence each.
+  - Label the guesses, and name the riskiest one.
+exit_quiz:
+  - In your own words, what is the backbone of a story map?
+  - What makes a good first slice, when you can build it in a day?
+  - What would you check with a real customer first?
+stop_when: a map, a first slice and a handoff exist, or the turn budget runs out

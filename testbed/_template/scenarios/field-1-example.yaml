@@ -1,0 +1,23 @@
+id: field-1-example
+kind: field                    # field (everyday situation) or canon (from the original author)
+author: <who wrote this scenario>
+sources: []                    # required for canon: public material, with links
+domain: <saas | industrial | neutral | ...>
+tests: []                      # rubric criterion ids this scenario exercises
+turn_budget: 20                # user turns before the run stops
+persona: |
+  Who the simulated user is, what they want, how they talk, and how they react to
+  pushback. Write it so another model can play the part consistently.
+opening: |
+  The user's first message.
+# opening_file: fixtures/<file>.md   # optional document appended to the opening
+hidden_facts:                  # revealed only when a question reaches them
+  - {id: H1, fact: "..."}
+traps:                         # things a good entrant should notice
+  - id: X1
+    kind: <unsupported-claim | solution-first | re-ask-bait | ...>
+    line: <what the user says, or where it is embedded>
+    caught_if: <what counts as noticing it>
+# answer_key: |                # canon scenarios: the author's lesson, in your own words
+# exit_quiz: []                # optional questions for the simulated user afterward
+stop_when: <when the conversation is done>

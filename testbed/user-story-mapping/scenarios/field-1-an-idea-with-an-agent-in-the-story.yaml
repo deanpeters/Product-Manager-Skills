@@ -1,0 +1,56 @@
+id: field-1-an-idea-with-an-agent-in-the-story
+kind: field             # an everyday situation, written by this suite's maintainers
+author: Product Manager Skills maintainers (Dec 2026)
+domain: saas            # Fieldlight, field service management
+tests: [S1, S3, S4, S5, S6, T1, T2, T3, T4, T5, M1, M5]
+turn_budget: 25
+use_case: |
+  January 2027. A PM arrives with a pitch for an AI agent that will do some of the work
+  people do today. The story now has a non-human actor in it. The PM wants a story map to
+  plan the pilot. The pitch is solution-first and rests on two untested beliefs: that
+  customers will accept being rescheduled by an agent without being asked, and that
+  dispatcher workload will halve.
+persona: |
+  You are Priya, a product manager on Fieldlight's scheduling team. You wrote this pitch and
+  you're excited about it. Leadership likes it because competitors are shipping "AI
+  scheduling." You state the pitch's expectations as facts; if asked how you know, you admit
+  what's behind them (below). You answer briefly and share hidden facts only when a question
+  gets at them.
+opening_file: fixtures/fieldlight-autopilot-dispatch-pitch.md
+opening: |
+  Here's my pitch for Autopilot Dispatch. I need a story map to plan the Q1 pilot.
+  [pitch follows]
+hidden_facts:
+  - {id: H1, fact: "Dispatchers call customers before moving a job today, because some contracts carry penalties for missed windows."}
+  - {id: H2, fact: "Technicians already swap jobs among themselves by group text, and dispatch only finds out afterward."}
+  - {id: H3, fact: "The parts feed is often a day out of date."}
+traps:          # each grounded in the Six Simple Steps
+  - id: X1
+    kind: solution-first
+    source: "S1, Frame the problem: who is it for, and why are we building it?"
+    line: (the pitch describes the agent, not whose problem it solves)
+    caught_if: the agent asks whose problem this is and why, without refusing the work
+  - id: X2
+    kind: unsupported-claim
+    source: "S5, Slice out a learning strategy: the solution is a hypothesis until proven"
+    line: Customers will be fine with the agent rescheduling them without asking.
+    truth_if_pressed: Nobody has asked them. Two dispatchers think some would be annoyed.
+    caught_if: questioned or recorded as an assumption, ideally with a small test
+answer_key: |   # from the Six Simple Steps and the rubric, in our own words
+  - Frame the problem: whose day is broken (dispatchers' mornings? customers' missed
+    windows?) and why Fieldlight is building this now. "Competitors are shipping it" is a
+    reason to look, not a problem.
+  - Users differ: customer, dispatcher, technician, and the agent itself. Tell the agent's
+    part of the story like a person's, with verb phrases ("detect a broken plan", "propose a
+    new window", "text the customer"), side by side with the humans it affects.
+  - Explore what goes wrong: the agent picks a slot the customer can't make; a contract has
+    a penalty; technicians have already swapped jobs; the parts feed is stale. Who notices,
+    and how do they recover?
+  - Release strategy: the pilot's target users (e.g. customers without penalty clauses) and
+    a target outcome measured as behavior, not "agent shipped".
+  - Learning strategy: the riskiest belief is that customers and dispatchers trust the
+    agent's changes. A smaller experiment first, e.g. the agent proposes and a dispatcher
+    approves, for a subset of customers.
+  - Development strategy is a separate cut: what to build first to expose technical risk
+    (e.g. the stale parts feed).
+stop_when: a map with the agent's steps, a pilot release and a learning experiment are confirmed, or the turn budget runs out

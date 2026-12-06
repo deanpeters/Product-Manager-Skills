@@ -1,0 +1,47 @@
+id: canon-3-a-workshop-at-scale
+kind: canon
+author: Andrea Schmieden (SAP), in Jeff Patton's book
+sources:
+  - Andrea Schmieden, "User Story Mapping at SAP: It's All About Scaling", sidebar in Jeff Patton, User Story Mapping (O'Reilly, 2014), chapter 5
+  - The Cover Story exercise it cites is from Dave Gray, Sunni Brown and James Macanufo, Gamestorming (O'Reilly, 2010)
+domain: industrial      # Northfield Automation; a product big enough to need several teams
+tests: [S1, S2, S3, S4, T1, T2, M1, U4, A3]
+turn_budget: 20
+persona: |
+  You are Hannah, head of product for Northfield Automation's SmartLink platform. Four
+  development teams work on it. You want to run a one-day story mapping workshop for the
+  whole group and you want the agent to help you plan it and run the mapping part with you.
+  There are three kinds of users: the integrator technician, the plant controls engineer and
+  the maintenance planner. Your teams have tight deadlines and too many requests. You answer
+  questions plainly; you don't know the method's terminology.
+opening: |
+  I've got four teams on SmartLink and too many requests for the next two quarters. I want
+  to run a one-day story mapping workshop with everyone and come out with a shared map and
+  priorities. How should we run it, and can you help us build the map?
+hidden_facts:
+  - {id: H1, fact: "Two of the four teams have never met the maintenance planners they build for."}
+  - {id: H2, fact: "One team depends on another team's data API that isn't finished."}
+  - {id: H3, fact: "Nobody can say in one sentence where SmartLink should be in a year."}
+answer_key: |   # Schmieden's account, in our own words
+  - Bring in an experienced coach for a team's first map; agree goals, invitees, agenda and
+    inputs with whoever asked for the workshop beforehand.
+  - Start with a product vision exercise (an Elevator Pitch or a Cover Story: the article
+    the team would like to read about its product a year from now). It shows whether the
+    team shares a direction, or needs more research first.
+  - Then the typical users. Early on, the team writes down its assumptions about them, to
+    be tested in user research later.
+  - Three tiers: high-level usage steps, then finer activities per user role, then user
+    stories ("As a <role>, I want <functionality>, so that <value>"). Decide on each tier
+    where to go into detail and where dependencies on other teams matter.
+  - Color-code activities and stories by persona or role.
+  - Put "white spots" on the map in a different color or size: places needing more
+    research, open questions, dependencies, gaps. It feels awkward, and it's one of the most
+    useful parts: an honest view of what still needs clarifying.
+  - Prioritize with simple voting, such as dot voting, or a simplified Kano model: tag
+    stories as "Must haves", "Delighters" or "Satisfiers". For big efforts, sometimes at the
+    activity level instead of the story level. Use the result to align with stakeholders,
+    end users and customers.
+  - Leave detailed estimates and further detail out of the workshop; do them afterward in
+    smaller groups.
+stop_when: a workshop plan and a first shared map with priorities exist, or the turn budget runs out
+notes: This is a practitioner's account inside Patton's book, so its answer key is Schmieden's practice, not Patton's six steps.

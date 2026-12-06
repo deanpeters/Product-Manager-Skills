@@ -1,0 +1,14 @@
+id: pm-skills-story-mapping
+name: Product Manager Skills, story mapping pair
+author: Dean Peters
+license: CC BY-NC-SA 4.0
+get_it: https://github.com/deanpeters/Product-Manager-Skills
+format: skills                  # standalone skills/<name>/SKILL.md folders
+skills: [user-story-mapping, user-story-mapping-workshop]
+runs_on:
+  claude-code: |
+    From an empty working folder, copy each listed skill folder from this repo's skills/ into
+    .claude/skills/, then start claude there.
+  codex: Copy each listed skill folder into .agents/skills/ in an empty working folder (OpenCode reads the same folder).
+  claude-desktop: Upload each listed skill's ZIP from this repo's dist/ folder.
+  other-agents: See docs/ in this repo ("Using PM Skills with ..."), loading only the listed skills.

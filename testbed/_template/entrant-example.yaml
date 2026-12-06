@@ -1,0 +1,15 @@
+id: <short-id>
+name: <display name>
+author: <who made it>
+version: <version, if any>
+license: <license>
+get_it: <public link>
+format: <claude-plugin | skills | prompt | ...>
+skills: []                     # which skills or commands are in scope
+runs_on:                       # how to load it, per agent; say "untested" where unknown
+  claude-code: <steps>
+  codex: <steps>
+  other-agents: <steps or untested>
+env: {}                        # settings every run needs (e.g. switch off usage counting)
+notes: |
+  Anything a runner should know: network calls, files it writes, tools it expects.

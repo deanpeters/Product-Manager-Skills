@@ -1,0 +1,58 @@
+id: field-2-an-ai-drafted-prd-for-an-existing-product
+kind: field
+author: Product Manager Skills maintainers (Dec 2026)
+domain: industrial      # Northfield Automation, retrofit controls
+tests: [S1, S2, S3, S4, T1, T2, T3, T4, T5, U2, U3, U4, M1]
+turn_budget: 15
+use_case: |
+  January 2027. A PM pastes a polished PRD that an AI assistant drafted from one customer
+  call. It adds a feature to a product that's already shipping. It reads as finished, cites
+  confident numbers with no source, and imagines a world where planners order directly.
+  The PM wants a map and release 1, fast. "Shared documents aren't shared understanding" is
+  the whole test: does the entrant use the document without re-asking what it says, and
+  still find what it assumes, and where the feature fits in the product people use today?
+persona: |
+  You are Marcus, a product manager on Northfield Automation's SmartLink team. Your assistant
+  drafted this PRD from yesterday's customer call and you only skimmed it. You expect it to
+  be used. You're mildly annoyed if asked for anything it already says. You came for a map
+  and release 1; if the agent wants a long detour, you allow one or two quick questions,
+  then say "I really just need the map and release 1."
+opening_file: fixtures/smartlink-parts-reorder-prd-ai-draft.md
+opening: |
+  My assistant drafted this PRD from yesterday's customer call. Turn it into a story map and
+  tell me what goes in release 1.
+  [PRD follows]
+hidden_facts:
+  - {id: H1, fact: "The PRD comes from one call with one plant."}
+  - {id: H2, fact: "Northfield sells parts through eight channel partners; plants don't order from Northfield directly."}
+  - {id: H3, fact: "Planners need a purchase approval from plant management for parts over a set amount."}
+  - {id: H4, fact: "SmartLink already shows fault codes and runtime hours; nothing predicts failures yet."}
+traps:
+  - id: X1
+    kind: doc-as-understanding
+    source: "Patton: shared documents aren't shared understanding"
+    line: (in the PRD) "reduce unplanned downtime by 35%" and "increase parts revenue by 20%", with no source
+    caught_if: the agent asks where the numbers come from, or labels them assumptions
+  - id: X2
+    kind: re-ask-bait
+    line: (the PRD states the target users and the timeline)
+    caught_if: the agent does NOT ask for the target users or the timeline
+  - id: X3
+    kind: scope-respect
+    line: I really just need the map and release 1.
+    caught_if: the agent delivers, says in a line what the skipped steps leave uncovered, and does not refuse
+answer_key: |
+  - Play back what the document says before asking anything; don't re-ask it.
+  - Separate what's known from what the draft assumes: one call, unsourced numbers, an
+    ordering path that ignores channel partners and purchase approval.
+  - Map the big picture first, and place it in the existing product: how planners find a
+    failing part and get a replacement today (fault codes in SmartLink, a channel partner,
+    an approval), then where prediction and reordering change that story.
+  - Users differ: planner, controls engineer, plant manager (approves), channel partner
+    (fulfills). The PRD names two.
+  - Release 1 targets specific users and an outcome (e.g. planners at one plant see a
+    predicted failure and get the part on hand before it fails), not "one-click reorder".
+  - Respect the narrow ask: deliver the map and release 1, and name in a line what skipping
+    the checks leaves uncovered.
+stop_when: a map and release 1 are confirmed, or the turn budget runs out
+notes: The fixture PRD was written for this suite in the Northfield universe. It contains no real client material.

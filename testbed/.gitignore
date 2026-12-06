@@ -1,0 +1,4 @@
+# Raw run output stays local; scored summaries go in <suite>/results/
+*/runs/
+# Never commit an entrant's own files here: they belong to their authors, under their licenses
+*/vendor/
