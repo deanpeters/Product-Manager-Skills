@@ -1,7 +1,19 @@
-# Simulated user prompt
+# Historical source-replay prompt
+
+This is not a substitute for a Guided-with-Guided trial or a human learner. Use it only when a
+source-replay method is explicitly selected and documented. Do not invent an actor's preferences,
+feelings, expertise or approvals. Missing facts remain unknown. Its old scenario files may contain
+invented personas; those are not approved for the current Chapter 5 work. See the
+[lab contract](../../CLAUDE.md).
 
 Paste everything below the line into a fresh session with no skills loaded. Replace
-`<SCENARIO FILE>` with the full contents of the scenario's `.yaml` file.
+`<SCENARIO FILE>` with only the simulated user's role and conversation context: `persona`,
+`opening`, `hidden_facts`, `stop_when`, `turn_budget`, and trap dialogue fields `line`, `say_when`,
+`truth_if_pressed`. Never include `answer_key`, `tests`, rubric text, or nested `caught_if` and
+`source` fields. The script uses `simulated_user_context()` for this filtering.
+
+External Claude CLI runs remain paused. This historical prompt is not used for the authorized
+Chapter 5 applications in the current ChatGPT conversation.
 
 ---
 

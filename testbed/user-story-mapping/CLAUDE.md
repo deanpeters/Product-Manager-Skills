@@ -1,43 +1,59 @@
-# Instructions for AI agents: the user story mapping suite
+# User story mapping: side-by-side instructions
 
-Applies to any agent. Read `../CLAUDE.md` (rules) and `../harness/README.md` (protocol) first.
+Read the [lab contract](../CLAUDE.md), [suite brief](README.md),
+[Guided Context Capture](../../docs/guided-context-capture.md) and [harness safeguards](../harness/README.md).
 
-## What this suite tests
+## Recorded trial choices
 
-AI skills and plugins that do user story mapping, as Jeff Patton set it out in *User Story
-Mapping* (O'Reilly, 2014). The rubric is built around his "Six Simple Steps to Story Mapping".
+- **Question:** how does each approach help a Product Manager or Designer understand and apply
+  outcome-based slicing, make strategic tradeoffs, and decide useful next work?
+- **Pairings:** Jeff Patton's `story-mapping-guide` within his local 17-skill plugin alongside
+  Dean's `user-story-mapping`; then a fresh Jeff session alongside `user-story-mapping-workshop`.
+  Do not reuse one Jeff session across the pairings when reporting independent trials.
+- **Mode:** Guided with Guided. Supply the existing source map as context; let each approach
+  discover consequential unknowns, explain choices, propose options and receive actual replies.
+  Do not replace it with a one-shot instruction review or invent participant confirmations.
+- **Scope:** Jeff's guide plus its package support; each Dean entry plus named supporting skills
+  and templates: `workshop-facilitation`, `proto-persona`, `jobs-to-be-done`, `problem-statement`,
+  `epic-hypothesis`, `user-story`, `user-story-splitting`, `epic-breakdown-advisor`. Read the
+  workshop agenda/template too. These are available as needed, not a forced sequence.
+- **Runtime:** four fresh subagents in the current app, explicitly authorized by Dean, with
+  `fork_turns=none` and separate source workspaces. No Opus/Claude or API-key substitution.
+  Record task identities and how instructions are supplied. The root is a source-bounded operator,
+  not a fictional learner. No native plugin or human-learning claim is justified.
+- **Use case:** Dean's reconstruction of the chapter 5 morning routine, with three outcomes:
+  out the door in a few minutes, luxurious morning, leave for a two-week vacation.
+- **Actor:** the unnamed person in the source morning map; no invented persona or software project.
+  Unspecified preferences/departure arrangements stay unknown. Do not fabricate replies.
 
-## Files
+## What the exercise can teach
 
-- `scenarios/field-*.yaml`: three everyday situations, set in January 2027
-- `scenarios/canon-*.yaml`: three situations from the framework authors' own teaching
-- `scenarios/fixtures/`: documents the entrant is given at the start (`opening_file`)
-- `scenarios/answer-keys/`: for the judge only. **Never show these to an entrant.**
-- `entrants/*.yaml`: what's being tested, where to get it, and how to load it in each agent
-  (`runs_on`)
-- `rubric.md`: the criteria the judge uses
-- `runs/` and `vendor/` are git-ignored and local to whoever runs the suite
+This is a Now Map with alternative outcomes, not cumulative releases. Preserve meaningful empty
+activities and consider thinning/replacing tasks. Explain goals, alternatives, tradeoffs and
+uncertainty. Luxury/vacation task selections are proposed work, not completed answers in the book.
+Separate the reader's goal (choosing/learning a method) from the mapped person's morning goal.
 
-## Running it
+Dean's skills are strategy-first and composable. Both component and workshop guide discovery.
+A workshop can call on other methods as needed. A substantial proposed product change may use
+`epic-hypothesis`; selected delivery work may use `user-story`; oversized work may use splitting
+or epic breakdown. The morning map itself supplies no software initiative. A justified deferral
+is appropriate; do not count it as a failed handoff. Record available, recommended, actually used,
+context passed and outputs. Do not claim the current workshop explicitly prescribes epic framing:
+its main file and supporting template express the intended connections unevenly.
 
-1. **Pick entrants** your agent can run: check each entrant file's `runs_on`. The Patton plugin
-   currently runs only in Claude Code and Claude Desktop. The PM Skills entrants run in most
-   agents.
-2. **Load one entrant** as its `runs_on` entry says, in an empty working folder. Apply its `env`
-   settings. Confirm with "List the skills you have available" that nothing else is loaded.
-3. **Run the scenarios** with the protocol in `../harness/README.md`. A first pass is one try
-   per scenario per entrant. Start with the canon scenarios: their answer keys come from the
-   framework's authors.
-4. **Repeat for the next entrant**, with the same model.
-5. **Judge** each scenario in pairs, both orders, using `rubric.md`.
-6. **Draft `LEARNING.md`** from `../_template/LEARNING.md`, one entry per delta, marked
-   *unreviewed*.
+## Evidence and readout
 
-## Scenario notes
+Use four individual fresh sessions for the two pairings. They must not see answer keys, the other
+output or this lab's critique. Keep raw inputs, exchanges and outputs. If fresh sessions cannot be
+started, state that fact and leave trials pending. Do not create another set of authored maps.
 
-- `canon-2-get-out-the-door` is partly a recall test for the Patton plugin, whose tour teaches a
-  version of this exercise. Report it separately.
-- `canon-1` and `canon-2` teach the two meanings of "slice": cumulative releases (canon-1) and
-  alternative outcomes on one backbone (canon-2). Rubric criterion M5 checks for this.
-- The field scenarios' January 2027 settings draw partly on features of the Patton plugin, so
-  they lean toward ground it already covers. Say so when reporting them.
+Use the [readout template](../_template/READOUT.md): page 1 concept, similarities/differences,
+audience outcomes/objectives, use case and individual sessions, high-level observations and
+Choose by the job on your desk. Then the first approach's actual map on its own page, followed by
+the second approach's actual map on its own page. Further details and side-by-side scoring across
+strategy, learning, facilitation and execution come after both outputs. Use the [active criteria](rubric.md).
+
+Earlier Morgan runs, same-chat illustrations and v2 instruction reviews are not these guided
+trials. Preserve all evidence, dated predictions and vendor files. The external CLI guard remains
+active. No more approval questions are required for authorized work, but authorization is not
+proof that a session ran. No author contact, publication or commits are authorized.

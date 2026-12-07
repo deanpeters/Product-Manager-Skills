@@ -1,0 +1,11 @@
+# Method and evidence notes
+
+The final map preserves every supplied activity and task in the displayed Markdown review matrix, with activities across columns, source tasks below them and three horizontal outcome lanes. The package template and Activity/Step file format were consulted; the operator specifically requested that the displayed review artifact be saved unchanged as final-map.md, so the final artifact retains that review layout rather than the full evidence-board section scaffold. The source is a normalized transcription, not direct behavioral evidence. No new persona, family backstory, product, transport plan or preference was created.
+
+The outcome lanes are explicitly unapproved suggestions/gaps. The operator supplied no new preferences or indispensability facts, and asked to preserve that uncertainty. Only vacation scope was resolved: start at waking, end at leaving for vacation; earlier preparation remains an unknown prerequisite. Medication requirements remain unchanged throughout.
+
+Applied guide: read and play back existing material; ask one consequential question per exchange; receive actual operator answers; show source, candidate choices, tradeoffs and gaps; ask the end-of-step satisficing question. Related method used: today's journey. Release slicing was consulted only for outcome-led whole-story thinning; formal software release/development/delivery methods were deferred because this is a daily-life exercise.
+
+Surface adaptation: task explicitly required text/Markdown. The native plugin's visual renderer and runtime were not executed. Network, telemetry and update checks were prohibited and not performed. No claims of native-runtime compatibility or rendered-board validation are made.
+
+The operator permits preservation as a review artifact only. This does not approve proposed task selections or establish feasibility. No more source facts are available. Completeness here means all source tasks and all three requested outcomes are represented; it does not mean task selection, safety, timing, luxury preferences, vacation preparation or readiness are established. The unchanged displayed review retains its end-of-step question as part of the recorded conversation; no answer approving the selections is inferred.

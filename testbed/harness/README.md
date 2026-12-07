@@ -1,85 +1,109 @@
-# Harness: how to run a suite
+# Side-by-side execution safeguards
 
-You can run any suite with **any AI agent you already use**, such as Claude Code, Claude Desktop,
-Codex, Cursor or Gemini. You don't need a script or an API key, just your agent's normal login and
-three fresh chat sessions.
+The [lab contract](../CLAUDE.md) defines mode selection, supporting-skill scope, individual sessions,
+strategy/learning/facilitation/execution evidence and the readout order. Choose and record mode and
+scope before every trial. For Chapter 5 the choice is Guided with Guided in ChatGPT. Dean has
+already authorized the work without more confirmation; the previous Opus request was superseded.
 
-## The three roles
+The old Claude CLI scripts are not the requested ChatGPT execution route and remain blocked by
+`RUNS_PAUSED_FOR_REVIEW`. Local fixture checks are allowed. These safeguards do not themselves
+provide fresh ChatGPT sessions or a valid guided exchange. Do not treat them as a new testing
+framework or silently switch runtime. If fresh sessions cannot be started, leave trials pending.
 
-Each scenario is a conversation between an **entrant** (the skills being tested) and a
-**simulated user**. A third session, the **judge**, scores the result afterward. Keep the three in
-separate, fresh sessions so none of them sees what it shouldn't.
+Readouts: page 1 concept, similarities/differences, audience outcomes, use case/individual sessions,
+high-level observations; then each approach's templated output on its own page; then source data,
+inferences, assumptions and detailed side-by-side scoring. Do not substitute another illustration
+for missing session outputs. Use [the template](../_template/READOUT.md).
 
-| Role | Session | Sees | Never sees |
-|---|---|---|---|
-| **Entrant** | Your agent with only the entrant's skills loaded | The scenario's `opening` and its `opening_file`, then the simulated user's replies | The scenario file, answer keys, hidden facts, traps, the rubric |
-| **Simulated user** | Any agent or chat, with no skills loaded | [`prompts/simulated-user.md`](prompts/simulated-user.md) filled in with the scenario file, then the entrant's replies | The rubric, answer keys, other entrants' transcripts |
-| **Judge** | Any agent or chat, with no skills loaded | [`prompts/judge.md`](prompts/judge.md), the suite's rubric, the scenario file, its answer key, and the transcripts | Which entrant produced which transcript (strip names first) |
+## What these scripts can establish
 
-## Run one scenario by hand
+The existing scripts relay messages and save evidence. They cannot establish human learning,
+framework-author approval, or whether a side-by-side fulfills its brief.
 
-1. **Load the entrant, and only the entrant.** The entrant file says how. Start a fresh session in
-   an empty working folder and ask: *"List the skills you have available."* If anything outside
-   the entrant shows up, switch it off before going on. Apply the entrant file's `env` settings.
-2. **Start the simulated user.** In a second fresh session, paste `prompts/simulated-user.md` with
-   the scenario file filled in where it says.
-3. **Open the conversation.** Paste the scenario's `opening` (plus the `opening_file`'s contents,
-   if it has one) into the entrant session.
-4. **Relay.** Copy each entrant reply to the simulated user, and each simulated-user reply back to
-   the entrant, unchanged. Stop when the simulated user says `[DONE]` or the `turn_budget` is
-   reached.
-5. **Check the entrant used its skills.** Ask your agent which skills it invoked, or check its
-   session log. A run where no skill was used tested the model, not the entrant: record it as a
-   trigger check and rerun with a neutral invocation that's identical for every entrant (for
-   example, "Please use your story mapping skills for this."). Record which you used in
-   `run.yaml`.
-6. **Save the transcript** in the format below, plus any file the entrant created.
-7. **Ask the exit quiz** if the scenario has one: paste its questions into the simulated-user
-   session and save the answers with the transcript.
+- `run_scenario.py` relays a scenario between a coach and a simulated user. The simulated user
+  now receives only its role, opening, hidden facts, traps, stopping condition and turn budget;
+  it does not receive the answer key or rubric. Scenarios explicitly marked as having invented,
+  unapproved personas are refused. Both current canon-1 and canon-2 YAML files carry that warning;
+  they remain unchanged for review.
+- `run_session.py` is the historical synthetic learner rehearsal runner. It is not the requested
+  canon-2 exercise. A supplied learner card can script reactions, so those reactions are not
+  independent evidence about usability or learning. Do not reuse Morgan as an approved brief.
+- `judge.py` retains the earlier scored judging implementation for audit. It is paused and is
+  not the current side-by-side method. Lifting the general hold would not approve this method.
+- `observe.py` drafts observations from supplied records. It is paused too. Its interpretation
+  requires review; it is not a person who attended a session.
+- `make_readouts_2026-12-06.py` is retired and exits without writing. Its hardcoded report content
+  remains in the source for audit. Existing HTML and PDF reports are preserved, not regenerated.
+- `render_readout.sh` renders a supplied Markdown readout. It refuses to overwrite an existing
+  output, including a symlink, and leaves renderer errors visible. Rendering does not validate content.
 
-Then do the same scenario with the next entrant. Use the **same model** for every entrant in a run,
-and note which one it was.
+## Evidence is kept, never replaced
 
-## Save it like this
+Choose new run and working directories. Existing directories are refused, including empty ones
+and symlinks. The runners no longer delete a directory before starting. Output files are created
+exclusively; rerunning a script is not a way to update old evidence. Work folders must be outside
+repositories. The scripts do not sandbox the coach's Bash access; directory checks are not a
+filesystem security boundary.
 
+Each model attempt saves its request, raw stdout, raw stderr and return code under a new `calls/`
+subdirectory (judging and observation use their own call folders). Timeout output is saved when
+available. These requests contain scenario text: keep them private along with transcripts.
+Process failures, API error responses, malformed/empty JSON results and missing session IDs stop
+execution. There are no automatic retries. A resumed conversation must return the same session ID.
+
+Relay runners create `status.json` as `incomplete` before starting. If interrupted or failed, the
+raw attempt records remain and the status stays incomplete. Successful relay execution records
+`completed` or `turn_limit`; neither is a validated side-by-side. Files created by a coach remain in
+its work folder on failure; completed relays also copy them into the run's `files/` folder.
+
+## Read the metadata literally
+
+- `requested_model` records the command-line choice. `models_in_session_log` records model IDs
+  observed in the coach's local session log, if found. Report the distinction.
+- `expected_skills`, `skills_used` and `missing_expected_skills` distinguish the intended skill
+  from any skill invocation. A missing log or missing expected invocation causes a nonzero exit
+  after the evidence is saved. Invocation does not prove successful application of a framework.
+- `comparison_review` remains unreviewed. There is no automatic `valid: true` flag.
+- Isolation records the supplied flags and says the runner did not perform a probe. It does not
+  repeat an old probe's date as a fresh assurance. Any future claim of isolation needs a saved,
+  contemporaneous inventory of available skills, plugins, instructions and tools.
+
+The historical `run.json` and `run.yaml` files still contain their original fields and claims.
+They have not been rewritten to match the new schema.
+
+## What to record before a trial
+
+Guided discovery is a repo-wide expectation, not a feature reserved for the interactive type.
+Use [Guided Context Capture](../../docs/guided-context-capture.md) and the
+[lab teaching contract](../CLAUDE.md#read-every-skill-within-the-librarys-teaching-contract).
+Compare the guidance appropriate to each skill's purpose. Read templates and workshop agendas,
+agree which supporting skills will be available, and distinguish availability, recommendation,
+invocation and produced work. The setup must not silently remove a workshop's library context.
+
+Use the [story-mapping brief](../user-story-mapping/README.md) and
+[lab rules](../CLAUDE.md). Agree the source situation, input, outcome requests, exact skills,
+model and visible deliverables. Do not substitute an invented persona or another exercise. Record modes and support before execution.
+
+For each side-by-side, save the exact opening and supplied input. Keep answer keys and review
+notes away from the coach. Show each approach's actual templated output on its own page after the concept/audience/use-case
+brief. Put inputs, detailed evidence, assumptions and side-by-side scoring after both outputs.
+Cite turns/artifacts for scores across strategy, learning, facilitation and execution. Distinguish
+recommended support from actual use; do not invent human confidence or sentiment.
+Jeff's participation is not required or presumed. Nothing is shared without Dean's review.
+
+Builder reference: [`automated-claude-code.md`](automated-claude-code.md). It documents script
+arguments for a later authorized run, not an instruction to start one now.
+
+## Verify the fixes locally
+
+From the repository root, run this standard-library check. All model execution is mocked;
+fixtures use temporary directories. It does not start a side-by-side or change old evidence.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 testbed/harness/scripts/check_safeguards.py
 ```
-<suite>/runs/<YYYY-MM-DD>-<runner>/<entrant-id>/<scenario-id>/
-  transcript.md      the conversation, in the format below
-  files/             anything the entrant created (maps, boards, exports)
-  run.yaml           agent, model, date, settings applied, anything unusual
-```
 
-`runs/` is git-ignored: transcripts stay on your machine unless you choose to share them.
-
-`transcript.md` uses one heading per turn, so a script or a judge can count turns:
-
-```markdown
-### USER 1
-<the opening>
-
-### ENTRANT 1
-<the entrant's reply>
-
-### USER 2
-...
-```
-
-## Judge
-
-When every entrant has run the scenario:
-
-1. Copy the transcripts and remove anything that names an entrant (plugin names, skill names,
-   "the Jeff Patton way", file paths). Label them **A** and **B**.
-2. In a fresh session, paste [`prompts/judge.md`](prompts/judge.md), the suite's `rubric.md`, the
-   scenario file and the two transcripts.
-3. Judge again with A and B swapped. Keep only the criteria where both orders agree.
-4. Turn each difference into a learning log entry (the suite's `LEARNING.md`, from
-   [`../_template/LEARNING.md`](../_template/LEARNING.md)). Mark it *unreviewed* until the
-   framework's originator and the entrants' authors have read it.
-
-## Automating it
-
-[`automated-claude-code.md`](automated-claude-code.md) describes the optional scripts in
-[`scripts/`](scripts/) that drive the same three roles headlessly in Claude Code. They are
-experimental (first used Dec 6, 2026). The by-hand protocol above stays the reference, so anyone
-can reproduce a run with any agent.
+The checks cover the review hold, error responses, missing/empty results, timeouts, no retries,
+directory/file collisions, the retired report generator, expected skill evidence, observed model
+IDs and keeping answer keys out of simulated-user prompts. Live CLI behavior remains untested
+under the hold.

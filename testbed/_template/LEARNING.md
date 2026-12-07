@@ -1,23 +1,23 @@
-# Learning log: <framework>
+# Learning from <concept> side-by-sides
 
-One entry per delta found in a run. Write each as lessons, not scores. There is no winner
-section, on purpose.
+One entry per meaningful difference, without an overall winner. Read the [lab contract](../CLAUDE.md).
+Scores are measurements with anchors and evidence, not a substitute for the lesson.
 
-Run: <date>, <entrants>, <scenarios>, <link to results>
-Reviewed by: <the framework's originator, the entrants' authors>, <date>
+Trial date: <date> · Modes: <A / B> · Supporting scope: <A / B> · Sessions: <actual references>
+Reviewed by: <actual named reviewer or Not reviewed>. Originator participation is optional.
 
----
+## <The difference and the context where it matters>
 
-## <Short name for the delta>
-
-**Where it showed up:** <scenario(s) and rubric criterion>
-**What we saw:** <what each entrant did, in a sentence each, with links to transcripts>
-
-**What <entrant A> can learn:** <the idea worth borrowing, or the gap to close>
-**What <entrant B> can learn:** <same>
-**What it says about the framework's teaching:** <a lesson that's easy to miss, a gap in the
-source material, or "nothing new: both entrants were inconsistent">
-**What a PM can take from it:** <the point of view behind each approach, and when each fits>
-
-**Originator's view:** <if they commented; disagreements are recorded, not resolved>
-**What changed afterward:** <commits, issues or notes in either entrant, if any>
+**Audience objective:** <Strategic, practical or learning progress the reader needs.>
+**Where it appeared:** <Actual session turns / templated output elements, not an invented exchange.>
+**What each approach did:** <Observed behavior, with inferences separated.>
+**What A can learn:** <A useful borrowing, question or improvement.>
+**What B can learn:** <Same.>
+**Context-specific advantages:** <Which situation each approach helps, with tradeoffs.>
+**Strategy and learning:** <How the difference affects outcome framing, alternatives, evidence,
+understanding or transfer, as well as execution.>
+**Supporting skills:** <Available, recommended, actually used; context carried and resulting work.>
+**Measurements:** <Dimension, anchors/units/denominator, cited evidence and limitations. Missing
+observation is not zero. Do not claim human sentiment/learning without actual human evidence.>
+**Unknowns and next learning opportunity:** <What this trial cannot establish.>
+**Author's view:** <Only if an actual response exists; do not assume a collaboration.>

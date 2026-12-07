@@ -15,6 +15,7 @@ use_case: |
   done, three are in progress. Now it has to set next quarter's OKRs and is stuck. The map
   is how it gets unstuck. The map is not the problem; its cards are already short verb
   phrases, which is exactly what makes it useful here.
+persona_author: "Claude, invented. The persona (Alex) and its backstory do not come from the sources above or from Dean Peters. Dean supplied only the map. Replace with a persona Dean approves."
 persona: |
   You are Alex, product manager for the team that owns this email, calendar and contacts
   product. Your team built this map together and is partway through release 1. You have to

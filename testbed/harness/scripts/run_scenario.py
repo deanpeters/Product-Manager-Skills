@@ -3,10 +3,19 @@
 user's normal Claude Code login (no API key). Usage:
   run_scenario.py <suite_dir> <scenario_id> <entrant_id> <work_root> <out_root> [model]
 """
-import json, os, re, shutil, subprocess, sys, time, datetime
+import json, os, re, shutil, subprocess, sys, datetime
+from run_support import (require_review, check_id, check_work_directory, reserve_directories,
+                         checked_claude, skill_evidence, write_new, simulated_user_context)
+
+require_review()
 import yaml
 
 suite, scen_id, entrant, work_root, out_root = sys.argv[1:6]
+suite, work_root, out_root = map(os.path.abspath, (suite, work_root, out_root))
+check_id(scen_id); check_id(entrant)
+expected_skills = os.environ.get("TESTBED_EXPECTED_SKILLS", "").split()
+if not expected_skills:
+    raise SystemExit("Set TESTBED_EXPECTED_SKILLS to the skill names required for this run")
 model = sys.argv[6] if len(sys.argv) > 6 else "claude-sonnet-5-5"
 INVOKE = os.environ.get("TESTBED_INVOKE", "")  # neutral prefix, identical for every entrant
 LABEL = os.environ.get("TESTBED_LABEL", "shakedown, pre-review")
@@ -16,18 +25,24 @@ ISOLATE = ["--setting-sources", "project,local", "--strict-mcp-config"]
 scen_path = os.path.join(suite, "scenarios", scen_id + ".yaml")
 scen_text = open(scen_path).read()
 scen = yaml.safe_load(scen_text)
+if "invented" in str(scen.get("persona_author", "")).lower():
+    raise SystemExit("This scenario explicitly marks its persona as invented and unapproved. Review the brief with Dean before running.")
 ent = yaml.safe_load(open(os.path.join(suite, "entrants", entrant + ".yaml")))
 
 # --- working folders, outside any repo ---
 work = os.path.join(work_root, entrant, scen_id)
 simdir = os.path.join(work_root, "_sim", entrant, scen_id)
+run_dir = os.path.join(out_root, entrant, scen_id)
 for d in (work, simdir):
-    shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    check_work_directory(d)
+reserve_directories((work, simdir, run_dir))
+write_new(os.path.join(run_dir, "status.json"), json.dumps({"execution_status": "incomplete", "comparison_review": "not reviewed"}))
 entrant_args = []
 if ent["format"] == "claude-plugin":
     entrant_args = ["--plugin-dir", os.path.join(suite, "vendor", entrant)]
 else:
     for sk in ent["skills"]:
+        check_id(sk)
         shutil.copytree(os.path.join(REPO, "skills", sk), os.path.join(work, ".claude", "skills", sk))
 env = dict(os.environ)
 env.update({k: str(v) for k, v in (ent.get("env") or {}).items()})
@@ -35,15 +50,13 @@ env.update({k: str(v) for k, v in (ent.get("env") or {}).items()})
 def claude(msg, cwd, sid=None, extra=()):
     cmd = ["claude", "-p", msg, "--model", model, "--output-format", "json", *ISOLATE, *extra]
     if sid: cmd += ["--resume", sid]
-    for attempt in range(2):
-        try:
-            p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=1200, stdin=subprocess.DEVNULL)
-            d = json.loads(p.stdout)
-            return d.get("result") or "", d.get("session_id"), d
-        except Exception as e:  # retry once
-            err = str(e)
-            time.sleep(5)
-    return f"[RUNNER ERROR: {err}]", sid, {}
+    data = checked_claude(cmd, cwd, env, os.path.join(run_dir, "calls", str(claude.calls)), 1200)
+    claude.calls += 1
+    if sid and data["session_id"] != sid:
+        raise RuntimeError("Claude changed session ID during resume; evidence preserved, run stopped")
+    return data["result"], data["session_id"], data
+
+claude.calls = 1
 
 ENTRANT_TOOLS = ["--allowedTools", "Bash", "Read", "Write", "Edit", "Glob", "Grep", "Skill",
                  "--disallowedTools", "WebFetch", "WebSearch"]
@@ -58,7 +71,8 @@ if scen.get("opening_file"):
     opening = re.sub(r"\[[a-zA-Z ]*follows\]", "", opening).rstrip() + "\n\n" + doc
 
 sim_prompt = open(os.path.join(suite, "..", "harness", "prompts", "simulated-user.md")).read()
-sim_prompt = sim_prompt.split("\n---\n", 1)[1].replace("<SCENARIO FILE>", scen_text)
+sim_prompt = sim_prompt.split("\n---\n", 1)[1].replace(
+    "<SCENARIO FILE>", yaml.safe_dump(simulated_user_context(scen), sort_keys=False))
 
 turns = []  # (role, text)
 budget = int(scen.get("turn_budget", 15))
@@ -92,10 +106,8 @@ if scen.get("exit_quiz") and s_sid:
     quiz, _, _ = claude(q, simdir, s_sid, SIM_TOOLS)
 
 # --- save ---
-run_dir = os.path.join(out_root, entrant, scen_id)
-shutil.rmtree(run_dir, ignore_errors=True); os.makedirs(run_dir)
 counters = {"USER": 0, "ENTRANT": 0}
-with open(os.path.join(run_dir, "transcript.md"), "w") as f:
+with open(os.path.join(run_dir, "transcript.md"), "x") as f:
     for role, text in turns:
         if role == "NOTE":
             f.write(f"> {text}\n\n"); continue
@@ -109,30 +121,20 @@ meta = {
     "label": LABEL, "invocation_prefix": INVOKE or None,
     "date": datetime.date.today().isoformat(),
     "agent": "Claude Code " + subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip(),
-    "model": model, "entrant": entrant, "entrant_version": ent.get("version"),
+    "requested_model": model, "entrant": entrant, "entrant_version": ent.get("version"),
     "scenario": scen_id, "env_applied": ent.get("env") or {},
-    "isolation": "empty folder outside any repo; --setting-sources project,local --strict-mcp-config; probe passed Dec 6, 2026",
+    "isolation": {"flags": ISOLATE, "probe_status": "not performed by this runner"},
+    "simulated_user_session_id": s_sid,
+    "execution_status": "completed" if done else "turn_limit",
     "tools": {"entrant_allowed": ENTRANT_TOOLS}, "user_turns": counters["USER"],
     "ended_by": "simulated user [DONE]" if done else "turn budget",
     **stats,
 }
-enc = re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(work))
-logdir = os.path.expanduser(os.path.join("~/.claude/projects", enc))
-calls = {}
-if e_sid and os.path.exists(os.path.join(logdir, e_sid + ".jsonl")):
-    for line in open(os.path.join(logdir, e_sid + ".jsonl")):
-        try: o = json.loads(line)
-        except Exception: continue
-        c = (o.get("message") or {}).get("content")
-        if isinstance(c, list):
-            for b in c:
-                if isinstance(b, dict) and b.get("type") == "tool_use":
-                    k = b["name"] + (":" + b.get("input", {}).get("skill", "") if b["name"] == "Skill" else "")
-                    calls[k] = calls.get(k, 0) + 1
-meta["tool_calls"] = calls
-meta["entrant_args"] = entrant_args
-meta["skills_used"] = sorted(k.split(":",1)[1] for k in calls if k.startswith("Skill:"))
-if not meta["skills_used"]:
-    meta["validity"] = "NO SKILL USED - not a comparison of entrants"
-yaml.safe_dump(meta, open(os.path.join(run_dir, "run.yaml"), "w"), sort_keys=False)
-print(json.dumps({"entrant": entrant, "user_turns": counters["USER"], "ended_by": meta["ended_by"], "skills_used": meta["skills_used"], "tool_calls": calls}))
+meta.update(skill_evidence(e_sid, work, expected_skills))
+with open(os.path.join(run_dir, "run.yaml"), "x") as f:
+    yaml.safe_dump(meta, f, sort_keys=False)
+with open(os.path.join(run_dir, "status.json"), "w") as f:
+    json.dump({"execution_status": meta["execution_status"], "comparison_review": meta["comparison_review"]}, f)
+print(json.dumps(meta))
+if meta["missing_expected_skills"] or not meta["session_log_found"]:
+    raise SystemExit("Expected skill invocation not established; evidence preserved for review")

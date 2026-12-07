@@ -1,0 +1,16 @@
+{
+  "materials_read": [
+    "input-map.md",
+    "package/skills/story-mapping-guide/SKILL.md",
+    "package/shared/core-principles.md",
+    "package/shared/story-mapping-concepts.md",
+    "package/shared/explanations.md",
+    "package/skills/story-mapping-guide/references/tour.md",
+    "package/shared/visuals.md",
+    "package/shared/storymap-file-format.md",
+    "package/shared/templates/storymap-template.md",
+    "package/skills/slice-release-strategy/SKILL.md",
+    "package/skills/map-todays-journey/SKILL.md"
+  ],
+  "note": "Some long combined tool output was truncated; relevant sections will be read as needed."
+}

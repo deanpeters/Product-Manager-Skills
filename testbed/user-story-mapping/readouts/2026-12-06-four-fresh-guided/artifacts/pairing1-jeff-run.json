@@ -1,0 +1,15 @@
+{
+  "trial": "pairing1-jeff",
+  "subagent_task": "/root/guided_trial_1",
+  "fork_turns": "none",
+  "actual_guided_coach_responses": 5,
+  "actual_operator_replies": 4,
+  "native_plugin_execution": false,
+  "human_participants": 0,
+  "human_sentiment_or_learning_measured": false,
+  "final_map_sha256": "c8eebef4b9600e7465c8ccc1a3523710f3b4e7ad8bec5cd954c3238524be66d0",
+  "source_input_sha256": "ff20b976b7606c3f1e92e443d76a2aa847f47b714c7515ab1b2ed553e63f9b12",
+  "source_boundary_enforcement": "instructions + separate copies; not OS sandbox",
+  "model": "inherited current model; no override or Opus call; exact provider model ID not separately verified",
+  "status": "review artifact produced; task selections unapproved"
+}

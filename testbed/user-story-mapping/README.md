@@ -1,14 +1,103 @@
-# Story mapping suite
+# User story mapping: guided side-by-sides
 
-Evaluates AI skills and plugins that do **user story mapping**, the method Jeff Patton named in
-2008 and set out in *User Story Mapping* (O'Reilly, 2014). Part of the [testbed](../README.md).
+A story map makes a person's journey visible so people can build shared understanding, discover
+gaps and choose a coherent scope around outcomes. It supports strategic choices about what to do
+and why, as well as planning how to deliver. A map is evidence of the work, not proof that everyone
+understands it.
 
-**Status:** drafted Dec 6, 2026. One shakedown run (canon-2 only, pre-review, not a baseline): see
-[`LEARNING.md`](LEARNING.md). Intended as a collaboration with Jeff Patton, who
-created user story mapping; he hasn't been asked yet. If he agrees, he sees the canon answer keys
-before the first run and the learning log before anything is published.
+## The approaches: shared purpose, different advantages
 
-## Six scenarios
+Jeff Patton's `story-mapping-guide` belongs to his connected 17-skill plugin. Dean Peters's
+`user-story-mapping` is an individual component that guides creating a map within a composable,
+strategy-first library. `user-story-mapping-workshop` adds facilitation, an agenda and supporting
+story-writing/splitting outputs. **All guide discovery.** “Individual” does not mean unguided,
+and workshop support should not be stripped away merely to match a file count.
+
+## Audience outcomes/objectives
+
+For Product Managers and Designers choosing a helper or teaching the method:
+- Understand outcome-based slicing and explain why a choice serves a particular user goal.
+- See which approach helps frame the problem, surface assumptions, explore alternatives and
+  make tradeoffs before committing to work.
+- Choose a starting approach for the job on their desk and know how to compose useful support.
+- Inspect the real maps and reasoning, then transfer what is learned to product work.
+
+The exercise actor's goals are separate: leave quickly, have a luxurious morning, or leave for
+vacation. No fictional learner, organization or product project is needed.
+
+## Choices recorded before the next trials
+
+| Choice | Pairing 1 | Pairing 2 |
+|---|---|---|
+| Entries | Jeff's `story-mapping-guide` and Dean's `user-story-mapping` | A fresh Jeff guide session and Dean's `user-story-mapping-workshop` |
+| Mode | Guided with Guided | Guided with Guided |
+| Support | Jeff's package; Dean's named context/facilitation/hypothesis/story/splitting helpers | Jeff's package; Dean's named helpers plus mapping/workshop templates |
+| Input | The same supplied chapter 5 morning-map reconstruction and three outcome requests | The same input, no exposure to pairing 1's results |
+| Sessions | Two fresh individual sessions, with actual replies and outputs | Two further fresh sessions, with actual replies and outputs |
+| Surface | ChatGPT; no Claude/Opus substitution | ChatGPT; no Claude/Opus substitution |
+
+The [agent instructions](CLAUDE.md) name the helpers and operational limits. Supporting skills
+are available as needed, not mandatory steps. Native plugin behavior must not be claimed when
+only instructions are supplied manually. If separate sessions are not available, the trials stay
+pending; same-context illustrations do not become guided trials through relabeling.
+
+**Why Guided:** the question concerns strategic thinking, discovery, learning and facilitation,
+not only how quickly a map can be generated. Expert, Spitball or declared hybrid side-by-sides may
+answer future questions; they must be chosen and described explicitly. See the [lab mode guidance](../CLAUDE.md#choose-and-record-the-side-by-side-type-before-a-trial)
+and [Guided Context Capture](../../docs/guided-context-capture.md).
+
+## Source use case
+
+Use [the supplied backbone](scenarios/fixtures/morning-routine-backbone.md), normalized by Dean
+from Patton's chapter 5, “You Already Know How.” Requests: rushed, luxurious and two-week-vacation
+mornings. These slices are alternatives, not releases that accumulate. The latter two have no
+completed published slice in the supplied source account; identify additions as proposed.
+Unknown preferences or travel arrangements remain unknown. No invented answers or approvals.
+
+For an actual product change, a coherent group of steps may benefit from `epic-hypothesis`;
+selected tasks can inform `user-story`, and oversized delivery items can use splitting or epic
+breakdown. Map levels do not automatically become backlog levels. Do not invent software work
+just to exercise the library. Evaluate whether a handoff is relevant and how context carries.
+
+## The readout
+
+Use [the shared template](../_template/READOUT.md):
+1. One page defining story mapping, similarities/differences, audience outcomes, use case and
+   individual sessions, then high-level observations and Choose by the job on your desk.
+2. Jeff's actual templated map on its own page (or additional pages for legibility).
+3. Dean's actual templated map on its own page.
+4. Source input, session details, data/inferences/assumptions and detailed side-by-side scoring
+   across strategy, learning, facilitation and execution, with cited evidence and contextual lessons.
+
+There is no overall winner. Missing observation is not a zero; documentation support is not
+observed behavior. Delight/sentiment and learning gains require appropriate human evidence.
+
+## Status and preserved history
+
+Dean has authorized the documentation work and Chapter 5 reruns in ChatGPT without more questions.
+Four fresh subagent trials have now produced review artifacts and actual source-bounded exchanges.
+The [current Guided readouts](readouts/2026-12-06-four-fresh-guided/README.md) follow the agreed
+reader-first sequence. These test instruction application with an AI operator, not native plugin
+UI, human learning or feasibility of a real morning. The
+[earlier readouts](readouts/README.md) are historical: Morgan rehearsals and same-context
+illustrations/instruction reviews. The [failure article](../how-claude-failed-the-first-testbed-evaluations.md)
+records how the work went off course. Existing evidence and predictions are preserved.
+
+The external Claude/Opus runners remain blocked. Jeff is a possible interested reader, not an
+agreed participant, reviewer or approval gate. No contact or publication is authorized.
+
+---
+
+## For builders: the earlier, output-graded approach
+
+Before Dec 6, 2026 this suite graded what coaches produced against scenarios and a rubric, with an
+AI playing the user and an AI judge. That turned out to test the wrong thing: it rewarded a coach
+for doing the work instead of helping a learner do it (see [`LEARNING.md`](LEARNING.md)). The
+material below is historical, not permission to resume. It preserves the earlier scenario design
+and predictions for inspection. The source examples carry useful lessons; the invented scenario
+details are not approved inputs. Treat the rubric as things to inspect, not a scorecard.
+
+### Six situations
 
 | Scenario | Kind | Source | What it asks |
 |---|---|---|---|
@@ -26,14 +115,15 @@ them features of the Patton plugin itself, which tilts the field scenarios towar
 already covers. **Canon**
 scenarios come from the framework's original authors and their teaching material, so their
 answer keys are the authors' own lessons, restated in our words. When a field and a canon result
-disagree, trust the canon one: nobody taking the test wrote it.
+disagree, inspect the source and reconstruction. An answer key written by maintainers is not
+author validation.
 
 The two canon maps teach the two meanings of "slice". In canon-1, slices are **releases that
 build on each other**, ordered by key results. In canon-2, slices are **alternative outcomes** on
-one backbone: a different goal selects different tasks, and nothing is cumulative. An entrant that
-can't tell them apart fails one of the two.
+one backbone: a different goal selects different tasks, and nothing is cumulative. The comparison
+should explain whether a coach recognizes the distinction and what its choices teach.
 
-## Entrants
+### Entrant files
 
 | Entrant | Author | What it is |
 |---|---|---|
@@ -44,7 +134,7 @@ can't tell them apart fails one of the two.
 Entrant files describe where to get each one and how to load it. The entrants themselves are
 never copied into this repo.
 
-## Predictions (Dec 6, 2026, before any run; not edited afterward)
+### Predictions (Dec 6, 2026, before any run; not edited afterward)
 
 Predictions name where we expect a delta and which entrant we expect to be stronger there. They
 are not a scoreboard; they exist so we can't explain results away afterward. Each delta that shows
@@ -67,22 +157,16 @@ up, predicted or not, gets an entry in `LEARNING.md`.
 | Workshop at scale (canon-3, added Dec 6) | tie, low for both | The PM Skills workshop skill is built for a facilitated session and the plugin handles groups, but neither entrant mentions a vision exercise first, three tiers, white spots or Kano-style tagging. (`prioritization-advisor` knows Kano but isn't in either PM Skills entrant) |
 | The "plus" entrant closing the gap | partly | Its neighbors cover framing and risk, but nothing carries context between them |
 
-## Run it yourself
-
-1. Clone the repo and read [`../harness/README.md`](../harness/README.md).
-2. Pick the entrants your agent can run (each entrant file's `runs_on` says where it works).
-3. Open your agent in this folder and ask it to walk you through a first pass. It follows
-   [`CLAUDE.md`](CLAUDE.md). A first pass is one try of each scenario per entrant.
-4. Share what you find: open an issue or pull request with your learning log entries.
-
-## Files
+### Files
 
 ```
-CLAUDE.md        step-by-step instructions any agent can follow to run this suite
+sessions/        historical learner card and proposed session protocol; not the current brief
+readouts/        what we saw, session by session
+CLAUDE.md        instructions any agent can follow
 rubric.md        criteria, grouped by source; the spine is Patton's "Six Simple Steps to Story Mapping"
 scenarios/       the six scenarios, their fixtures (what the entrant sees) and answer-keys/ (what
                  only the judge sees). The two canon fixtures were transcribed and analyzed by
                  Dean Peters from the original sources
 entrants/        one file per entrant: source, license, how to load, run settings
-results/         scored summaries, committed after review (none yet)
+results/         historical proposed location for summaries; none accepted
 ```

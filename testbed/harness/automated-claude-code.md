@@ -1,90 +1,51 @@
-# Automated runs with Claude Code (optional)
+# Historical Claude automation: technical reference
 
-The [by-hand protocol](README.md) works with any agent. This page describes the optional scripts in
-[`scripts/`](scripts/) that drive the same three roles headlessly in Claude Code. They are
-experimental: first used for the Dec 6, 2026 canon-2 shakedown.
+The current [side-by-side method](../CLAUDE.md) requires explicit mode/support choices, separate
+sessions and observed exchanges before conclusions. Dean requested ChatGPT rather than Claude or
+Opus. These scripts remain blocked and are not the current execution route. Their existence does
+not provide fresh ChatGPT sessions. Do not use an old simulated-person run to satisfy Guided mode.
 
-```bash
-# one entrant, one scenario (needs PyYAML); optional neutral invocation prefix
-TESTBED_INVOKE="Please use your story mapping skills for this." \
-python3 scripts/run_scenario.py <suite dir> <scenario-id> <entrant-id> <empty work dir outside any repo> <suite dir>/runs/<date>-<label>
+The old scored design and role-play remain historical, not an approved replacement for the user's
+use case. Existing raw evidence stays unchanged. Local safeguard checks make no model requests.
 
-# blind, order-swapped judging of two entrants' transcripts
-python3 scripts/judge.py <suite dir> <runs folder> <scenario-id> <entrant-a> <entrant-b> <empty work dir>
-```
+## Arguments, after explicit authorization
 
-`run_scenario.py` records which skills and tools the entrant used (from Claude Code's session log)
-and marks a run with no skill use as invalid. Both scripts default to Claude Sonnet 5.5; pass a
-model id as the last argument to change it.
+`run_scenario.py` takes the suite directory, scenario ID, entrant ID, new work root, new output
+root and optional model ID. It requires `TESTBED_EXPECTED_SKILLS`, a space-separated list of skill
+names to check in the actual session log. `TESTBED_INVOKE` remains an optional opening prefix;
+record it and use equivalent wording across a pairing. Explicitly unapproved invented personas
+are refused. Defaults are not evidence of the model actually used.
 
-## Why not `claude plugin eval` alone
+`run_session.py` takes named arguments: `--suite`, `--card`, `--coach-id`, exactly one of
+`--plugin` or `--skills`, `--opening`, `--work`, `--out`, and `--expected-skills` (one or more skill
+names). Optional arguments are `--invoke`, `--model`, `--turns` and `--env K=V ...`. This remains
+a synthetic rehearsal tool, not a learning study or a substitute for canon-2.
 
-`claude plugin eval` (Claude Code 2.1.269+) runs one prompt per case with no user turns in between.
-Story mapping entrants hold conversations, so it can't run the main study. We use it only for **single-turn
-checks** (does the right skill trigger from a natural request; does the first reply play back a
-pasted document before asking anything).
+`judge.py` retains its positional suite/run/scenario/entrant/work arguments, and `observe.py`
+retains its session/card/work arguments. Both now check failures and refuse to overwrite evidence.
+They remain paused; the old scored judge is not approved for the requested side-by-side.
 
-## The main driver: headless multi-turn
+The date-specific readout generator is retired. It cannot update or create reports. The Markdown
+renderer refuses existing output paths; choose a fresh filename for a reviewed document.
 
-For each (entrant, scenario, trial):
+## Boundaries and limitations
 
-1. Make a fresh temp working directory and HOME.
-2. Start: `claude -p "<opening>" --plugin-dir <entrant folder> --output-format json`, and keep the
-   `session_id`. **No API key.** Runs use your normal Claude Code login, so `--bare` (which
-   requires `ANTHROPIC_API_KEY`) is out. Isolation from your own skills, plugins, CLAUDE.md,
-   hooks and memory must come another way. **Verified Dec 6, 2026 (Claude Code 2.1.337):** run
-   from an empty folder *outside* any repo (so no project CLAUDE.md is found), with
-   `--setting-sources project,local --strict-mcp-config`. That skipped user-enabled plugins,
-   personal skills in `~/.claude/skills`, MCP servers and user CLAUDE.md. Only the entrant's
-   skills (from `--plugin-dir`, or copied into the folder's `.claude/skills/`) plus Claude Code's
-   built-in skills loaded, and the built-ins were identical for every entrant. Re-run the probe
-   (ask the session to list its skills, plugins, MCP servers and instructions) on any new
-   machine or Claude Code version.
-3. Pass the agent's reply to the **simulated user** (a separate `claude -p` call, same login, with the scenario's
-   persona, hidden facts and traps), get its answer.
-4. Continue: `claude -p "<answer>" --resume <session_id> ...`. Repeat until `stop_when` or
-   `turn_budget`.
-5. Save the transcript (stream-json) and every file the agent wrote to `<suite>/runs/`.
+- The scripts use the installed Claude CLI and inherited authentication. They do not require or
+  create an API key. No new model request was made to verify these fixes.
+- Coach working folders are created outside repositories; only the requested local skills are
+  copied, or the specified plugin is supplied. `--setting-sources project,local` and
+  `--strict-mcp-config` are recorded settings, not proof of complete isolation. A future authorized
+  run needs a contemporaneous inventory before any stronger isolation claim.
+- WebFetch and WebSearch remain disallowed. Bash access is not restricted to the work directory
+  by these scripts, and can still perform network/file operations. Do not claim otherwise.
+- Apply the entrant's settings. `run_scenario.py` reads its entrant YAML; `run_session.py` receives
+  explicit `--env` values. For Jeff's plugin, usage counting must be disabled as its entrant
+  file requires. The scripts do not prove that the plugin honored the setting.
+- Headless conversations differ from interactive use, and synthetic user prompts can steer
+  apparent behavior. Report those limits. Do not infer human learning from role-play.
+- Raw process responses are saved before interpretation. Requests contain the exact prompt;
+  no full environment dump is saved. Errors stop execution without retry. New run directories
+  prevent old evidence from being erased.
 
-Same model for every entrant, set explicitly. Three trials per (entrant, scenario); one to shake out the harness.
-
-## Entrant folders
-
-- **Plugins** (e.g. Jeff Patton's): unpacked to `<suite>/vendor/` (git-ignored), used as is.
-- **Standalone skills** (e.g. this repo's): a generated folder with its own `.claude-plugin/plugin.json` and a `skills/`
-  directory holding copies of only that entrant's skills. This repo's root can't be used: it
-  would load all 95 skills.
-
-## Rules every run follows
-
-- Each entrant file's `env` settings (for Jeff's plugin, `STORY_MAPPING_NO_COUNTING=1`). Because the driver sets it directly (not
-  through `claude plugin eval`), the exact name reaches the plugin.
-- **WebFetch and WebSearch disallowed.** Jeff's counting script hands back a web address when it
-  can't reach his sheet and permits Claude to fetch it; with counting off it shouldn't, but this
-  closes the gap. It also keeps "do a little research" from making runs non-repeatable. (This
-  costs the Patton plugin its quick research step; noted in the coverage table.)
-- Bash and Write allowed inside the temp directory: the Patton plugin renders its evidence board with Python.
-- Jeff's update check reads a version file from GitHub with no opt-out. It sends nothing about the
-  user; we accept it.
-
-## Known fairness costs (report them, don't hide them)
-
-- **No buttons headless.** Jeff's plugin asks simple questions with the question tool; headless it
-  falls back to listing choices inline, as its own rules say to. The PM Skills entrants have the same fallback.
-- **The simulated user takes the obvious path.** If offered a menu (Jeff's opening offers learn /
-  tour / dive in / start in the middle), it picks "dive in with my own idea", except in canon-2,
-  where it picks "learn a bit first".
-- **No evidence board judged visually.** The judge reads the map file and transcript. The Patton plugin’s
-  visual board is listed in the coverage table instead.
-
-## Judge
-
-The entrant sees only a scenario's `opening` and `opening_file`. Everything in `answer-keys/`,
-and each scenario's `answer_key`, `hidden_facts` and `traps`, goes to the simulated user or the
-judge, never to the entrant.
-
-
-Strip entrant-identifying text (plugin names, "Jeff Patton's way", skill names, file paths) from
-transcripts and artifacts. Judge each pair in both orders with two judge models; a criterion counts
-only when both orders agree. Mechanical criteria (hidden facts found, traps caught, turns, re-asks, user words) are scored
-by script first.
+The by-hand option is also covered by the review hold. Read
+[`../user-story-mapping/README.md`](../user-story-mapping/README.md) for the outstanding task.

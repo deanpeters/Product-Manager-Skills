@@ -2,9 +2,16 @@
 """Blind, order-swapped judging of two transcripts for one scenario.
 Usage: judge.py <suite_dir> <run_root> <scenario_id> <entrant_a> <entrant_b> <work_root> [model]
 """
-import json, os, re, subprocess, sys, yaml
+import json, os, re, sys
+from run_support import (require_review, check_id, check_work_directory, reserve_directories,
+                         checked_claude, write_new)
+
+require_review()
+import yaml
 
 suite, run_root, scen_id, ea, eb, work_root = sys.argv[1:7]
+for value in (scen_id, ea, eb):
+    check_id(value)
 model = sys.argv[7] if len(sys.argv) > 7 else "claude-sonnet-5-5"
 
 STRIP = [
@@ -33,27 +40,24 @@ for kf in key_files:  # include any answer-key file the scenario names
     if "answer-keys/" + kf in scen_text:
         answer_key_extra += "\n\nReference answer-key file " + kf + " (inferred parts are examples, not required answers):\n\n" + \
             open(os.path.join(suite, "scenarios", "answer-keys", kf)).read()
-rubric = open(os.path.join(suite, "rubric.md")).read()
+rubric = open(os.path.join(suite, "rubric-legacy-2026-12-06.md")).read()
 prompt_t = open(os.path.join(suite, "..", "harness", "prompts", "judge.md")).read().split("\n---\n", 1)[1]
 
 ta, tb = read(ea), read(eb)
 out = os.path.join(run_root, "_judging", scen_id)
-os.makedirs(out, exist_ok=True)
-jdir = os.path.join(work_root, "_judge", scen_id); os.makedirs(jdir, exist_ok=True)
-open(os.path.join(out, "key.yaml"), "w").write(yaml.safe_dump({"order_1": {"A": ea, "B": eb}, "order_2": {"A": eb, "B": ea}}))
+jdir = os.path.join(work_root, "_judge", scen_id)
+check_work_directory(jdir)
+reserve_directories((out, jdir))
+open(os.path.join(out, "key.yaml"), "x").write(yaml.safe_dump({"order_1": {"A": ea, "B": eb}, "order_2": {"A": eb, "B": ea}}))
 
 for name, A, B in (("order-1", ta, tb), ("order-2", tb, ta)):
     p = (prompt_t.replace("<RUBRIC>", rubric)
                  .replace("<SCENARIO FILE>", scen_text + answer_key_extra)
                  .replace("<TRANSCRIPT A>", A).replace("<TRANSCRIPT B>", B))
-    open(os.path.join(out, f"{name}.prompt.md"), "w").write(p)
+    open(os.path.join(out, f"{name}.prompt.md"), "x").write(p)
     cmd = ["claude", "-p", p, "--model", model, "--output-format", "json",
            "--setting-sources", "project,local", "--strict-mcp-config",
            "--disallowedTools", "Bash", "Read", "Write", "Edit", "Glob", "Grep", "Skill", "WebFetch", "WebSearch", "Agent"]
-    r = subprocess.run(cmd, cwd=jdir, capture_output=True, text=True, timeout=1800, stdin=subprocess.DEVNULL)
-    try:
-        res = json.loads(r.stdout).get("result", "")
-    except Exception:
-        res = "[JUDGE ERROR]\n" + r.stdout[-2000:] + r.stderr[-2000:]
-    open(os.path.join(out, f"{name}.judgment.md"), "w").write(res)
-    print(name, len(res))
+    result = checked_claude(cmd, jdir, os.environ.copy(), os.path.join(out, name + ".call"), 1800)
+    write_new(os.path.join(out, f"{name}.judgment.md"), result["result"])
+    print(name, len(result["result"]))

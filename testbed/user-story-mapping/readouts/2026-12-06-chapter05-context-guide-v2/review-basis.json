@@ -1,0 +1,100 @@
+{
+  "type": "documentation review with preserved illustrative maps",
+  "independent_executions": 0,
+  "cache_telemetry_available": false,
+  "new_model_runs_for_revision": 0,
+  "rating_scale": {
+    "2": "explicit reviewed instruction",
+    "1": "partial guidance",
+    "0": "absent or conflicting reviewed instruction"
+  },
+  "ratings": [
+    {
+      "pairing": "01-plugin-and-individual-skill",
+      "context": {
+        "Jeff": 2,
+        "Dean": 2
+      },
+      "staged_review": {
+        "Jeff": 2,
+        "Dean": 1
+      },
+      "release_development_distinction": {
+        "Jeff": 2,
+        "Dean": 0
+      },
+      "interpretation_of_zero": "0: the reviewed individual skill uses MVP/release framing without an explicit release-versus-development distinction."
+    },
+    {
+      "pairing": "02-plugin-and-workshop-skill",
+      "context": {
+        "Jeff": 2,
+        "Dean": 2
+      },
+      "staged_review": {
+        "Jeff": 2,
+        "Dean": 2
+      },
+      "release_development_distinction": {
+        "Jeff": 2,
+        "Dean": 0
+      },
+      "interpretation_of_zero": "0: the workshop explicitly equates Release 1 with the walking skeleton, conflicting with the reviewed Patton distinction."
+    }
+  ],
+  "original_method_record": "testbed/user-story-mapping/runs/2026-12-06-chatgpt-chapter05/method.json",
+  "source_records": [
+    {
+      "path": "testbed/user-story-mapping/scenarios/fixtures/morning-routine-backbone.md",
+      "sha256": "ff20b976b7606c3f1e92e443d76a2aa847f47b714c7515ab1b2ed553e63f9b12"
+    },
+    {
+      "path": "skills/user-story-mapping/SKILL.md",
+      "sha256": "4c2b20da16594cf6a0975b188a725357e4d15f782a2fb10b6327000aed53aa8d"
+    },
+    {
+      "path": "skills/user-story-mapping/template.md",
+      "sha256": "ac1f775c750218d1a209fd25d842edceb70f2e45747ebe847e8fa3250cd11d91"
+    },
+    {
+      "path": "skills/user-story-mapping-workshop/SKILL.md",
+      "sha256": "036ccadc23b0319d6c62c8e90d949e710af6faa6a5dbf4b353054d09022f9132"
+    },
+    {
+      "path": "skills/user-story-mapping-workshop/template.md",
+      "sha256": "b5fdd252c8f80b355a1f988bd5e550e71ea9941f3ac82dac9226c9de265155a2"
+    },
+    {
+      "path": "skills/workshop-facilitation/SKILL.md",
+      "sha256": "b7dadb6f3e1a6ae00d5748e307ed942f9a22146b707518e14171dfda0efb8295"
+    },
+    {
+      "path": "skills/epic-hypothesis/SKILL.md",
+      "sha256": "745140f00f5cf8822f85e04be42ffa53ff6c703c07ce897e48170cc5c2c4c552"
+    },
+    {
+      "path": "skills/user-story/SKILL.md",
+      "sha256": "8c2f2a32969bee146514d9270dbb88a4368392874c21e5a2523e8168db0bd2df"
+    },
+    {
+      "path": "skills/user-story-splitting/SKILL.md",
+      "sha256": "794946c875c8f4835cdd7b013d4e0a8769dde053f79c1e248d4352b0ec4a3ca4"
+    },
+    {
+      "path": "skills/epic-breakdown-advisor/SKILL.md",
+      "sha256": "244052238d2a0616fe7323610fde2f30b5749c43110d236c497c9d6e673a6dbe"
+    },
+    {
+      "path": "testbed/user-story-mapping/vendor/patton-story-mapping-plugin/skills/story-mapping-guide/SKILL.md",
+      "sha256": "69dbe869676b192b46d220812e7d3c982dcbfde3cafc2ed42be991209aca8c10"
+    },
+    {
+      "path": "testbed/user-story-mapping/vendor/patton-story-mapping-plugin/shared/story-mapping-concepts.md",
+      "sha256": "b4c3f5bee4b16f36ba35734a37c0114dcfdf96ef9b4b099c173f81af5fa71f95"
+    },
+    {
+      "path": "testbed/user-story-mapping/vendor/patton-story-mapping-plugin/shared/core-principles.md",
+      "sha256": "de727b611d1a1c4c8e8c6f4903ac5fe390985d064110e6de7a5b3c7d51967ee3"
+    }
+  ]
+}

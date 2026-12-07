@@ -1,8 +1,23 @@
 # Learning log: user story mapping
 
-> **Status: unreviewed. Shakedown, pre-review. Not a baseline.** Jeff Patton has not yet checked the
-> canon answer keys or seen these results. One try per entrant, one scenario, one model. Treat every
+> **Status: unreviewed. Shakedown with a method we have since dropped.** Not a baseline, and not
+> findings about either coach. One try per entrant, one scenario, one model. Treat every
 > entry as a lead to confirm, not a finding.
+
+## The biggest lesson so far: we were testing the wrong thing
+
+The canon-2 shakedown below handed each coach a finished map and graded the slices it produced,
+with an AI playing the user and an AI judge scoring against a rubric. That's how a programmer tests
+a function. It isn't how a product designer or a trainer would judge a coach. Both coaches here
+exist to help a person do the thinking. Patton's plugin says so on its cover: "It helps you do the
+thinking; it doesn't do it for you." Our test asked them to do the thinking for the learner, then
+graded the result. It also stripped out what makes each one what it is: one question at a time,
+the choices, the board.
+
+From Dec 6, 2026 the suite compares coaches through **sessions**: a learner who does the work, an
+observer who watches, a teach-back afterward, and a readout written as a story map of the session.
+See [sessions/README.md](sessions/README.md). The entries below are kept as a record of what the
+old method showed, not as findings about either coach.
 
 There is no winner section, on purpose. Each entry is a difference we saw and what it can teach.
 

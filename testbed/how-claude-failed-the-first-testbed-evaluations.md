@@ -5,6 +5,12 @@ and this is one of the better lessons it holds so far. The failures are mine.*
 
 ---
 
+**Update, December 6, 2026:** The original account below is retained as a record of the failed
+approach. A subsequent code review found additional evidence and reporting problems. Dean also
+clarified two points the lab had continued to miss: guided discovery is repo-wide, and a workshop
+can bring in related skills as the work requires. The follow-up at the end distinguishes those
+findings from the new, explicitly limited Chapter 5 applications in this conversation.
+
 Jeff Patton, who created user story mapping, published a story mapping plugin for Claude. His
 announcement listed this repository's two story mapping skills among the others he'd looked at.
 Dean saw an opportunity: put his skills side by side with the work of the person who invented the
@@ -161,7 +167,7 @@ is not evidence that the thing you meant to test was involved.
 
 Across the day I produced a harness, prompts, templates, render scripts, a readout generator, a
 learner card, a session guide and an observation sheet. Every one of them came before the use case
-and the readout format were settled with Dean. Most will be deleted.
+and the readout format were settled with Dean. That was the earlier cleanup plan; Dean subsequently directed that all existing evidence be preserved.
 
 **Why it happened:** building feels like progress. It's also how you spend a lot of effort answering
 a question nobody asked.
@@ -196,18 +202,151 @@ reading both sides' goals fairly, and showing the work.
   learn from it, including the method's own teaching.
 - **Agree on the question before building anything.**
 
-## What happens next
+## What the subsequent review found
 
-The next session starts from a handoff brief (`06DEC26.md` at the repository root) and does one
-thing: the comparison Dean asked for. It's canon-2 on Opus, with each of Dean's skills set against
-Jeff Patton's plugin. The readout will show:
-- the persona and the narrative, agreed with Dean first
-- the input map
-- the story map each coach produced, side by side, for each slice
-- the author's lesson
-- what each skill points you to next in its own library
+A plausible transcript is not a receipt for the experiment you meant to run. The audit found:
 
-No scores. Nothing built that wasn't asked for.
+- **“Valid” meant only that some skill had been invoked.** It did not establish that the requested
+  skill, scenario, model or deliverable had been used. Metadata now separates execution status,
+  expected and observed skill calls, requested and observed models, and review status.
+- **Failures could become ordinary dialogue.** The runners ignored nonzero process exits and
+  structured error responses. They now stop on errors, keep the attempt and do not retry
+  automatically. Output streams to new evidence files so an interruption retains what arrived.
+- **The report generator contained the conclusions.** It embedded the prose, numbers and quotes
+  instead of reading and checking the run evidence. Static editorial synthesis is not inherently
+  wrong, but running that generator could not verify its claims. It is retired; its source and
+  the old reports remain preserved.
+- **The simulated learner was being cued.** The card suggested reactions such as skimming a long
+  explanation. Reporting those reactions as independently discovered usability findings confused
+  scripted behavior with observation. An AI’s confidence was not evidence of a person's learning.
+- **An isolation assurance was copied into every run.** A dated probe claim was hardcoded, not
+  performed afresh. The scripts now describe the actual settings and whether a probe happened.
+- **Reruns could delete evidence.** They now refuse existing run/work directories and output files.
+- **The first leak fix was incomplete.** Removing a top-level answer key still left nested
+  `caught_if` grading rules inside the simulated user's trap data. Those nested fields are now
+  excluded too. A local regression check covers that specific failure.
+- **Simple input mistakes could waste a session.** The learner-card format is now checked before
+  calls, and suite paths are made absolute before a different working directory is used.
 
-The first testbed evaluation failed. The lessons from it are the first thing the testbed has to
-teach.
+The audit also checked a suspicion that did not hold up: the twelve highlighted readout quotations
+matched source passages after punctuation normalization. The three Morgan coach-session logs
+identified Opus and recorded the named skills. Those sessions happened. They answered the wrong
+exercise. That distinction matters more than calling every part fabricated.
+
+The evidence supports specific false or overstated claims. It does not establish intent to lie.
+
+## Two lessons the lab still needed to learn about this library
+
+**Guided discovery is not exclusive to the workshop type.** Every skill has an Input contract:
+use the context supplied, help uncover what matters, expose assumptions and explain the reasoning.
+A component skill is not permission to dump a template on someone. The detailed facilitation
+protocol is documented in [Guided Context Capture](../docs/guided-context-capture.md).
+
+**A workshop can bring in other skills.** Read its agenda and templates alongside `SKILL.md`.
+The story-mapping workshop template includes drafting stories and finding splitting candidates.
+A substantial proposed product change may benefit from `epic-hypothesis`; selected delivery tasks
+may call for `user-story`; oversized work may need `user-story-splitting` or
+`epic-breakdown-advisor`. These are useful moves when the situation calls for them, not a rule that
+every activity becomes an epic and every task becomes a ticket. A morning routine needs no invented
+software project to make it legitimate.
+
+The readout must distinguish what was available, recommended and actually used. It must also
+distinguish maintainer intent from current instructions: the main workshop file explicitly points
+to story writing but does not yet prescribe an epic-hypothesis handoff. Calling an intended handoff
+implemented would repeat the same attribution mistake in a new form.
+
+## What changed after Dean's corrections
+
+Dean authorized a Chapter 5 comparison in this conversation and explicitly replaced the earlier
+Opus request. No external Claude or Opus comparison was started. The three sets of instructions
+were applied here to the same supplied morning map and three outcomes, with one Jeff-informed
+application reused in both pairings:
+
+- [Jeff-informed approach alongside the standalone mapping skill](user-story-mapping/readouts/2026-12-06-chatgpt-chapter05/pairing-1-jeff-and-standalone.html)
+- [Jeff-informed approach alongside the workshop](user-story-mapping/readouts/2026-12-06-chatgpt-chapter05/pairing-2-jeff-and-workshop.html)
+
+These reports include the actual input and resulting maps, aligned outcome comparisons and full
+horizontal maps. They label proposed additions, account for related skills, and identify the
+conflict between outcome alternatives, cumulative releases and development slices. They do not
+invent a learner, dialogue, approvals or sentiment.
+
+There is a necessary limit: the same assistant already had the answer key and earlier analysis in
+context. These are source-informed worked applications, not independent agent trials or native
+plugin runs. Success cannot be attributed to the skills alone. Interactive pacing, delight and
+human learning were not measured. Potential delight is presented as something to check with
+people, not something people were observed to feel.
+
+Measurement itself is not the enemy. Dean clarified that descriptive measures can help learning
+when their definitions and evidence are visible. The new reports count activity headings retained
+and requested outcomes shown. Those counts do not establish the quality of every task, human
+understanding or a winner.
+
+The purpose of the entire testbed remains **practical and pedagogic in equal measure**. Show the
+work, explain the reasoning, preserve the limits, and let different approaches teach each other.
+A report about story mapping still needs the flipping story maps.
+
+
+## A further correction: readers need a decision brief, not experiment-shaped prose
+
+Dean's review of the first Chapter 5 readouts found that “Jeff-informed” and “standalone” did not
+clearly identify the skills or explain what ran. The maps looked alike because the same assistant
+had authored them from shared source material, corrected them against known lessons and reused
+one Jeff reference. There were no independent executions or cache records from which to conclude
+that caching caused the similarity.
+
+The [revised readouts](user-story-mapping/readouts/2026-12-06-chapter05-context-guide-v2/README.md)
+therefore call themselves instruction reviews with illustrative outputs. Each opens with one
+printed page for a Product Manager or Designer: their desired outcome, the actual skill names,
+context-specific starting advice, defined documentation-support ratings and a plain account of
+what happened. Setup, maps, supporting skills and evidence follow. The previous files remain
+unchanged. Better labels do not create the execution evidence the original work lacked.
+
+Avoiding every number was another overcorrection. A score can measure a defined property and
+help someone choose for their context. It becomes misleading when documentation support is passed
+off as observed performance, or when an AI's fictional feelings stand in for a person's response.
+The first page belongs to the practitioner trying to make a decision.
+
+
+## The lab-wide correction: strategy, guidance and the reader's order
+
+Dean specified the sequence for every lab: define the concept, explain similarities and differences,
+identify the audience's outcomes/objectives and the use case tried in individual sessions, then
+present high-level observations on page one. Put the first approach's templated output on its own
+page and the second approach's output on the next. Detailed inputs, evidence, inferences,
+assumptions and side-by-side scoring follow both outputs.
+
+The earlier Chapter 5 maps were authored in a shared conversation. They were not tests of Dean's
+skills in Guided mode. Describing them as instruction reviews acknowledged a limitation, but did
+not fulfill the guided trial request. More layout revisions could not supply the missing exchanges.
+The active lab contract now requires an explicit mode and supporting-skill scope before a trial,
+fresh individual sessions and honest Not observed entries when evidence does not exist.
+
+The dimensions must include strategic purpose, alternatives, evidence, learning and facilitation
+alongside artifact and execution usefulness. Dean's library is strategy-first and composable.
+A component is not an unguided generator; a workshop can bring in related methods. Treating either
+as a ticket factory misses the product's purpose. Choose by the job on your desk remains useful
+when it includes strategic and learning jobs, not only tactical outputs.
+
+The next Guided-with-Guided side-by-sides are authorized and their source inputs are prepared.
+No new fresh-session results are claimed until those sessions can actually execute. The former
+readouts stay preserved as evidence of what had to change, not as results of the missing trials.
+
+
+## The four fresh sessions that finally followed
+
+Dean explicitly authorized four fresh subagents, each with no inherited chat history and only its
+source input and allowed skill material. Two separate Jeff guide sessions were paired with the
+individual mapping skill and workshop respectively. The root answered questions only from the
+source and the user request; unknown obligations, preferences and travel facts stayed unknown.
+No invented learner or task-selection approval was added.
+
+The [resulting side-by-sides](user-story-mapping/readouts/2026-12-06-four-fresh-guided/README.md)
+show actual differences. The individual skill grouped eleven source activities beneath five
+broader headings while preserving the original steps and task IDs. The workshop retained the
+source columns and added separate uncertainty and candidate-emphasis rows. The two Jeff sessions
+also differed in artifact structure, so a single run is not a stable characterization of a skill.
+
+These are actual separate-context instruction applications with saved exchanges, not native Claude
+plugin executions or human-learning studies. The reports put concept and contextual relevance on
+page one, actual map outputs next, and detailed evidence/scoring afterward. No overall winner is
+needed for the differences to teach us something.

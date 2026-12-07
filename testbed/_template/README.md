@@ -1,39 +1,51 @@
-# <Framework name> suite
+# <Concept>: side-by-sides
 
-Evaluates AI skills and plugins that do **<framework>**, from <original author, source with link>.
-Part of the [testbed](../README.md).
+**Status:** <planned / trials in progress / complete / limited or failed>, <date>.
+Use the [lab contract](../CLAUDE.md) and [readout template](READOUT.md). No overall winner.
 
-**Status:** <drafted / run / shared with the original author / published>, <date>
+## Concept, audience and purpose
 
-## Checklist
+<Define the practice, its strategic purpose and the target reader. Explain the outcome/objectives
+for the reader, the exercise actor and the learning question separately. Identify common ground
+and meaningful differences between the named approaches. Do not invent a persona.>
 
-1. **Name the canon.** List the original author's public teaching material for this framework:
-   the book chapter, article, worked example or class exercise. You need at least one.
-2. **Write two or three field scenarios** (`scenarios/field-N-<name>.yaml`) for the situations
-   people bring most often. Each should test more than one thing.
-3. **Write one or two canon scenarios** (`scenarios/canon-N-<name>.yaml`) from that material.
-   Put the author's lesson in `answer_key`, in your own words, with the source cited.
-4. **Write the rubric** (`rubric.md`). Label each criterion's source.
-5. **Add entrants** (`entrants/<id>.yaml`): at least two, ideally from different authors.
-6. **Write predictions** in this README, dated, before any run: where you expect deltas, and
-   what you think they might teach.
-7. **Write the suite's `CLAUDE.md`**, so anyone's agent can run it after cloning (model it on
-   `../user-story-mapping/CLAUDE.md`).
-8. **Invite the originator** to check the canon answer keys before the first run.
-9. **After a run, write the learning log** (`LEARNING.md`, from the template). Share it with the
-   originator and every entrant's author before publishing.
+## Recorded trial choices - before execution
 
-## Scenarios
-
-| Scenario | Kind | Source | What it asks |
+| Choice | Approach A | Approach B | Why this fits the reader's job |
 |---|---|---|---|
+| Exact author / entry skill / package | | | |
+| Mode: Guided, Expert, Spitball or declared hybrid | | | |
+| Supporting-skill scope and named helpers/templates | | | |
+| Same source use case and starting input | | | |
+| Runtime, session separation and limitations | | | |
+| Participant or source-bounded operator; actual evidence expected | | | |
 
-## Entrants
+Guided discovery is repo-wide. [Guided Context Capture](../../docs/guided-context-capture.md)
+is the reference; do not create a competing protocol. Choose mode from the strategic and learning
+question, not convenience. Declare mode differences or transitions before attributing effects to
+skills. No invented learner responses or sentiment. Independent skill composition is legitimate;
+a workshop's supporting context is part of its scope, not an unfair extra by default.
 
-| Entrant | Author | What it is |
-|---|---|---|
+## Objectives and observations to examine
 
-## Predictions (<date>, before any run)
+<Define strategy, learning, facilitation and execution dimensions and applicable measures before
+running. State what the source can and cannot establish. No timing, cache or human-learning claims
+without corresponding evidence. Source review and observed behavior are different evidence types.>
 
-| Where | Expected | Why |
-|---|---|---|
+## Materials and evidence
+
+<Public canon source, supplied input, reconstruction notes, entry definitions/templates, allowed
+support, actual session records and resulting outputs. Preserve raw records and dated predictions.>
+
+## Readout
+
+Page 1: concept, similarities/differences, audience outcomes, use case/sessions, observations and
+Choose by the job on your desk. Pages 2 and 3: each approach's templated output on its own page,
+with extra pages if legibility requires. Afterward: inputs, inferences, assumptions, detailed
+side-by-side scoring and lessons. Use [READOUT.md](READOUT.md).
+
+## Notes before execution
+
+<Only actual observations belong in results. Leave pending results pending. A source-informed
+illustration is not a trial. Framework-author participation is optional; sharing needs maintainer
+instruction. The suite is a learning surface, not a software leaderboard.>

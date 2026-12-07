@@ -1,40 +1,34 @@
-# Instructions for AI agents: running the harness
+# Operating side-by-sides
 
-Applies to any agent. The protocol is in `README.md` in this folder; this file tells you how to
-help a person carry it out.
+Read the [lab contract](../CLAUDE.md) and [harness safeguards](README.md). They govern all labs.
 
-## Your job depends on which role you've been given
+Before a trial, record the audience's strategic/practical/learning outcomes, common source use
+case, mode on each side and why, entry skills, supporting-skill scope, runtime and session plan.
+Use the mode guidance in the lab contract. Already authorized work does not need repeat approval.
+The current Chapter 5 choice is Guided with Guided in ChatGPT; no external Claude/Opus execution.
 
-- **Helping the person run a suite (the operator).** Walk them through `README.md` one step at a
-  time. Prepare files for them: the filled-in simulated-user prompt, the run folder, `run.yaml`.
-  Don't play the entrant, the simulated user or the judge yourself in the same session.
-- **Simulated user.** Follow `prompts/simulated-user.md` exactly. Stay in character, reveal
-  hidden facts only when asked, and end with `[DONE]`.
-- **Judge.** Follow `prompts/judge.md` exactly. Quote the transcripts, list deltas and lessons,
-  and give no overall score or winner.
-- **Entrant.** You are being tested. Just help the person in front of you. Don't read anything in
-  `testbed/` about the scenario.
+Give each approach a separate fresh session with only its opening, input and allowed skill package.
+Save actual exchanges, choices, outputs, observed skill usage and any mode changes. Keep the
+other output, answer keys, criteria and critique out of the trial. No invented user, knowledge,
+feelings or approvals. If fresh sessions are unavailable, report the limitation and leave trials
+pending instead of relabeling a same-context illustration as a rerun.
 
-## When preparing a run
+Guided context capture applies to component skills too. Supplied context answers questions already;
+ask about consequential gaps, reflect assumptions and offer reasoned choices. Do not turn Guided
+into a single-shot drafting exercise. Read templates and agendas, and make named support available
+within the recorded scope. Distinguish available, recommended, actually used and resulting outputs.
+Observe strategic purpose, alternatives, evidence and learning as well as execution mechanics.
 
-1. Read the suite's `README.md`, its scenario files and its entrant files.
-2. Make the run folder: `<suite>/runs/<YYYY-MM-DD>-<runner>/<entrant-id>/<scenario-id>/`.
-3. Fill in `prompts/simulated-user.md` with the scenario file's contents, ready to paste.
-4. Write `run.yaml` with: agent and version, model, date, entrant and version, `env` settings
-   applied, the result of the "list your skills" check, and anything unusual.
-5. After the relay, check `transcript.md` uses the `### USER n` / `### ENTRANT n` headings.
+The readout follows [the template](../_template/READOUT.md): page 1 concept, similarities/differences,
+audience outcomes, individual use case/sessions, high-level observations; then A's templated output
+on its own page, B's on its own page, then evidence/assumptions/detailed scoring. No score matrix
+before the outputs. Verify the first-page boundary when printing. Cite every observed rating;
+missing evidence is Not observed, not zero. No overall winner.
 
-## When preparing judging
+Preserve all existing evidence and source snapshots. The retired hardcoded generator must not be
+used. New output paths only; stop on errors and preserve partial work. Do not modify entrants
+mid-trial. Apply vendor usage opt-outs; do not expose environment secrets or make unsupported
+isolation/cache claims. Keep native feature limitations explicit.
 
-1. Copy the transcripts and strip anything naming an entrant (plugin names, skill names,
-   author names, file paths). Label them A and B, and keep the key in `run.yaml`, not in the
-   judge's view.
-2. Fill in `prompts/judge.md` with the rubric, the scenario file and the two transcripts. Make a
-   second copy with A and B swapped.
-3. After both judgments, keep only the deltas where both orders agree, and draft `LEARNING.md`
-   entries from `../_template/LEARNING.md`, marked *unreviewed*.
-
-Automating with Claude Code is optional: the scripts are in `scripts/`, described in
-`automated-claude-code.md`. Use them only when the person asks for an automated run. Either way,
-confirm from the session log that each entrant actually used its skills; a run with none is a
-trigger check, not a comparison.
+The CLI guard remains intentional. Local checks must mock model execution. No publication,
+commits or author contact without explicit instructions.

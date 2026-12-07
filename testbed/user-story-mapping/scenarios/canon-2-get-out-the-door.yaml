@@ -16,6 +16,7 @@ use_case: |
   lesson is what slicing means: pick an outcome, and select the tasks that reach it. One
   backbone holds several alternative mornings. The narrative flow stays durable; only the
   tasks change with the goal.
+persona_author: "Claude, invented. The persona (Morgan) and its backstory do not come from the sources above or from Dean Peters. Dean supplied only the map. Replace with a persona Dean approves."
 persona: |
   You are Morgan, learning story mapping. You bring Patton's morning map from his book and
   ask for three slices, one at a time, in this order:

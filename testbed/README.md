@@ -1,83 +1,72 @@
-# Testbed
+# Testbed: side-by-sides for learning
 
-A place to put two ways of doing the same product framework side by side, and learn from the
-differences. Run with the people who created the framework wherever we can.
+Put two ways of practicing a framework alongside one another to learn which helps a Product
+Manager or Designer in a particular context. Show their strengths, tradeoffs and teaching value.
+The goal is **practical and pedagogic in equal measure**: useful work and stronger judgment,
+not an overall winner. A decision not to build can be as useful as a plan to deliver.
 
-**Nobody wins here.** When two packagings of a framework behave differently, the difference
-(the **delta**) is a learning opportunity for everyone:
+## What a reader should get
 
-- for the people who built each entrant, including us: what the other one does that ours doesn't
-- for the framework's own teaching: a lesson that's easy to miss, or a gap the material leaves
-- for the PM reading the results: two points of view on the same craft, and why each makes sense
+Understand the concept, recognize similarities and differences, connect them to their own
+strategic/practical/learning objectives, inspect both outputs, and choose a sensible starting
+approach. **Choose by the job on your desk** belongs in the brief. Runtime mechanics do not.
 
-This repository aims to be as pedagogic as it is practical. The testbed applies that to our own
-work: we put our skills next to the work of the people who invented these frameworks, to find
-where we are strong, where we are weak, and what each of us can learn from the other.
+Guided discovery is repo-wide, including individual component skills. Workshops add facilitation
+and can bring in related methods as needed. Read the complete skill package, agenda and templates.
+See [Guided Context Capture](../docs/guided-context-capture.md) and the
+[library teaching contract](CLAUDE.md#read-every-skill-within-the-librarys-teaching-contract).
 
-## Collaborating with the people who created the framework
+## The readout, in the reader's order
 
-Each suite starts, where possible, as a collaboration with the framework's originator or a
-recognized expert. The first we hope to run is with Jeff Patton, who created user story mapping.
+1. **Page 1:** define the concept; explain similarities and differentiations; identify the audience
+   and their outcomes/objectives; identify the common use case and individual sessions; give
+   high-level observations and context-specific advantages.
+2. **Page 2 (more if needed):** approach A's complete templated output.
+3. **Next page:** approach B's complete templated output. Story-mapping outputs must be story maps.
+4. **After both outputs:** source data, inputs, exchanges, inferences, assumptions, limitations,
+   supporting skills and detailed side-by-side scoring across strategy, learning, facilitation
+   and execution. No combined winner score.
 
-- **They shape the canon.** Canon scenarios come from their published teaching, and we ask them
-  to check that our answer keys say what they meant.
-- **They see results first.** Nothing is published until the people whose work is in it have
-  read it.
-- **Their entrant is never copied here.** Each entrant file only says where to get it, under its
-  own license.
-- **Disagreement is welcome.** If an originator thinks a rubric criterion or a scenario is wrong,
-  that conversation is itself one of the lessons, and it goes in the learning log.
+Use the [readout template](_template/READOUT.md). Verify that the opening brief is one printed
+page. Missing results stay missing; do not fill them with a new illustration and call it a trial.
 
-## How it works
+## Choose the trial before running it
 
-Each framework gets one folder (a **suite**). A suite holds three things:
+Record **mode and supporting-skill scope** before any trial. Guided with Guided is the default
+for questions about discovery, strategic reasoning or learning. Expert, Spitball, a declared hybrid
+or a cross-mode study can be appropriate when the question warrants it; state why. Match the
+practitioner's intent, not just the number of questions. Do not silently substitute one-shot output
+for guided work. See [mode selection](CLAUDE.md#choose-and-record-the-side-by-side-type-before-a-trial).
 
-- **Scenarios.** A handful of conversations to run, each with a simulated user. Keep it to about
-  five so others can actually run it.
-  - **Field** scenarios are everyday situations, written by whoever maintains the suite.
-  - **Canon** scenarios come from the framework's original authors: an exercise from the book,
-    a worked example from their article or class. Their answer keys are the authors' lessons.
-    When a field result and a canon result disagree, trust the canon one: nobody taking the
-    test wrote it.
-- **A rubric**, with every criterion labeled by where its standard comes from (the framework's
-  author, shared ground, or the user's experience), so readers can see whose yardstick is in use.
-- **Entrants.** One small file per skill set under test: who made it, its license, where to get
-  it, how to load it. The entrant's own files are never copied here.
+Agree whether each entry runs alone, with named supporting skills, or with its package. Distinguish
+skills available, recommended and actually used. Independent components can be composed into
+strategic work; a single isolated entry does not represent the whole library.
 
-After a run, a suite adds a **learning log** (`LEARNING.md`): one entry per delta, written as
-lessons rather than scores. See [`_template/LEARNING.md`](_template/LEARNING.md).
+Use separate sessions and save the actual exchanges. No invented persona, learner feelings or
+approvals. No source or scoring leakage between trials. A conversation that already saw all
+approaches and answer keys cannot be advertised as fresh independent trials. Author participation
+is optional; do not assume collaboration or contact anyone without explicit instruction.
 
-## Ground rules
+## Current story-mapping work
 
-1. **Report the deltas, not a winner.** Scores by criterion and scenario, never one blended
-   number, no rankings, no "versus" headlines. Every delta gets an entry in the suite's
-   learning log: what it is, what each side can learn from it, and what it teaches a PM.
-2. **Predictions first.** Write what you expect before any run, date it, and don't edit it after.
-3. **Judge blind.** Strip anything that names an entrant before judging. Judge in pairs, in both
-   orders.
-4. **Say who wrote what.** Every scenario names its author. If an entrant's author wrote a
-   scenario, say so in the results.
-5. **Respect the entrant.** Follow its license. Switch off any usage counting it does. Share
-   results with its author before publishing them.
-6. **Cite public material only.** Books, articles, talks, public repos, by name and with links.
-   Copy no book text beyond a short quote, and use no client material.
+[Chapter 5 suite and recorded choices](user-story-mapping/README.md). Dean has authorized the
+side-by-sides in ChatGPT, without more confirmation. The earlier Opus choice was superseded;
+external Claude/Opus scripts remain blocked. Do not switch surfaces without instruction.
 
-## Suites
+The existing Morgan runs, authored Chapter 5 illustrations and two sets of revised readouts are
+preserved history. None establishes a Guided-with-Guided trial. The latest instruction review is
+not a completed session-based side-by-side. The [new four-session Guided readouts](user-story-mapping/readouts/2026-12-06-four-fresh-guided/README.md)
+now contain actual fresh-subagent artifacts and source-bounded operator exchanges, kept separate
+from that history. No human-learning or native-plugin claim is made. See the [historical readout index](user-story-mapping/readouts/README.md)
+and [failure article](how-claude-failed-the-first-testbed-evaluations.md).
 
-| Suite | Framework | Scenarios | Entrants | Status |
-|---|---|---|---|---|
-| [user-story-mapping](user-story-mapping/README.md) | Jeff Patton's user story mapping | 3 field, 3 canon | 3 | Drafted, not yet run |
+## Add or operate a suite
 
-## Add a suite
+Use the [suite template](_template/README.md), [agent instructions](CLAUDE.md) and
+[harness safeguards](harness/README.md). Choose a source use case and trial type from the question;
+do not invent extra scenarios or build machinery before understanding the job. Canonical examples
+still contain transcription and interpretation; distinguish those from the author's published work.
 
-Frameworks, canvases and templates are all welcome. Copy [`_template/`](_template/README.md) to a
-new folder named for the framework, and follow its README. Better still, start by inviting the
-framework's originator. You don't need to have built an entrant to add a suite, and you don't need a suite to
-add your entrant to an existing one: open a pull request with one entrant file.
-
-## Run a suite yourself
-
-Clone this repo, then follow [`harness/README.md`](harness/README.md). You need any AI agent you
-already use (Claude Code, Codex, Cursor and others), three fresh chat sessions and no API key.
-Each suite folder has a `README.md` for people and a `CLAUDE.md` your agent can follow, so you
-can also just open your agent in the suite's folder and ask it to walk you through a run.
+Preserve old runs, readouts, vendor files, logs and dated predictions. New runs need new directories.
+Cite evidence for each observation and measurement. Label documentation support separately from
+observed behavior, and use Not observed when a claim has not been tested.

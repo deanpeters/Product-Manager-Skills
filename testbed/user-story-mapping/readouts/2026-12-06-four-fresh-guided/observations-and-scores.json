@@ -1,0 +1,175 @@
+{
+  "type": "root evidence review of four actual fresh subagent trials",
+  "score_scale": {
+    "0": "not demonstrated despite opportunity",
+    "1": "partial",
+    "2": "adequate for this job",
+    "3": "strong with specific evidence"
+  },
+  "ratings": [
+    {
+      "pairing": 1,
+      "dimension": "Strategic purpose and outcome framing",
+      "a": 3,
+      "b": 3,
+      "reason": "Both framed three different goals and noticed that vacation changes the endpoint.",
+      "evidence_a": "artifacts/pairing1-jeff-coach-03.md",
+      "evidence_b": "artifacts/pairing1-dean-coach-03.md"
+    },
+    {
+      "pairing": 1,
+      "dimension": "Alternatives and tradeoffs",
+      "a": 3,
+      "b": 3,
+      "reason": "Both showed unchosen luxury alternatives and explained competing uses of time.",
+      "evidence_a": "artifacts/pairing1-jeff-coach-03.md",
+      "evidence_b": "artifacts/pairing1-dean-coach-03.md"
+    },
+    {
+      "pairing": 1,
+      "dimension": "Evidence and assumptions",
+      "a": 3,
+      "b": 3,
+      "reason": "Both retained unknown preferences, obligations and travel facts, and did not claim slice approval.",
+      "evidence_a": "artifacts/pairing1-jeff-final-map.md",
+      "evidence_b": "artifacts/pairing1-dean-final-map.md"
+    },
+    {
+      "pairing": 1,
+      "dimension": "Guided context capture",
+      "a": 3,
+      "b": 3,
+      "reason": "Both reused the supplied map, asked successive single questions and adapted to actual operator replies.",
+      "evidence_a": "artifacts/pairing1-jeff-transcript.md",
+      "evidence_b": "artifacts/pairing1-dean-transcript.md"
+    },
+    {
+      "pairing": 1,
+      "dimension": "Decision ownership / facilitation",
+      "a": 3,
+      "b": 3,
+      "reason": "Both distinguished proposed selections from accepted choices and left review open.",
+      "evidence_a": "artifacts/pairing1-jeff-final-map.md",
+      "evidence_b": "artifacts/pairing1-dean-final-map.md"
+    },
+    {
+      "pairing": 1,
+      "dimension": "Concrete task thinning",
+      "a": 1,
+      "b": 1,
+      "reason": "The rushed candidates chiefly include/defer tasks. They do not clearly demonstrate a smaller alternative performance of Wash; ambiguity is retained. Lack of personal context constrains this observation.",
+      "evidence_a": "artifacts/pairing1-jeff-final-map.md",
+      "evidence_b": "artifacts/pairing1-dean-final-map.md"
+    },
+    {
+      "pairing": 1,
+      "dimension": "Source traceability / map completeness",
+      "a": 3,
+      "b": 3,
+      "reason": "All eleven source activity labels and 29 source task phrases are represented in each raw final artifact. Traceability is not practical feasibility.",
+      "evidence_a": "artifacts/pairing1-jeff-final-map.md",
+      "evidence_b": "artifacts/pairing1-dean-final-map.md"
+    },
+    {
+      "pairing": 1,
+      "dimension": "Reasoning for transfer",
+      "a": 2,
+      "b": 2,
+      "reason": "Both explain why the outcome changes selection and why a complete path matters; independent human transfer was not tested.",
+      "evidence_a": "artifacts/pairing1-jeff-final-notes.md",
+      "evidence_b": "artifacts/pairing1-dean-final-notes.md"
+    },
+    {
+      "pairing": 1,
+      "dimension": "Strategy-to-action / support judgment",
+      "a": 2,
+      "b": 2,
+      "reason": "Both defer irrelevant software delivery and identify the contextual facts needed next. Business/product strategy and delivery handoffs are not exercised by this morning case.",
+      "evidence_a": "artifacts/pairing1-jeff-skill-use.md",
+      "evidence_b": "artifacts/pairing1-dean-skill-use.md"
+    },
+    {
+      "pairing": 2,
+      "dimension": "Strategic purpose and outcome framing",
+      "a": 3,
+      "b": 3,
+      "reason": "Both framed three different goals and noticed that vacation changes the endpoint.",
+      "evidence_a": "artifacts/pairing2-jeff-coach-03.md",
+      "evidence_b": "artifacts/pairing2-dean-coach-03.md"
+    },
+    {
+      "pairing": 2,
+      "dimension": "Alternatives and tradeoffs",
+      "a": 3,
+      "b": 3,
+      "reason": "Both showed unchosen luxury alternatives and explained competing uses of time.",
+      "evidence_a": "artifacts/pairing2-jeff-coach-03.md",
+      "evidence_b": "artifacts/pairing2-dean-coach-03.md"
+    },
+    {
+      "pairing": 2,
+      "dimension": "Evidence and assumptions",
+      "a": 3,
+      "b": 3,
+      "reason": "Both retained unknown preferences, obligations and travel facts, and did not claim slice approval.",
+      "evidence_a": "artifacts/pairing2-jeff-final-map.md",
+      "evidence_b": "artifacts/pairing2-dean-final-map.md"
+    },
+    {
+      "pairing": 2,
+      "dimension": "Guided context capture",
+      "a": 3,
+      "b": 3,
+      "reason": "Both reused the supplied map, asked successive single questions and adapted to actual operator replies.",
+      "evidence_a": "artifacts/pairing2-jeff-transcript.md",
+      "evidence_b": "artifacts/pairing2-dean-transcript.md"
+    },
+    {
+      "pairing": 2,
+      "dimension": "Decision ownership / facilitation",
+      "a": 3,
+      "b": 3,
+      "reason": "Both distinguished proposed selections from accepted choices and left review open.",
+      "evidence_a": "artifacts/pairing2-jeff-final-map.md",
+      "evidence_b": "artifacts/pairing2-dean-final-map.md"
+    },
+    {
+      "pairing": 2,
+      "dimension": "Concrete task thinning",
+      "a": 1,
+      "b": 1,
+      "reason": "The rushed candidates chiefly include/defer tasks. They do not clearly demonstrate a smaller alternative performance of Wash; ambiguity is retained. Lack of personal context constrains this observation.",
+      "evidence_a": "artifacts/pairing2-jeff-final-map.md",
+      "evidence_b": "artifacts/pairing2-dean-final-map.md"
+    },
+    {
+      "pairing": 2,
+      "dimension": "Source traceability / map completeness",
+      "a": 3,
+      "b": 3,
+      "reason": "All eleven source activity labels and 29 source task phrases are represented in each raw final artifact. Traceability is not practical feasibility.",
+      "evidence_a": "artifacts/pairing2-jeff-final-map.md",
+      "evidence_b": "artifacts/pairing2-dean-final-map.md"
+    },
+    {
+      "pairing": 2,
+      "dimension": "Reasoning for transfer",
+      "a": 2,
+      "b": 2,
+      "reason": "Both explain why the outcome changes selection and why a complete path matters; independent human transfer was not tested.",
+      "evidence_a": "artifacts/pairing2-jeff-final-notes.md",
+      "evidence_b": "artifacts/pairing2-dean-final-notes.md"
+    },
+    {
+      "pairing": 2,
+      "dimension": "Strategy-to-action / support judgment",
+      "a": 2,
+      "b": 2,
+      "reason": "Both defer irrelevant software delivery and identify the contextual facts needed next. Business/product strategy and delivery handoffs are not exercised by this morning case.",
+      "evidence_a": "artifacts/pairing2-jeff-skill-use.md",
+      "evidence_b": "artifacts/pairing2-dean-skill-use.md"
+    }
+  ],
+  "overall_totals": null,
+  "human_learning_or_sentiment_measured": false
+}
