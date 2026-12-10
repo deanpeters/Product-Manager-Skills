@@ -1,10 +1,10 @@
 # Skill Catalog
 
-All **95 skills** in this library. Each links to its individual download ZIP in this folder — click, download, unzip, and upload the `SKILL.md` to Claude. No terminal required.
+All **97 skills** in this library. Each links to its individual download ZIP in this folder — click, download, unzip, and upload the `SKILL.md` to Claude. No terminal required.
 
 > New here? Read [`README.md`](README.md) first — it explains how to pick a pack and install.
 
-## Component Skills (36)
+## Component Skills (38)
 
 _Self-contained artifacts and templates._
 
@@ -14,6 +14,7 @@ _Self-contained artifacts and templates._
 | [`altitude-horizon-framework`](altitude-horizon-framework.zip) | Understand the PM-to-Director transition through altitude and horizon thinking. Use when diagnosing scope, time-horizon, or leadership-level gaps. |
 | [`assumption-mapping`](assumption-mapping.zip) | List the assumptions behind an idea and rank them by importance and evidence. Use when a plan feels solid and you need to find the beliefs it rests on before you commit. |
 | [`company-research`](company-research.zip) | Create a company research brief with executive quotes, product strategy, and org context. Use when preparing for interviews, competitive analysis, partnerships, or market-entry work. |
+| [`competitive-matrix`](competitive-matrix.zip) | Place your product and the persona's real alternatives on a benefit vs. differentiation 2x2. Use when you need an honest read of where you stand before writing a positioning statement. |
 | [`customer-journey-map`](customer-journey-map.zip) | Create a customer journey map across stages, touchpoints, actions, emotions, and metrics. Use when diagnosing a broken experience or aligning a team on the full customer flow. |
 | [`decision-rights-matrix`](decision-rights-matrix.zip) | Define who decides, who is consulted, and who is told for key product decisions, with one accountable person each. Use when decisions stall, get reopened, or go to whoever pushes hardest. |
 | [`eol-checklist`](eol-checklist.zip) | Build a phase-gated EOL checklist sized to the sunset, with a named owner on every item. Use when the decision to retire is made and you need the operational plan. |
@@ -26,6 +27,7 @@ _Self-contained artifacts and templates._
 | [`jobs-to-be-done`](jobs-to-be-done.zip) | Uncover customer jobs, pains, and gains in a structured JTBD format. Use when clarifying unmet needs, repositioning a product, or improving discovery and messaging. |
 | [`launch-metrics`](launch-metrics.zip) | Define launch success metrics, decision triggers, and 30/90/180-day reviews before launch. Use when you need to know early whether a launch is working and what you will do if it isn't. |
 | [`message-house`](message-house.zip) | Build a message house: one roof message, three value pillars, sourced proof, a foundation, and role and channel variants. Use when Marketing, Sales, and partners each tell a different story. |
+| [`now-next-later-roadmap`](now-next-later-roadmap.zip) | Build a strategic Now / Next / Later roadmap of product outcomes, with a tactical release plan of epics under it. Use when you need a roadmap that shows intent and learning, not features by date. |
 | [`pestel-analysis`](pestel-analysis.zip) | Analyze political, economic, social, technological, environmental, and legal forces. Use when external market shifts could materially affect a product, roadmap, or strategy. |
 | [`pm-role-charter`](pm-role-charter.zip) | Write a one-page charter for a PM role: what it owns, decides, influences, and is measured on. Use when expectations clash, scope creeps, or a PM is held accountable for things they can't control. |
 | [`pol-probe`](pol-probe.zip) | Define a Proof of Life probe to test a risky hypothesis cheaply. Use when you need harsh truth before building real product. |
@@ -44,7 +46,7 @@ _Self-contained artifacts and templates._
 | [`stakeholder-mapping`](stakeholder-mapping.zip) | Prioritize stakeholders using two complementary grids. Use when setting engagement strategy and surfacing whose voice needs elevating after stakeholder identification. |
 | [`storyboard`](storyboard.zip) | Create a six-frame storyboard that shows a user's journey from problem to solution. Use when you need a fast narrative for alignment, concept reviews, or demos. |
 | [`user-story`](user-story.zip) | Create user stories with Mike Cohn format and Gherkin acceptance criteria. Use when turning user needs into development-ready work with clear outcomes and testable conditions. |
-| [`user-story-mapping`](user-story-mapping.zip) | Create a user story map that lays out activities, steps, tasks, and release slices. Use when planning a workflow, backlog, or MVP around the user journey. |
+| [`user-story-mapping`](user-story-mapping.zip) | Create a user story map: activities, steps, tasks, and Now / Next / Later outcome slices. Use when you need a shared picture of how people get a job done before deciding what to do first. |
 | [`user-story-splitting`](user-story-splitting.zip) | Break a large story or epic into smaller deliverable stories using proven split patterns. Use when backlog items are too big for estimation, sequencing, or independent release. |
 
 ## Interactive Skills (34)
@@ -84,7 +86,7 @@ _Guided, multi-turn advisors that ask then recommend._
 | [`stakeholder-engagement-advisor`](stakeholder-engagement-advisor.zip) | Plan engagement for a specific stakeholder. Use when preparing an outreach, navigating resistance, or aligning a critical relationship before a key milestone. |
 | [`survey-design-advisor`](survey-design-advisor.zip) | Decide whether a survey is the right tool, then shape it. Use when you're about to send a survey and want to learn something real instead of collecting biased, unusable answers. |
 | [`tam-sam-som-calculator`](tam-sam-som-calculator.zip) | Calculate TAM, SAM, and SOM with explicit assumptions, methods, and caveats. Use when sizing a market for a product idea, business case, or executive review. |
-| [`user-story-mapping-workshop`](user-story-mapping-workshop.zip) | Run a user story mapping workshop with adaptive questions and a structured map output. Use when you need backbone activities, tasks, and release slices for a workflow. |
+| [`user-story-mapping-workshop`](user-story-mapping-workshop.zip) | Run a story mapping workshop from framing to a sliced map, offering neighbor skills along the way. Use when a team needs a shared map with Now / Next / Later outcome slices. |
 | [`vp-cpo-readiness-advisor`](vp-cpo-readiness-advisor.zip) | Guide the transition to VP or CPO across preparing, interviewing, landing, and recalibrating. Use when executive product scope is changing fast. |
 | [`workshop-facilitation`](workshop-facilitation.zip) | Facilitate workshop sessions in a one-step, multi-turn flow. Use when an interactive skill needs consistent pacing, options, and progress tracking. |
 
@@ -204,6 +206,7 @@ Shape a solution worth building and test the bet.
 
 **Differentiate**: Positioning and competitive sales tools
 
+- [`competitive-matrix`](competitive-matrix.zip): Place your product and the persona's real alternatives on a benefit vs. differentiation 2x2. Use when you need an honest read of where you stand before writing a positioning statement.
 - [`positioning-statement`](positioning-statement.zip): Create a Geoffrey Moore-style positioning statement. Use when clarifying who you serve, what problem you solve, your category, and why you're different from alternatives.
 - [`positioning-workshop`](positioning-workshop.zip): Run a positioning workshop that surfaces target customer, unmet need, category, benefits, and differentiation. Use when your product messaging feels fuzzy, generic, or misaligned.
 - [`battle-card-builder`](battle-card-builder.zip): Research and draft a competitive battle card from public evidence — every claim labeled and sourced. Use when a rep needs a field-action card, not a research report.
@@ -222,14 +225,15 @@ Turn the chosen solution into buildable work.
 
 - [`user-story`](user-story.zip): Create user stories with Mike Cohn format and Gherkin acceptance criteria. Use when turning user needs into development-ready work with clear outcomes and testable conditions.
 - [`user-story-splitting`](user-story-splitting.zip): Break a large story or epic into smaller deliverable stories using proven split patterns. Use when backlog items are too big for estimation, sequencing, or independent release.
-- [`user-story-mapping`](user-story-mapping.zip): Create a user story map that lays out activities, steps, tasks, and release slices. Use when planning a workflow, backlog, or MVP around the user journey.
-- [`user-story-mapping-workshop`](user-story-mapping-workshop.zip): Run a user story mapping workshop with adaptive questions and a structured map output. Use when you need backbone activities, tasks, and release slices for a workflow.
+- [`user-story-mapping`](user-story-mapping.zip): Create a user story map: activities, steps, tasks, and Now / Next / Later outcome slices. Use when you need a shared picture of how people get a job done before deciding what to do first.
+- [`user-story-mapping-workshop`](user-story-mapping-workshop.zip): Run a story mapping workshop from framing to a sliced map, offering neighbor skills along the way. Use when a team needs a shared map with Now / Next / Later outcome slices.
 - [`epic-breakdown-advisor`](epic-breakdown-advisor.zip): Break down epics into user stories with Humanizing Work split patterns. Use when a backlog item is too large to estimate, sequence, or deliver safely.
 
 **Decide**: Prioritization and roadmaps
 
 - [`prioritization-advisor`](prioritization-advisor.zip): Choose a prioritization framework based on stage, team context, and stakeholder needs. Use when deciding between RICE, ICE, value/effort, or another scoring approach.
 - [`roadmap-planning`](roadmap-planning.zip): Plan a strategic roadmap across prioritization, epic definition, stakeholder alignment, and sequencing. Use when turning strategy into a release plan that teams can execute.
+- [`now-next-later-roadmap`](now-next-later-roadmap.zip): Build a strategic Now / Next / Later roadmap of product outcomes, with a tactical release plan of epics under it. Use when you need a roadmap that shows intent and learning, not features by date.
 
 **Delegate**: Work with AI agents: orchestration, context engineering, readiness
 

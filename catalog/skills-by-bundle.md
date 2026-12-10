@@ -102,6 +102,7 @@ Hypotheses, probes, experiments, measurement
 
 Positioning and competitive sales tools
 
+- `competitive-matrix` - Place your product and the persona's real alternatives on a benefit vs. differentiation 2x2. Use when you need an honest read of where you stand before writing a positioning statement.
 - `positioning-statement` - Create a Geoffrey Moore-style positioning statement. Use when clarifying who you serve, what problem you solve, your category, and why you're different from alternatives.
 - `positioning-workshop` - Run a positioning workshop that surfaces target customer, unmet need, category, benefits, and differentiation. Use when your product messaging feels fuzzy, generic, or misaligned.
 - `battle-card-builder` - Research and draft a competitive battle card from public evidence — every claim labeled and sourced. Use when a rep needs a field-action card, not a research report.
@@ -124,8 +125,8 @@ User stories, splitting, story mapping, epic breakdown
 
 - `user-story` - Create user stories with Mike Cohn format and Gherkin acceptance criteria. Use when turning user needs into development-ready work with clear outcomes and testable conditions.
 - `user-story-splitting` - Break a large story or epic into smaller deliverable stories using proven split patterns. Use when backlog items are too big for estimation, sequencing, or independent release.
-- `user-story-mapping` - Create a user story map that lays out activities, steps, tasks, and release slices. Use when planning a workflow, backlog, or MVP around the user journey.
-- `user-story-mapping-workshop` - Run a user story mapping workshop with adaptive questions and a structured map output. Use when you need backbone activities, tasks, and release slices for a workflow.
+- `user-story-mapping` - Create a user story map: activities, steps, tasks, and Now / Next / Later outcome slices. Use when you need a shared picture of how people get a job done before deciding what to do first.
+- `user-story-mapping-workshop` - Run a story mapping workshop from framing to a sliced map, offering neighbor skills along the way. Use when a team needs a shared map with Now / Next / Later outcome slices.
 - `epic-breakdown-advisor` - Break down epics into user stories with Humanizing Work split patterns. Use when a backlog item is too large to estimate, sequence, or deliver safely.
 
 ### Decide
@@ -134,6 +135,7 @@ Prioritization and roadmaps
 
 - `prioritization-advisor` - Choose a prioritization framework based on stage, team context, and stakeholder needs. Use when deciding between RICE, ICE, value/effort, or another scoring approach.
 - `roadmap-planning` - Plan a strategic roadmap across prioritization, epic definition, stakeholder alignment, and sequencing. Use when turning strategy into a release plan that teams can execute.
+- `now-next-later-roadmap` - Build a strategic Now / Next / Later roadmap of product outcomes, with a tactical release plan of epics under it. Use when you need a roadmap that shows intent and learning, not features by date.
 
 ### Delegate
 

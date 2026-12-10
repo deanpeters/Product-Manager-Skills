@@ -47,10 +47,12 @@ Roadmap planning is the process of:
 ### Types of Roadmaps
 
 **Now/Next/Later Roadmap:**
-- **Now:** Current quarter (committed)
-- **Next:** Following quarter (high confidence)
-- **Later:** Future exploration (low confidence)
+- **Now:** Above 80% confidence (committed)
+- **Next:** About 50% confidence (validating)
+- **Later:** Below 30% confidence (exploring)
+- Horizons are confidence, not quarters: no dates, product outcomes as headlines
 - **Best for:** Agile teams, uncertainty, continuous discovery
+- **Build one:** `skills/now-next-later-roadmap/SKILL.md`
 
 **Theme-Based Roadmap:**
 - Organize by strategic themes (e.g., "Retention," "Enterprise Expansion," "Mobile Experience")
@@ -300,20 +302,22 @@ Q4 2026 (Exploration):
 **Alternative: Now/Next/Later Roadmap**
 
 ```
-NOW (Current Quarter):
-- Guided Onboarding
-- Enterprise SSO
-- Mobile-Optimized Workflows
+NOW (>80% confidence):
+- New users reach first value in their first session (guided onboarding)
+- Enterprise admins roll out without a support ticket (SSO)
+- Field users finish their work on a phone (mobile-optimized workflows)
 
-NEXT (Following Quarter):
-- Advanced Reporting
-- Slack Integration
-- Pricing Page Redesign
+NEXT (~50% confidence, validating):
+- Managers answer their own reporting questions (advanced reporting?)
+- Teams act on updates where they already talk (Slack integration?)
 
-LATER (Future):
-- Mobile App
-- AI Recommendations
-- Multi-Language Support
+LATER (<30% confidence, exploring):
+- Customers outside English-speaking markets succeed without help
+- The product suggests the next best action
+
+Headlines are outcomes; features sit in parentheses or in the release plan.
+No quarters: items move left as evidence raises confidence.
+See skills/now-next-later-roadmap/SKILL.md for the full format.
 ```
 
 **3. Validate with Engineering**

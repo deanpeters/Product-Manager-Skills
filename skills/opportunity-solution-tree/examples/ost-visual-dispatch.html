@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  Worked example of assets/ost-visual.html: Fieldlight's dispatch opportunity solution tree.
+  Fictional company. The selected solution becomes the Now slice of the story map
+  (see user-story-mapping-workshop/examples/story-map-visual-dispatch.html).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opportunity Solution Tree: The Dispatch Morning</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #b0bec5; --paper: #ffffff;
+    --outcome: #74a0ee; --opp: #ffe0b2; --opp-edge: #f57c00;
+    --sol: #fff9c4; --sol-edge: #f9a825; --exp: #e1bee7; --exp-edge: #8e24aa;
+    --fact: #c8e6c9; --inference: #bbdefb; --assumption: #ffcdd2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #f5f7fa; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--muted); margin-bottom: 16px; }
+  .meta b { color: var(--ink); }
+  .scroll { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 8px 24px; }
+  .levels { display: flex; gap: 10px; color: var(--muted); font-size: 12px; margin: 0 0 6px 8px; }
+  /* CSS tree: nested lists with connector lines */
+  .tree ul { position: relative; display: flex; justify-content: center; margin: 0; padding: 20px 0 0; }
+  .tree li { position: relative; list-style: none; text-align: center; padding: 20px 4px 0; }
+  .tree li::before, .tree li::after { content: ""; position: absolute; top: 0; right: 50%; width: 50%; height: 20px; border-top: 2px solid var(--line); }
+  .tree li::after { right: auto; left: 50%; border-left: 2px solid var(--line); }
+  .tree li:only-child::before, .tree li:only-child::after { display: none; }
+  .tree li:only-child { padding-top: 0; }
+  .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+  .tree li:last-child::before { border-right: 2px solid var(--line); border-radius: 0 6px 0 0; }
+  .tree li:first-child::after { border-radius: 6px 0 0 0; }
+  .tree ul ul::before { content: ""; position: absolute; top: 0; left: 50%; height: 20px; border-left: 2px solid var(--line); }
+  .tree { width: max-content; margin: 0 auto; }
+  .tree > ul { padding-top: 0; }
+  .node { display: inline-block; text-align: left; border-radius: 6px; padding: 8px 10px; max-width: 220px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .node small { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .node .kind { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .outcome { background: var(--outcome); color: #fff; max-width: 360px; font-weight: 600; }
+  .outcome .kind, .outcome small { color: #eef3fd; }
+  .opp { background: var(--opp); border-top: 4px solid var(--opp-edge); width: 210px; }
+  .sol { background: var(--sol); border-left: 4px solid var(--sol-edge); width: 142px; }
+  .sol.selected { outline: 3px solid var(--outcome); }
+  .sol.selected .kind::after { content: " ★ selected"; color: var(--outcome); font-weight: 700; }
+  .exp { background: var(--exp); border-left: 4px solid var(--exp-edge); width: 170px; }
+  .label { display: inline-block; font-size: 10px; padding: 0 6px; border-radius: 8px; margin-top: 4px; }
+  .label.fact { background: var(--fact); } .label.inference { background: var(--inference); } .label.assumption { background: var(--assumption); }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+  .notes section { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .notes h2 { font-size: 14px; margin: 0 0 6px; }
+  .notes ul { margin: 0; padding-left: 18px; }
+  @media print { body { background: #fff; padding: 0; } .scroll { border: 0; overflow: visible; } @page { size: landscape; margin: 10mm; } }
+</style>
+</head>
+<body>
+
+<h1>Opportunity Solution Tree: The Dispatch Morning</h1>
+<div class="meta">
+  <span><b>For:</b> Office dispatchers at 10-40 truck HVAC contractors</span>
+  <span><b>Business outcome it serves:</b> Cut first-year churn from 18% to 12%</span>
+  <span><b>Date:</b> 2026-12-10</span>
+</div>
+
+<div class="scroll">
+<div class="tree">
+  <ul>
+    <li>
+      <div class="node outcome"><span class="kind">Desired outcome</span>Dispatchers recover from a morning disruption in under ten minutes<small>Today: about 50 minutes (pilot timing, 5 shops)</small></div>
+      <ul>
+        <li>
+          <div class="node opp"><span class="kind">Opportunity</span>"When a tech calls in sick, I can't see who can cover"<br><span class="label fact">Fact: 10 of 12 interviews</span></div>
+          <ul>
+            <li>
+              <div class="node sol selected"><span class="kind">Solution</span>Suggested reshuffle techs can accept</div>
+              <ul>
+                <li><div class="node exp"><span class="kind">Experiment</span>Wizard of Oz: office sends a reshuffle by text at 3 shops for two weeks<small>Pass: recovery under 15 min</small></div></li>
+              </ul>
+            </li>
+            <li><div class="node sol"><span class="kind">Solution</span>Stranded-jobs view on the board</div></li>
+            <li><div class="node sol"><span class="kind">Solution</span>On-call tech rota</div></li>
+          </ul>
+        </li>
+        <li>
+          <div class="node opp"><span class="kind">Opportunity</span>"Customers call the office to ask where the tech is"<br><span class="label inference">Inference: call logs</span></div>
+          <ul>
+            <li><div class="node sol"><span class="kind">Solution</span>One-tap new window by text</div></li>
+            <li><div class="node sol"><span class="kind">Solution</span>Live tech-location link</div></li>
+            <li><div class="node sol"><span class="kind">Solution</span>Automatic delay alerts</div></li>
+          </ul>
+        </li>
+        <li>
+          <div class="node opp"><span class="kind">Opportunity</span>"My zones and rules live in the owner's spreadsheet"<br><span class="label fact">Fact: 9 of 12 interviews</span></div>
+          <ul>
+            <li><div class="node sol"><span class="kind">Solution</span>Import the spreadsheet's zones</div></li>
+            <li><div class="node sol"><span class="kind">Solution</span>Rules editor in plain words</div></li>
+            <li><div class="node sol"><span class="kind">Solution</span>Learn rules from past days<br><span class="label assumption">Assumption</span></div></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+</div>
+
+<div class="notes">
+  <section><h2>Why this solution first</h2><ul><li>Biggest, best-evidenced opportunity</li><li>Testable without building: the office can play the software for two weeks</li><li>Positioned top-right on the competitive matrix: setup from the shop's own spreadsheet</li></ul></section>
+  <section><h2>Where it goes next</h2><ul><li>The selected solution becomes the story map's Now slice</li><li>The outcome becomes a Now product outcome on the roadmap</li></ul></section>
+</div>
+
+</body>
+</html>

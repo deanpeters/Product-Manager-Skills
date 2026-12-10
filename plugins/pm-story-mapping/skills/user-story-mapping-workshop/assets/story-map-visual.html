@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!--
+  STORY MAP VISUAL: template
+
+  How to fill it (agents and humans):
+  1. Copy this file. Name it after the map, e.g. dispatch-story-map.html
+  2. Replace every [bracketed] value. Delete any block you don't need
+  3. Backbone, two rows. Row 1: one <th class="activity" colspan="N"> per activity (boulder),
+     left to right in story order, where N is its number of steps (1-4). Row 2: one
+     <th class="step"> per step (rock), in the same order
+  4. Slices: one <tbody class="slice now|next|later|alt"> per slice, top to bottom.
+     Each slice has a heading row (the outcome; its colspan = number of steps + 1) and one
+     cards row with exactly one <td> per STEP. Put 1-4 tasks (stones) per step across all
+     slices. Use <td class="empty"> when a slice has nothing under a step: empty columns
+     are part of the lesson, never delete them. Mark tasks added for one outcome with
+     class "card added". In the lanes, every card is a user story: put the person in
+     <span class="who"> and what they do after it. Steps (epics) never go in a lane.
+     For an everyday map, the "who" is just the person (or leave the span out)
+  5. Now Map only: add <span class="tag pain|joy|question|idea"> notes inside a card's cell
+  6. Keep everything inline: no scripts, no fonts or images from the web. The file must
+     open in any browser, offline, and print on one landscape page where possible
+
+  The markdown grid in the session is the source. This page is a view of it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Map: [Scope]</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #d9e2ec; --paper: #ffffff;
+    --activity: #ffe0b2; --activity-edge: #f57c00;
+    --task: #fff9c4; --task-edge: #f9a825;
+    --now: #74a0ee; --next: #61d2ad; --later: #fbb4b0; --alt: #b39ddb;
+    --pain: #ffcdd2; --joy: #c8e6c9; --question: #bbdefb; --idea: #e1bee7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #f5f7fa; }
+  header { margin-bottom: 16px; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--muted); }
+  .meta b { color: var(--ink); }
+  .scroll { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  table.map { border-collapse: separate; border-spacing: 8px 6px; min-width: 100%; }
+  th, td { vertical-align: top; text-align: left; }
+  th.corner { width: 92px; }
+  th.activity { background: var(--activity); border-top: 4px solid var(--activity-edge); border-radius: 6px; padding: 8px 10px; font-size: 15px; }
+  th.activity small, th.step small { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+  .card .who { display: block; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
+  th.step { min-width: 128px; background: #fff3e0; border-left: 4px solid var(--activity-edge); border-radius: 4px; padding: 6px 8px; font-size: 13px; }
+  .flow { color: var(--muted); font-size: 12px; padding: 0 2px 4px; }
+  tr.slice-head th { padding: 10px 10px 4px; font-weight: 600; border-top: 2px dashed var(--muted); }
+  tr.slice-head .label { display: inline-block; min-width: 62px; padding: 2px 8px; margin-right: 8px; border-radius: 4px; color: #fff; font-size: 12px; letter-spacing: .04em; }
+  tr.slice-head .rests { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 3px; }
+  tbody.now .label { background: var(--now); }  tbody.now th.side { border-left: 6px solid var(--now); }
+  tbody.next .label { background: var(--next); } tbody.next th.side { border-left: 6px solid var(--next); }
+  tbody.later .label { background: var(--later); color: var(--ink); } tbody.later th.side { border-left: 6px solid var(--later); }
+  tbody.alt .label { background: var(--alt); }  tbody.alt th.side { border-left: 6px solid var(--alt); }
+  th.side { width: 92px; }
+  .card { background: var(--task); border-left: 4px solid var(--task-edge); border-radius: 4px; padding: 6px 8px; margin-bottom: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .card.added { border-left-style: dashed; }
+  td.empty { border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); font-style: italic; font-size: 12px; padding: 6px 8px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 10px; margin: 2px 4px 0 0; }
+  .tag.pain { background: var(--pain); } .tag.joy { background: var(--joy); }
+  .tag.question { background: var(--question); } .tag.idea { background: var(--idea); }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+  .notes section { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .notes h2 { font-size: 14px; margin: 0 0 6px; }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; color: var(--muted); font-size: 12px; align-items: center; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+  @media print { body { background: #fff; padding: 0; } .scroll { border: 0; overflow: visible; } @page { size: landscape; margin: 10mm; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Story Map: [Scope]</h1>
+  <div class="meta">
+    <span><b>Kind of map:</b> [Now Map / Later Map]</span>
+    <span><b>For:</b> [People in the story]</span>
+    <span><b>Why it matters:</b> [Frame, one sentence; mark (Assumption) if assumed]</span>
+    <span><b>Date:</b> [YYYY-MM-DD]</span>
+  </div>
+</header>
+
+<div class="scroll">
+<div class="flow">The story, left to right →</div>
+<table class="map">
+  <thead>
+    <tr>
+      <th class="corner"></th>
+      <th class="activity" colspan="2"><small>Activity · boulder</small>[Activity 1]</th>
+      <th class="activity" colspan="1"><small>Activity · boulder</small>[Activity 2]</th>
+      <th class="activity" colspan="2"><small>Activity · boulder</small>[Activity 3]</th>
+    </tr>
+    <tr>
+      <th class="corner"></th>
+      <th class="step"><small>Step · rock · epic</small>[Step 1.1]</th>
+      <th class="step"><small>Step · rock · epic</small>[Step 1.2]</th>
+      <th class="step"><small>Step · rock · epic</small>[Step 2.1]</th>
+      <th class="step"><small>Step · rock · epic</small>[Step 3.1]</th>
+      <th class="step"><small>Step · rock · epic</small>[Step 3.2]</th>
+    </tr>
+  </thead>
+
+  <tbody class="slice now">
+    <tr class="slice-head"><th colspan="6"><span class="label">NOW</span>[Outcome: these people can do or get what, how we'd know]<span class="rests">Rests on: [top assumptions, labeled]</span></th></tr>
+    <tr>
+      <th class="side"></th>
+      <td><div class="card"><span class="who">[Who]</span>[does what]</div><div class="card"><span class="who">[Who]</span>[does what]</div></td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card added"><span class="who">[Who]</span>[story only this outcome needs]</div></td>
+      <td><div class="card"><span class="who">[Who]</span>[does what]</div></td>
+      <td class="empty">empty, by choice</td>
+    </tr>
+  </tbody>
+
+  <tbody class="slice next">
+    <tr class="slice-head"><th colspan="6"><span class="label">NEXT</span>[Outcome]<span class="rests">Rests on: [...]</span></th></tr>
+    <tr>
+      <th class="side"></th>
+      <td><div class="card"><span class="who">[Who]</span>[does what]</div></td>
+      <td><div class="card"><span class="who">[Who]</span>[does what]</div></td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card"><span class="who">[Who]</span>[does what]</div></td>
+    </tr>
+  </tbody>
+
+  <tbody class="slice later">
+    <tr class="slice-head"><th colspan="6"><span class="label">LATER</span>[Outcome]</th></tr>
+    <tr>
+      <th class="side"></th>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card"><span class="who">[Who]</span>[does what]</div></td>
+      <td><div class="card"><span class="who">[Who]</span>[does what]</div></td>
+      <td><div class="card"><span class="who">[Who]</span>[does what]</div></td>
+      <td class="empty">empty, by choice</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="legend">
+  <span><span class="swatch" style="background:var(--activity)"></span>Activity (boulder)</span>
+  <span><span class="swatch" style="background:#fff3e0;border-left:3px solid var(--activity-edge)"></span>Step (rock): an epic, stays in the backbone</span>
+  <span><span class="swatch" style="background:var(--task)"></span>Task (stone): a user story, in the lanes</span>
+  <span><span class="swatch" style="background:var(--task);border:1px dashed var(--task-edge)"></span>Added for this outcome</span>
+  <span><span class="swatch" style="background:var(--pain)"></span>Pain</span>
+  <span><span class="swatch" style="background:var(--joy)"></span>Joy</span>
+  <span><span class="swatch" style="background:var(--question)"></span>Question</span>
+  <span><span class="swatch" style="background:var(--idea)"></span>Idea</span>
+  <span>Dashed cell: no tasks in this slice, on purpose</span>
+</div>
+</div>
+
+<div class="notes">
+  <section><h2>Order that matters</h2><ul><li>[Dependency, e.g. Book job → Assign tech]</li></ul></section>
+  <section><h2>What changed during the session</h2><ul><li>[Earlier item: before → after, and why]</li></ul></section>
+  <section><h2>Next steps</h2><ul><li>[Only those that fit this map]</li></ul></section>
+</div>
+
+</body>
+</html>

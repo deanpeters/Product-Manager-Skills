@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--
+  Worked example of assets/roadmap-visual.html: Fieldlight's dispatch Now / Next / Later roadmap
+  (the same content as examples/sample.md). Fictional company.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now / Next / Later Roadmap: Dispatch</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #d9e2ec; --paper: #ffffff;
+    --business: #ffd88a; --now: #74a0ee; --next: #61d2ad; --later: #fbb4b0;
+    --epic: #fff9c4; --epic-edge: #f9a825; --tad: #ede7f6; --tad-edge: #8e24aa;
+    --fact: #c8e6c9; --inference: #bbdefb; --assumption: #ffcdd2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #f5f7fa; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .meta { color: var(--muted); margin-bottom: 16px; }
+  .board { display: grid; grid-template-columns: 34px 1fr 1fr 1fr; gap: 10px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .side { writing-mode: vertical-rl; transform: rotate(180deg); background: var(--business); border-radius: 6px; text-align: center; font-weight: 700; letter-spacing: .08em; font-size: 12px; padding: 8px 0; }
+  .business { grid-column: 2 / 5; border: 2px solid var(--now); border-radius: 8px; padding: 10px 14px; }
+  .business .kind, .col-head small, .kind { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .business b { font-size: 16px; }
+  .ladder { grid-column: 2 / 5; text-align: center; color: var(--muted); font-size: 12px; margin: -4px 0; }
+  .col-head { border-radius: 8px; text-align: center; padding: 8px; color: #fff; font-weight: 700; font-size: 18px; }
+  .col-head small { color: inherit; opacity: .9; font-weight: 400; }
+  .col-head.now { background: var(--now); } .col-head.next { background: var(--next); } .col-head.later { background: var(--later); color: var(--ink); }
+  .outcome { border: 2px solid var(--now); border-radius: 8px; padding: 10px 12px; background: #fbfdff; }
+  .outcome p { margin: 2px 0 6px; font-weight: 600; }
+  .why { font-size: 12px; color: var(--muted); }
+  .label { display: inline-block; font-size: 10px; padding: 0 6px; border-radius: 8px; margin-left: 4px; }
+  .label.fact { background: var(--fact); } .label.inference { background: var(--inference); } .label.assumption { background: var(--assumption); }
+  .divider { grid-column: 1 / 5; border-top: 3px dotted #9aa5b1; margin: 6px 0; position: relative; }
+  .divider span { position: absolute; right: 0; top: -10px; background: var(--paper); padding: 0 6px; font-size: 11px; color: var(--muted); }
+  .plan { display: flex; flex-direction: column; gap: 8px; }
+  .box { border: 2px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .box h3 { margin: 0 0 6px; font-size: 13px; }
+  .box h3 small { font-weight: 400; color: var(--muted); }
+  .epic { background: var(--epic); border-left: 4px solid var(--epic-edge); border-radius: 4px; padding: 6px 8px; margin-bottom: 6px; font-size: 13px; }
+  .tad { background: var(--tad); border-left: 4px solid var(--tad-edge); border-radius: 4px; padding: 6px 8px; margin-bottom: 6px; font-size: 13px; }
+  .epic small, .tad small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+  .capacity { margin-top: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin-top: 6px; font-size: 12px; }
+  .bar div { display: flex; align-items: center; padding: 0 8px; white-space: nowrap; }
+  .bar .planned { background: var(--now); color: #fff; }
+  .bar .room { background: repeating-linear-gradient(45deg, #eef2f7, #eef2f7 6px, #e3e8ef 6px, #e3e8ef 12px); color: var(--ink); }
+  .moves { margin-top: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .moves h2, .capacity h2 { font-size: 14px; margin: 0; }
+  .moves ul { margin: 6px 0 0; padding-left: 18px; }
+  @media print { body { background: #fff; padding: 0; } @page { size: landscape; margin: 10mm; } }
+</style>
+</head>
+<body>
+
+<h1>Now / Next / Later Roadmap: Dispatch</h1>
+<div class="meta">Fieldlight · 10-40 truck HVAC contractors · as of 2026-12-10 · No dates: items move left as evidence raises confidence</div>
+
+<div class="board">
+  <div class="side" style="grid-row: 1 / 5;">ROADMAP · STRATEGIC</div>
+  <div class="business"><span class="kind">Business outcome · what's in it for the business</span><b>Cut first-year churn among 10-40 truck HVAC shops from 18% to 12%</b></div>
+  <div class="ladder">▲ product outcomes ladder up to the business outcome ▲</div>
+
+  <div class="col-head now">NOW<small>&gt;80% confidence</small></div>
+  <div class="col-head next">NEXT<small>~50% confidence</small></div>
+  <div class="col-head later">LATER<small>&lt;30% confidence</small></div>
+
+  <div class="outcome"><span class="kind">Product outcome · what's in it for the customer</span><p>Dispatchers recover from a sick call in ten minutes, without calling every customer by hand</p><div class="why">5-shop pilot: 50 → 12 minutes <span class="label fact">Fact</span></div><div class="why">Ladders up: morning chaos is the top exit reason</div></div>
+  <div class="outcome"><span class="kind">Product outcome</span><p>Customers trust the new arrival window without calling the office</p><div class="why">Shops say customers call to check <span class="label inference">Inference</span></div><div class="why">Ladders up: office call volume is the second exit reason</div></div>
+  <div class="outcome"><span class="kind">Product outcome</span><p>The day plans itself around who's working</p><div class="why">Whether planning can be learned <span class="label assumption">Assumption</span></div><div class="why">Ladders up: removes the dispatcher bottleneck as shops grow</div></div>
+
+  <div class="divider"><span>release plan: governed by the outcomes above</span></div>
+
+  <div class="side" style="grid-row: 6 / 7;">RELEASE PLAN · TACTICAL</div>
+  <div class="plan">
+    <div class="box"><h3>Epics to do <small>· ladder up to the Now outcome</small></h3>
+      <div class="epic">If we show stranded jobs and suggest a reshuffle techs can accept, dispatchers recover in under ten minutes<small>Time box: 6 weeks</small></div>
+      <div class="epic">If customers get the new window in one tap, dispatchers stop spending the recovery on the phone<small>Time box: 3 weeks</small></div>
+    </div>
+  </div>
+  <div class="plan">
+    <div class="box"><h3>Epics to validate</h3>
+      <div class="epic">If customers see their tech's live location, "where's my tech" calls drop by a third<small>Time box: 4 weeks</small></div>
+      <div class="epic">If customers can rebook by replying to a text, office reschedule calls drop<small>Time box: 4 weeks</small></div>
+    </div>
+    <div class="box"><h3>Tiny Acts of Discovery <small>· to move Next → Now</small></h3>
+      <div class="tad">Fake-door tracking link in texts at 3 shops for two weeks<small>Moves it if: 40%+ click, and office calls drop</small></div>
+      <div class="tad">Concierge: office rebooks by text reply at 2 shops<small>Moves it if: 30%+ of reschedules handled by reply</small></div>
+    </div>
+  </div>
+  <div class="plan">
+    <div class="box"><h3>Tiny Acts of Discovery <small>· to move Later → Next</small></h3>
+      <div class="tad">Shadow 2 dispatchers for a morning; sort decisions into rules vs. judgment<small>Moves it if: two-thirds or more are rules</small></div>
+      <div class="why" style="margin-top:4px">No epics in Later. That's the point.</div>
+    </div>
+  </div>
+</div>
+
+<div class="capacity">
+  <h2>Capacity: leave room</h2>
+  <div class="bar"><div class="planned" style="width:55%">Outcome epics · 55%</div><div class="room" style="width:45%">Walk-ins, orphan epics, keep the lights on · 45%</div></div>
+</div>
+
+<div class="moves">
+  <h2>What moved and why</h2>
+  <ul><li>Pilot week 3: "Recover from a sick call" moved Next → Now. Recovery time 50 → 12 minutes in 5 shops</li></ul>
+</div>
+
+</body>
+</html>

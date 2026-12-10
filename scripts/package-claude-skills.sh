@@ -46,7 +46,7 @@ for skill_dir in "$ROOT"/skills/*; do
     sanitize_frontmatter_for_claude "$skill_dir/SKILL.md" "$target_dir/Skill.md"
   fi
 
-  for extra in template.md examples scripts; do
+  for extra in template.md examples scripts assets; do
     if [ -e "$skill_dir/$extra" ]; then
       cp -R "$skill_dir/$extra" "$target_dir/"
     fi

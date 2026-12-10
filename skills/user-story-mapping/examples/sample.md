@@ -58,20 +58,19 @@
 - Step 2: Send payment reminder
 - Step 3: Escalate if still unpaid
 
-### Tasks (Sample for Activity 4, Step 1: Create invoice):
+### Tasks (stones under Activity 4, Step 1: Create invoice), sliced:
 
-**MVP (Release 1):**
-- Task 1: Enter client name and contact info
-- Task 2: Add line items (description, hours, rate)
-- Task 3: Calculate total automatically
-- Task 4: Preview invoice before sending
+**NOW: A freelancer sends a correct invoice in five minutes, without a spreadsheet:**
+- Add line items, with the total calculated automatically
+- Preview the invoice before sending
 
-**Release 2:**
-- Task 5: Add logo and custom branding
-- Task 6: Save invoice templates for repeat clients
-- Task 7: Auto-populate line items from project notes
+**NEXT: Repeat clients take one click to bill:**
+- Start from a saved template for a repeat client
 
-**Future:**
-- Task 8: Generate invoices from time tracking data
-- Task 9: Multi-currency support
+**LATER: Invoices write themselves from tracked time:**
+- Generate the invoice from tracked time
+
+(The first draft had nine tasks under this one step. That's two or three rocks hiding in one:
+branding and currency moved to their own step, "Brand the invoice," instead of making this column
+longer.)
 ```

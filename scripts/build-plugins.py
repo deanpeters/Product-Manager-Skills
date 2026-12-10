@@ -11,6 +11,10 @@ For each bundle (Determine, Discover, Define, Develop, Deliver, Drive) this writ
 and upserts one entry per bundle into .claude-plugin/marketplace.json
 (every other entry in that file is left exactly as it is).
 
+It does the same for each `activity_plugins:` entry (e.g. story-mapping ->
+plugins/pm-story-mapping/): one activity walked as a chain of skills that live in
+the bundles, plus only the Core skills that activity lists.
+
 skills/ stays the ONLY place anyone edits. plugins/ is build output, like dist/.
 
 Why copies: a plugin installs in isolation, so it cannot reach sibling skills by
@@ -149,6 +153,90 @@ def bundle_readme(bname: str, bundle: dict, core: list[str], version: str) -> st
     return "\n".join(lines)
 
 
+def activity_skills(activity: dict) -> list[str]:
+    out: list[str] = []
+    for stop in activity["stops"].values():
+        out += [s for s in stop if s not in out]
+    return out
+
+
+def activity_readme(aname: str, activity: dict) -> str:
+    entry = activity["entry"]
+    lines = [
+        f"# PM Skills: {aname.replace('-', ' ').title()}",
+        "",
+        f"> {activity['summary']}",
+        "",
+        f"**Start here:** [`{entry}`](skills/{entry}/SKILL.md). It walks the activity and offers each stop "
+        "below when the session needs it. Every skill also runs on its own.",
+        "",
+        "Generated from `pm-skills.config.yaml`. Do not edit here: change the skill in "
+        "[`skills/`](https://github.com/deanpeters/Product-Manager-Skills/tree/main/skills) "
+        "and rebuild with `python3 scripts/build-plugins.py`.",
+        "",
+        "## Install",
+        "",
+        "```",
+        f"/plugin install {plugin_name(aname)} --marketplace deanpeters/Product-Manager-Skills",
+        "```",
+        "",
+        "## The chain",
+        "",
+    ]
+    for i, (sname, skills) in enumerate(activity["stops"].items(), 1):
+        lines.append(f"{i}. **{sname.replace('-', ' ').capitalize()}:** " + ", ".join(f"[`{s}`](skills/{s}/SKILL.md)" for s in skills))
+    core = activity.get("core") or []
+    lines += [""]
+    if core:
+        lines += ["## Also included", "", *[f"- [`{s}`](skills/{s}/SKILL.md)" for s in core], ""]
+    lines += [
+        "## License",
+        "",
+        "CC BY-NC-SA 4.0. See [LICENSING.md](https://github.com/deanpeters/Product-Manager-Skills/blob/main/LICENSING.md).",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def write_manifest(dest: str, manifest: dict) -> None:
+    os.makedirs(os.path.join(dest, ".claude-plugin"), exist_ok=True)
+    with open(os.path.join(dest, ".claude-plugin", "plugin.json"), "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, indent=2)
+        fh.write("\n")
+
+
+def build_activities(out_dir: str, cfg: dict, version: str) -> dict[str, dict]:
+    entries: dict[str, dict] = {}
+    for aname, activity in (cfg.get("activity_plugins") or {}).items():
+        pname = plugin_name(aname)
+        dest = os.path.join(out_dir, pname)
+        own = activity_skills(activity)
+        keep = set(own) | set(activity.get("core") or [])
+        for s in sorted(keep):
+            copy_skill(s, dest, keep)
+        desc = f"{activity['summary']} {len(own)} skills; start with {activity['entry']}."
+        write_manifest(dest, {
+            "name": pname,
+            "description": desc,
+            "version": version,
+            "author": {"name": "Dean Peters"},
+            "homepage": "https://github.com/deanpeters/Product-Manager-Skills",
+            "repository": "https://github.com/deanpeters/Product-Manager-Skills",
+            "license": "CC-BY-NC-SA-4.0",
+            "keywords": ["product-management", "pm", aname] + list(activity["stops"]),
+        })
+        with open(os.path.join(dest, "README.md"), "w", encoding="utf-8") as fh:
+            fh.write(activity_readme(aname, activity))
+        entries[pname] = {
+            "name": pname,
+            "source": f"./plugins/{pname}",
+            "description": desc,
+            "category": "activity-plugin",
+            "tags": ["pm", "activity", aname],
+        }
+    return entries
+
+
 def build(out_dir: str, cfg: dict, version: str) -> dict[str, dict]:
     core: list[str] = cfg.get("core") or []
     entries: dict[str, dict] = {}
@@ -184,14 +272,20 @@ def build(out_dir: str, cfg: dict, version: str) -> dict[str, dict]:
             "category": "lifecycle-bundle",
             "tags": ["pm", "bundle", bname] + list(bundle["motions"]),
         }
+    entries.update(build_activities(out_dir, cfg, version))
+    activities = cfg.get("activity_plugins") or {}
     top = os.path.join(out_dir, "README.md")
     with open(top, "w", encoding="utf-8") as fh:
         fh.write(
-            "# plugins/\n\n**Generated. Do not edit.** Each folder is one installable bundle, built from the "
-            "`bundles:` mapping in `pm-skills.config.yaml` by `scripts/build-plugins.py`. "
+            "# plugins/\n\n**Generated. Do not edit.** Each folder is one installable plugin, built from the "
+            "`bundles:` and `activity_plugins:` mappings in `pm-skills.config.yaml` by `scripts/build-plugins.py`. "
             "The source of truth is `skills/`.\n\n"
+            + "## Lifecycle bundles\n\n"
             + "\n".join(f"- [`{plugin_name(b)}`]({plugin_name(b)}/README.md): {d['summary']}" for b, d in cfg["bundles"].items())
             + "\n"
+            + ("\n## Activity plugins\n\n"
+               + "\n".join(f"- [`{plugin_name(a)}`]({plugin_name(a)}/README.md): {d['summary']}" for a, d in activities.items())
+               + "\n" if activities else "")
         )
     return entries
 
@@ -199,7 +293,7 @@ def build(out_dir: str, cfg: dict, version: str) -> dict[str, dict]:
 def upsert_marketplace(entries: dict[str, dict]) -> str:
     with open(MARKET, encoding="utf-8") as fh:
         market = json.load(fh)
-    keep = [p for p in market["plugins"] if p.get("category") != "lifecycle-bundle"]
+    keep = [p for p in market["plugins"] if p.get("category") not in ("lifecycle-bundle", "activity-plugin")]
     # bundle entries go right after the all-in-one entry, before per-skill entries
     idx = next((i for i, p in enumerate(keep) if p["name"] == "product-manager-skills"), -1) + 1
     market["plugins"] = keep[:idx] + list(entries.values()) + keep[idx:]
@@ -243,7 +337,8 @@ def main() -> int:
             for p in problems[:20]:
                 print(f"  - {p}", file=sys.stderr)
             return 1
-        print(f"Plugins OK: {len(cfg['bundles'])} bundles match pm-skills.config.yaml.")
+        n_act = len(cfg.get("activity_plugins") or {})
+        print(f"Plugins OK: {len(cfg['bundles'])} bundles and {n_act} activity plugins match pm-skills.config.yaml.")
         return 0
 
     if os.path.isdir(OUT):
@@ -253,7 +348,7 @@ def main() -> int:
     updated = upsert_marketplace(entries)  # read before opening the file for writing
     with open(MARKET, "w", encoding="utf-8") as fh:
         fh.write(updated)
-    print(f"Built {len(entries)} bundle plugins into plugins/ and updated marketplace.json.")
+    print(f"Built {len(entries)} plugins (bundles + activity plugins) into plugins/ and updated marketplace.json.")
     return 0
 
 

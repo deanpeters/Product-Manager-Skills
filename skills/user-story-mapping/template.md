@@ -38,4 +38,31 @@ For [Activity 1, Step 1]:
 - Task 1: [Detail Task 1 for Step 1 of Activity 1]
 - Task 2: [Detail Task 2 for Step 1 of Activity 1]
 - Task 3: [Detail Task 3 for Step 1 of Activity 1]
+
+### Order That Matters
+- [Dependency, e.g., "Book job → Assign tech"]
+
+### Slices (each named for an outcome)
+
+#### NOW: [These people can do or get what, how we'd know]
+- [Task] — [Activity]
+- [Activity with no tasks in this slice]: empty, by choice
+- Rests on: [assumptions, labeled]
+
+#### NEXT: [Outcome]
+- [Task] — [Activity]
+
+#### LATER: [Outcome]
+- [Task] — [Activity]
+
+(Now Map or everyday activity: use alternative outcomes instead of a sequence, and stop here.)
+
+### Story Map Grid
+One column per step (rock), grouped by activity (boulder); tasks (stones) in the cells.
+
+| | [Activity 1] › [Step 1.1] | [Activity 1] › [Step 1.2] | [Activity 2] › [Step 2.1] |
+|---|---|---|---|
+| **NOW:** [outcome] | [Task] | — (empty, by choice) | [Task] |
+| **NEXT:** [outcome] | [Task] | [Task] | — |
+| **LATER:** [outcome] | — | [Task] | [Task] |
 ```

@@ -1,5 +1,5 @@
 generated_from: skills/*/SKILL.md
-count: 95
+count: 97
 skills:
 - name: acquisition-channel-advisor
   description: Evaluate acquisition channels using unit economics, customer quality,
@@ -206,6 +206,20 @@ skills:
     \ what changed \u2014 a cited changelog plus flags naming which battle card or\
     \ positioning sections now need updating. Designed to run unattended on a loop\
     \ or schedule; an empty changelog is a valid, useful result."
+- name: competitive-matrix
+  description: Place your product and the persona's real alternatives on a benefit
+    vs. differentiation 2x2. Use when you need an honest read of where you stand before
+    writing a positioning statement.
+  type: component
+  path: skills/competitive-matrix/SKILL.md
+  bundle: define
+  motion: differentiate
+  intent: 'Place your product, and every alternative the persona could use instead,
+    on a two-axis matrix: benefit (x) and differentiation (y). Alternatives include
+    competitors, keeping what they have, doing it manually, hiring somebody, homegrown
+    tools, and rolling their own with AI. The matrix shows honestly where you stand,
+    which alternative you are really up against, and whether you have a position worth
+    taking. It hands the result to a positioning statement.'
 - name: competitive-research-snapshot
   description: Research a competitive landscape with cited snapshots, a comparison
     matrix, and so-what implications. Use when a product decision needs competitive
@@ -618,6 +632,22 @@ skills:
     value story built on real customer pains and gains and backed by proof, so the
     market hears value instead of a feature list. Turns a positioning statement into
     words customers will read, without inventing proof.
+- name: now-next-later-roadmap
+  description: Build a strategic Now / Next / Later roadmap of product outcomes, with
+    a tactical release plan of epics under it. Use when you need a roadmap that shows
+    intent and learning, not features by date.
+  type: component
+  path: skills/now-next-later-roadmap/SKILL.md
+  bundle: develop
+  motion: decide
+  intent: 'Build an outcome-based Now / Next / Later roadmap in the tradition of Janna
+    Bastow and C. Todd Lombardo: one business outcome on top, product outcomes in
+    three horizons sorted by confidence (Now above 80%, Next around 50%, Later below
+    30%), no dates. That is the strategic layer. Underneath sits the tactical release
+    plan, governed by it: epics, each a solution hypothesis bounded by a time box,
+    under the product outcome it serves (epics to do for Now, epics to validate plus
+    Tiny Acts of Discovery for Next, Tiny Acts of Discovery alone for Later). Items
+    move left as evidence raises confidence. Story map slices feed it directly.'
 - name: opportunity-solution-tree
   description: Build an Opportunity Solution Tree from outcomes to opportunities,
     solutions, and tests. Use when a stakeholder request needs problem framing before
@@ -1151,9 +1181,9 @@ skills:
     actionable development work that focuses on outcomes, ensures shared understanding
     between product and engineering, and provides testable success criteria.
 - name: user-story-mapping
-  description: Create a user story map that lays out activities, steps, tasks, and
-    release slices. Use when planning a workflow, backlog, or MVP around the user
-    journey.
+  description: 'Create a user story map: activities, steps, tasks, and Now / Next
+    / Later outcome slices. Use when you need a shared picture of how people get a
+    job done before deciding what to do first.'
   type: component
   path: skills/user-story-mapping/SKILL.md
   bundle: develop
@@ -1164,20 +1194,21 @@ skills:
     prioritize features based on user workflows, and identify gaps or opportunities
     in the user experience.
 - name: user-story-mapping-workshop
-  description: Run a user story mapping workshop with adaptive questions and a structured
-    map output. Use when you need backbone activities, tasks, and release slices for
-    a workflow.
+  description: Run a story mapping workshop from framing to a sliced map, offering
+    neighbor skills along the way. Use when a team needs a shared map with Now / Next
+    / Later outcome slices.
   type: interactive
   path: skills/user-story-mapping-workshop/SKILL.md
   bundle: develop
   motion: draft
-  intent: "Guide product managers through creating a user story map by asking adaptive\
-    \ questions about the system, users, workflow, and priorities\u2014then generating\
-    \ a two-dimensional map with backbone (activities), user tasks, and release slices.\
-    \ Use this to move from flat backlogs to visual story maps that communicate the\
-    \ big picture, identify missing functionality, and enable meaningful release planning\u2014\
-    avoiding \"context-free mulch\" where stories lose connection to the overall system\
-    \ narrative."
+  intent: 'Guide product managers and designers through the activity of story mapping,
+    one question at a time: frame who it''s for and why, tell the story as a backbone
+    of activities, fill in the tasks, see what depends on what, and slice it into
+    Now / Next / Later, each slice named for the outcome it achieves. The workshop
+    is the spine of a chain: at each stop it offers the neighbor skill that does that
+    job best (problem framing, personas, jobs, opportunities, positioning, storyboards,
+    assumptions, stories, splitting) without requiring any of them. Avoids "context-free
+    mulch," where stories lose their connection to the person and the outcome.'
 - name: user-story-splitting
   description: Break a large story or epic into smaller deliverable stories using
     proven split patterns. Use when backlog items are too big for estimation, sequencing,

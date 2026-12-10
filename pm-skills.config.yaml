@@ -78,7 +78,7 @@ bundles:
         skills: [derisk-measurement-advisor, lean-ux-canvas, pol-probe-advisor, pol-probe, recommendation-canvas, epic-hypothesis]
       differentiate:
         summary: "Positioning and competitive sales tools"
-        skills: [positioning-statement, positioning-workshop, battle-card-builder]
+        skills: [competitive-matrix, positioning-statement, positioning-workshop, battle-card-builder]
   develop:
     phase: "Create"
     summary: "Turn the chosen solution into buildable work."
@@ -91,7 +91,7 @@ bundles:
         skills: [user-story, user-story-splitting, user-story-mapping, user-story-mapping-workshop, epic-breakdown-advisor]
       decide:
         summary: "Prioritization and roadmaps"
-        skills: [prioritization-advisor, roadmap-planning]
+        skills: [prioritization-advisor, roadmap-planning, now-next-later-roadmap]
       delegate:
         summary: "Work with AI agents: orchestration, context engineering, readiness"
         skills: [agent-orchestration-advisor, ai-shaped-readiness-advisor, context-engineering-advisor]
@@ -136,3 +136,32 @@ bundles:
 
 # Shared infrastructure the other skills lean on. Not a bundle; shipped with each plugin.
 core: [workshop-facilitation, pm-skills-navigator, autonomous-investigation, pm-skill-creator, skill-authoring-workflow]
+
+# ---------------------------------------------------------------------------
+# Activity plugins: one activity, end to end, as a chain of skills that already
+# live in the bundles above. Each is generated into plugins/pm-<name>/ by
+# scripts/build-plugins.py, exactly like the bundles.
+#
+# Rules (enforced by scripts/check-bundles.py):
+#   - a skill keeps its ONE home in a bundle; appearing here is not a second home
+#   - every skill named here must exist; the entry skill must be in a stop
+#   - 'core' lists only the Core skills this activity needs (not all of them)
+# Stops are listed in the order the activity walks them. They are offers made by
+# the entry skill, never a pipeline: every skill still runs on its own.
+# ---------------------------------------------------------------------------
+activity_plugins:
+  story-mapping:
+    summary: "Story mapping as a chain: frame, empathize, open up, position, map and split (with Lawrence's patterns), envision, surface assumptions, (for software) stories, and a Now / Next / Later roadmap."
+    entry: user-story-mapping-workshop
+    stops:
+      frame: [problem-statement]
+      empathize: [proto-persona, jobs-to-be-done]
+      open-up: [opportunity-solution-tree]
+      position: [competitive-matrix, positioning-statement]
+      map: [user-story-mapping-workshop, user-story-mapping]
+      splitting: [user-story-splitting]
+      envision: [storyboard]
+      surface-assumptions: [assumption-mapping, epic-hypothesis]
+      stories: [user-story]
+      roadmap: [now-next-later-roadmap, roadmap-planning]
+    core: [workshop-facilitation]

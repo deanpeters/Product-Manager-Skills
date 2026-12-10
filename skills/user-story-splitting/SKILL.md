@@ -63,6 +63,7 @@ Based on Richard Lawrence and Peter Green's "Humanizing Work Guide to Splitting 
 - Story is too large for a single sprint
 - Multiple "When" or "Then" statements in acceptance criteria
 - Epic needs to be broken down into deliverable increments
+- **Story mapping:** the same patterns are the hammer that breaks a map's steps (rocks, effectively epics) out of activities (boulders), and tasks (stones, often user stories) out of steps. See `skills/user-story-mapping-workshop/SKILL.md`
 - Team can't reach consensus on story size or scope
 - Story has multiple personas or workflows bundled together
 

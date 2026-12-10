@@ -1,18 +1,19 @@
 ---
 name: user-story-mapping
 argument-hint: "[product or workflow]"
-description: Create a user story map that lays out activities, steps, tasks, and release slices. Use when planning a workflow, backlog, or MVP around the user journey.
+description: "Create a user story map: activities, steps, tasks, and Now / Next / Later outcome slices. Use when you need a shared picture of how people get a job done before deciding what to do first."
 intent: >-
   Visualize the user journey by creating a hierarchical map that breaks down high-level activities into steps and tasks, organized left-to-right as a narrative flow. Use this to build shared understanding across product, design, and engineering, prioritize features based on user workflows, and identify gaps or opportunities in the user experience.
 type: component
 theme: pm-artifacts
 best_for:
   - "Laying out activities, steps, and tasks across a user's workflow"
-  - "Slicing a backlog into releases that each deliver something usable"
+  - "Slicing a map into Now / Next / Later, each slice named for the outcome it achieves"
   - "Finding the gaps in a journey before they become production surprises"
 scenarios:
   - "We have a flat backlog and no sense of the user's actual workflow"
-  - "I need to slice this into releases that each deliver something usable"
+  - "I need to decide what we do Now, Next, and Later, and why"
+  - "I want to map how our customers do this today before we design anything"
 estimated_time: "30-60 min"
 ---
 
@@ -31,7 +32,7 @@ Anything supplied with the invocation itself — text after the skill name, a pa
 
 **Arriving empty-handed? That works too.** The skill asks whose journey you're mapping and what they're trying to get done, then builds backbone → tasks → slices.
 
-**Example invocation:** `Story map for our expense-reporting flow, from receipt capture to reimbursement, with an MVP slice for the pilot.`
+**Example invocation:** `Story map for our expense-reporting flow, from receipt capture to reimbursement, with a Now slice for the pilot.`
 
 ## Key Concepts
 
@@ -39,13 +40,14 @@ Anything supplied with the invocation itself — text after the skill name, a pa
 Invented by Jeff Patton, story mapping organizes work into a 2D structure:
 
 **Horizontal axis (left-to-right):** User journey over time
-- **Backbone:** High-level activities the user performs
-- **Steps:** Specific actions within each activity
-- **Tasks:** Detailed work required to complete each step
+- **Activities (boulders):** High-level activities the user performs, each with a goal
+- **Steps (rocks):** 1-4 per activity; the parts of the activity, in story order. In software, effectively epics
+- **Tasks (stones):** 1-4 per step; what a person actually does. In software, often user stories
 
-**Vertical axis (top-to-bottom):** Priority and releases
-- **Top rows:** Essential tasks (MVP / Release 1)
-- **Lower rows:** Nice-to-have tasks (Future releases)
+Take a boulder, hit it with a hammer, and it breaks into a few rocks; hit each rock and you get stones. The small ranges are the point: a boulder with seven rocks is two boulders, and a rock with seven stones is two rocks.
+
+**Vertical axis (top-to-bottom):** The body of the map: details, alternatives, and what goes wrong
+- **Slice lines** drawn across the map decide what's in each outcome: Now, Next, Later
 
 ### Story Map Structure
 
@@ -64,12 +66,29 @@ Segment → Persona → Narrative (User's goal)
   ...            ...            ...            ...            ...
 ```
 
+### Now Map or Later Map
+- **Now Map:** how people get the job done today, with pains, joys, questions and workarounds. Start here when you don't know the people or problem well yet
+- **Later Map:** how they could do it with something that doesn't exist yet. Same concepts, different job
+
+### Slices Are Named for Outcomes
+Each slice line answers: "What's the least we do to get **this outcome** for **these people**?"
+- **Now / Next / Later:** two lines, three lanes. Now is the first outcome, Next builds on it, Later is what you're deliberately not doing yet. **The lanes hold user stories (tasks)**; activities and steps (epics) stay in the backbone. The map is the engineering team's granularity; the outcome-based roadmap (`skills/now-next-later-roadmap/SKILL.md`) rolls it up, showing the steps as epics in its release plan, laddering up to product outcomes
+- **Alternative outcomes:** for a Now Map or an everyday activity, slices can be different goals on the same backbone (Patton's "out the door in a few minutes" vs. "the most luxurious morning"), not a sequence
+- **Activities and steps never move:** they stay on the map even when a lane has no stories under them. The empty column shows what that outcome leaves out
+- **Slicing changes tasks, not just cuts them:** an outcome can add tasks only it needs
+
+### The Walking Skeleton Is a Build Tactic, Not a Slice
+The walking skeleton is the thinnest end-to-end version a team *builds first* to prove the parts connect and expose technical risk. Jeff Patton keeps it separate from release slicing: choose the outcome slice first, then plan how to build it. It applies only when software is being built. Labeling the first slice "Walking Skeleton (MVP)" swaps a product decision for a build tactic.
+
+### Guardrail: Everyday Maps Stop at the Map
+A map of an everyday activity (a morning routine) or a Now Map with no solution yet ends at the sliced map and what it teaches. No epics, no stories, no walking skeleton.
+
 ### Why This Works
 - **User-centric:** Organizes work around user goals, not engineering modules
 - **Shared understanding:** Product, design, engineering all see the same journey
-- **Prioritization clarity:** Top tasks = MVP, lower tasks = future iterations
+- **Outcome clarity:** each slice says what result it buys for whom, so "why this first?" has an answer
 - **Gap identification:** Missing steps or tasks become obvious
-- **Release planning:** Draw horizontal "release lines" to define scope
+- **Systems view:** the whole activity in one picture shows what depends on what
 
 ### Anti-Patterns (What This Is NOT)
 - **Not a Gantt chart:** This isn't project management—it's user journey visualization
@@ -80,7 +99,7 @@ Segment → Persona → Narrative (User's goal)
 - Kicking off a new product or major feature
 - Aligning stakeholders on user workflow
 - Prioritizing backlog based on user needs
-- Identifying MVP vs. future releases
+- Deciding what to do Now, Next, and Later, and why
 - Onboarding new team members to the product vision
 
 ### When NOT to Use This
@@ -137,7 +156,7 @@ What is the user trying to accomplish? Frame this as a Jobs-to-be-Done statement
 ---
 
 ### Step 3: Identify Activities (Backbone)
-List 3-5 high-level activities the persona engages in to fulfill the narrative. These form the backbone of your map.
+List 3-6 high-level activities (boulders) the persona engages in to fulfill the narrative. With their steps, these form the backbone of your map.
 
 ```markdown
 ### Activities:
@@ -151,12 +170,12 @@ List 3-5 high-level activities the persona engages in to fulfill the narrative. 
 **Quality checks:**
 - **Sequential:** Activities happen in order (left-to-right)
 - **User actions:** Describe what the user *does*, not what the product *provides*
-- **3-5 activities:** Too few = oversimplified, too many = overwhelming
+- **3-6 activities:** Too few = oversimplified, too many = overwhelming
 
 ---
 
-### Step 4: Break Activities into Steps
-For each activity, list 3-5 steps that detail how the activity is carried out.
+### Step 4: Break Activities into Steps (Rocks)
+For each activity, list 1-4 steps that detail how the activity is carried out. More than four means the activity is really two. For software, break along Richard Lawrence's Humanizing Work patterns, usually **workflow steps** or **business rule variations** (see `skills/user-story-splitting/SKILL.md`).
 
 ```markdown
 ### Steps:
@@ -166,7 +185,6 @@ For each activity, list 3-5 steps that detail how the activity is carried out.
 - Step 2: [Detail step 2, e.g., "Draft project proposal"]
 - Step 3: [Detail step 3, e.g., "Negotiate timeline and budget"]
 - Step 4: [Optional step 4]
-- Step 5: [Optional step 5]
 
 **For Activity 2: [Activity Name]**
 - Step 1: [Detail step 1]
@@ -181,8 +199,8 @@ For each activity, list 3-5 steps that detail how the activity is carried out.
 
 ---
 
-### Step 5: Break Steps into Tasks
-For each step, list 5-7 tasks that must be completed.
+### Step 5: Break Steps into Tasks (Stones)
+For each step, list 1-4 tasks a person does. More than four means the step is really two. For software, break along Lawrence's patterns (**data variations**, **business rule variations**, **acceptance criteria complexity**, **external dependencies**); when nobody knows enough to split, run a **Tiny Act of Discovery** first.
 
 ```markdown
 ### Tasks:
@@ -192,9 +210,6 @@ For each step, list 5-7 tasks that must be completed.
 - Task 2: [Detail task 2, e.g., "Identify key deliverables"]
 - Task 3: [Detail task 3, e.g., "Note budget constraints"]
 - Task 4: [Detail task 4, e.g., "Clarify timeline expectations"]
-- Task 5: [Detail task 5, e.g., "List open questions for client"]
-- Task 6: [Optional task 6]
-- Task 7: [Optional task 7]
 
 **For Activity 1, Step 2: [Step Name]**
 - Task 1: [Detail task 1]
@@ -204,17 +219,32 @@ For each step, list 5-7 tasks that must be completed.
 **Quality checks:**
 - **Granular:** Tasks are small, specific actions
 - **User-facing or behind-the-scenes:** Include both (e.g., "Send email" and "Receive confirmation")
-- **Prioritizable:** You'll prioritize tasks vertically (top = essential, bottom = nice-to-have)
+- **Sliceable:** Each task is small enough to sit above or below a slice line on its own
 
 ---
 
-### Step 6: Prioritize Vertically
-Arrange tasks top-to-bottom by priority:
-- **Top rows:** MVP / Release 1 (must-have)
-- **Middle rows:** Release 2 (important but not critical)
-- **Bottom rows:** Future / Nice-to-have
+### Step 6: Slice by Outcome: Now / Next / Later
+Draw two slice lines across the map. For each slice:
+1. **Name the outcome first:** "[These people] can [do or get what], [how we'd know]"
+2. **Move below the line** every task that outcome doesn't need. Activities stay, even if empty
+3. **Add** any task only this outcome needs
+4. **Note the assumptions** the slice rests on (see `skills/assumption-mapping/SKILL.md`)
 
-Draw horizontal "release lines" to demarcate scope.
+```markdown
+### NOW: [Outcome]
+- [Task] — [Activity]
+### NEXT: [Outcome]
+- [Task] — [Activity]
+### LATER: [Outcome]
+- [Task] — [Activity]
+```
+
+**Quality checks:**
+- **Outcome, not tier:** If a slice reads "must-haves," it's a priority tier. Rename it for the result it buys
+- **For whom:** Each outcome names the people who get it
+- **Now Map or everyday activity?** Use alternative outcomes instead of a sequence, and stop at the map
+
+**Software only, after slicing:** write the Now lane's user stories in full (`skills/user-story/SKILL.md`) and split any that are still too big (`skills/user-story-splitting/SKILL.md`). Find the walking skeleton when the build has real unknowns.
 
 ---
 
@@ -224,6 +254,14 @@ Review the map and ask:
 - Are there pain points we're not addressing?
 - Are there opportunities to delight users?
 - Do all activities flow logically?
+- What depends on what? Mark the order that matters; it constrains every slice
+
+### Step 8: Draw It
+Lay the map out as the **Story Map Grid** in `template.md`: activities across the top, slices
+down the side, empty cells left visible. A map people can see beats one they have to read. For a
+shareable page that looks like a wall of sticky notes, the workshop's
+`skills/user-story-mapping-workshop/assets/story-map-visual.html` turns the grid into one
+self-contained HTML file.
 
 ---
 
@@ -249,7 +287,7 @@ See `examples/sample.md` for a full story map example.
 
 **Consequence:** Map becomes overwhelming and loses focus.
 
-**Fix:** Consolidate. If you have 10 activities, you're likely mixing activities with steps. Aim for 3-5 high-level activities.
+**Fix:** Consolidate. If you have 10 activities, you're likely mixing activities with steps. Aim for 3-6 activities, each with 1-4 steps.
 
 ---
 
@@ -262,16 +300,25 @@ See `examples/sample.md` for a full story map example.
 
 ---
 
-### Pitfall 4: Ignoring Vertical Prioritization
-**Symptom:** All tasks at the same level—no MVP vs. future releases defined
+### Pitfall 4: Slices Without Outcomes
+**Symptom:** No slice lines at all, or slices labeled "Release 1 / 2 / 3" and filled by must-have, should-have, nice-to-have
 
-**Consequence:** No clarity on what to build first.
+**Consequence:** No answer to "why this first?"; the roadmap becomes a feature list.
 
-**Fix:** Explicitly prioritize. Draw release lines. Force hard choices about what's MVP.
+**Fix:** Draw Now / Next / Later and name each slice for the outcome it buys, for whom.
 
 ---
 
-### Pitfall 5: Mapping in Isolation
+### Pitfall 5: The Walking Skeleton as the MVP
+**Symptom:** The first slice is labeled "Walking Skeleton (MVP)"
+
+**Consequence:** A build tactic replaces a product decision. On an everyday Now Map, the label makes no sense at all.
+
+**Fix:** Slice by outcome first. Find the walking skeleton afterwards, only when software is being built.
+
+---
+
+### Pitfall 6: Mapping in Isolation
 **Symptom:** PM creates the map alone, then presents it to the team
 
 **Consequence:** No shared ownership or understanding.
@@ -287,9 +334,14 @@ See `examples/sample.md` for a full story map example.
 - `skills/jobs-to-be-done/SKILL.md` — Informs the narrative and activities
 - `skills/user-story/SKILL.md` — Tasks from the map become user stories
 - `skills/problem-statement/SKILL.md` — Problem statement frames the narrative
+- `skills/user-story-mapping-workshop/SKILL.md` — The facilitated version, with neighbor skills offered along the way
+- `skills/user-story-splitting/SKILL.md` — Splitting stories from the Now slice (software only)
+- `skills/now-next-later-roadmap/SKILL.md` — The roll-up: the map's steps become release-plan epics, laddering up to outcomes
 
 ### External Frameworks
-- Jeff Patton, *User Story Mapping* (2014) — Origin of the story mapping technique
+- Richard Lawrence & Peter Green, *The Humanizing Work Guide to Splitting User Stories* — The patterns for breaking steps (epics) and tasks (stories)
+- Jeff Patton, *User Story Mapping* (2014) — Origin of the story mapping technique; slicing by outcome, and release slicing kept separate from development strategy
+- C. Todd Lombardo et al., *Product Roadmaps Relaunched* (2017) — Now / Next / Later
 - Teresa Torres, *Continuous Discovery Habits* (2021) — Opportunity solution trees (complementary to story maps)
 
 ### Dean's Work

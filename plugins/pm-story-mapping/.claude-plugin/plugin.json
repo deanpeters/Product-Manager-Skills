@@ -1,0 +1,26 @@
+{
+  "name": "pm-story-mapping",
+  "description": "Story mapping as a chain: frame, empathize, open up, position, map and split (with Lawrence's patterns), envision, surface assumptions, (for software) stories, and a Now / Next / Later roadmap. 15 skills; start with user-story-mapping-workshop.",
+  "version": "0.86",
+  "author": {
+    "name": "Dean Peters"
+  },
+  "homepage": "https://github.com/deanpeters/Product-Manager-Skills",
+  "repository": "https://github.com/deanpeters/Product-Manager-Skills",
+  "license": "CC-BY-NC-SA-4.0",
+  "keywords": [
+    "product-management",
+    "pm",
+    "story-mapping",
+    "frame",
+    "empathize",
+    "open-up",
+    "position",
+    "map",
+    "splitting",
+    "envision",
+    "surface-assumptions",
+    "stories",
+    "roadmap"
+  ]
+}

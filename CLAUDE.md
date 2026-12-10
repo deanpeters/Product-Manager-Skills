@@ -6,7 +6,7 @@
 
 ## Project Status (Last updated: Fri Nov 13 2026)
 
-### Current State: v0.86 (95 skills), released Nov 13, 2026
+### Current State: v0.86 (97 skills), released Nov 13, 2026 with 95; `competitive-matrix` and `now-next-later-roadmap` added Dec 10 (unreleased), plus the `pm-story-mapping` activity plugin
 
 **Nov 12, 2026 session (unreleased, on main). Handoff brief: `12NOV26.md`**
 - **Guided Context Capture:** `skills/workshop-facilitation/SKILL.md` upgraded (Known/Assumed/Missing/Conflicting read-back, completion summary before generating, `(Recommended)` decision ladder, ranked Assumptions to Validate, replay-on-correction, resume recap). Explainer: `docs/guided-context-capture.md`. Skills **link** to the rulebook; never copy its text
@@ -23,8 +23,8 @@
 - Older themed packs `02`-`07` stay on the shelf one release, then retire. `LICENSING.md` added (answers issue #27); OpenCode install guide added (PR #20 closed with credit)
 
 
-**95 Skills**
-- 36 Component Skills (templates/artifacts + finance metrics + career frameworks + stakeholder tools + intelligence disciplines + EOL artifacts + lifecycle plays)
+**97 Skills**
+- 38 Component Skills (templates/artifacts + finance metrics + career frameworks + stakeholder tools + intelligence disciplines + EOL artifacts + lifecycle plays)
 - 34 Interactive Skills (guided discovery + finance advisors + career advisors + growth + stakeholder engagement + intel triage + EOL readiness + lifecycle play triage)
 - 25 Workflow Skills (end-to-end processes + meta skill-authoring + executive onboarding + company intel + market-intelligence investigations + EOL process)
 - License: CC BY-NC-SA 4.0

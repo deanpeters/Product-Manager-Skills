@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  Worked example of assets/story-map-visual.html: Fieldlight's dispatch map from the
+  workshop's Example 1 (Later Map, sliced Now / Next / Later). Fictional company.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Map: Recovering the Dispatch Morning</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #d9e2ec; --paper: #ffffff;
+    --activity: #ffe0b2; --activity-edge: #f57c00;
+    --task: #fff9c4; --task-edge: #f9a825;
+    --now: #74a0ee; --next: #61d2ad; --later: #fbb4b0; --alt: #b39ddb;
+    --pain: #ffcdd2; --joy: #c8e6c9; --question: #bbdefb; --idea: #e1bee7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #f5f7fa; }
+  header { margin-bottom: 16px; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--muted); }
+  .meta b { color: var(--ink); }
+  .scroll { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  table.map { border-collapse: separate; border-spacing: 8px 6px; min-width: 100%; }
+  th, td { vertical-align: top; text-align: left; }
+  th.corner { width: 92px; }
+  th.activity { background: var(--activity); border-top: 4px solid var(--activity-edge); border-radius: 6px; padding: 8px 10px; font-size: 15px; }
+  th.activity small, th.step small { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+  .card .who { display: block; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
+  th.step { min-width: 128px; background: #fff3e0; border-left: 4px solid var(--activity-edge); border-radius: 4px; padding: 6px 8px; font-size: 13px; }
+  .flow { color: var(--muted); font-size: 12px; padding: 0 2px 4px; }
+  tr.slice-head th { padding: 10px 10px 4px; font-weight: 600; border-top: 2px dashed var(--muted); }
+  tr.slice-head .label { display: inline-block; min-width: 62px; padding: 2px 8px; margin-right: 8px; border-radius: 4px; color: #fff; font-size: 12px; letter-spacing: .04em; }
+  tr.slice-head .rests { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 3px; }
+  tbody.now .label { background: var(--now); }  tbody.now th.side { border-left: 6px solid var(--now); }
+  tbody.next .label { background: var(--next); } tbody.next th.side { border-left: 6px solid var(--next); }
+  tbody.later .label { background: var(--later); color: var(--ink); } tbody.later th.side { border-left: 6px solid var(--later); }
+  tbody.alt .label { background: var(--alt); }  tbody.alt th.side { border-left: 6px solid var(--alt); }
+  th.side { width: 92px; }
+  .card { background: var(--task); border-left: 4px solid var(--task-edge); border-radius: 4px; padding: 6px 8px; margin-bottom: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .card.added { border-left-style: dashed; }
+  td.empty { border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); font-style: italic; font-size: 12px; padding: 6px 8px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 10px; margin: 2px 4px 0 0; }
+  .tag.pain { background: var(--pain); } .tag.joy { background: var(--joy); }
+  .tag.question { background: var(--question); } .tag.idea { background: var(--idea); }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+  .notes section { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .notes h2 { font-size: 14px; margin: 0 0 6px; }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; color: var(--muted); font-size: 12px; align-items: center; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+  @media print { body { background: #fff; padding: 0; } .scroll { border: 0; overflow: visible; } @page { size: landscape; margin: 10mm; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Story Map: Recovering the Dispatch Morning</h1>
+  <div class="meta">
+    <span><b>Kind of map:</b> Later Map</span>
+    <span><b>For:</b> Office dispatcher, field tech, and customer at a 10-40 truck HVAC contractor</span>
+    <span><b>Why it matters:</b> A sick call wrecks the morning, and "morning chaos" is the top reason shops leave</span>
+    <span><b>Date:</b> 2026-12-10</span>
+  </div>
+</header>
+
+<div class="scroll">
+<div class="flow">The story, left to right →</div>
+<table class="map">
+  <thead>
+    <tr>
+      <th class="corner"></th>
+      <th class="activity" colspan="2"><small>Activity · boulder</small>Start the day</th>
+      <th class="activity" colspan="2"><small>Activity · boulder</small>Check who's working</th>
+      <th class="activity" colspan="3"><small>Activity · boulder</small>Match techs to jobs</th>
+      <th class="activity" colspan="2"><small>Activity · boulder</small>Tell customers</th>
+      <th class="activity" colspan="2"><small>Activity · boulder</small>Close out the day</th>
+    </tr>
+    <tr>
+      <th class="corner"></th>
+      <th class="step"><small>Step · rock · epic</small>Open the board</th>
+      <th class="step"><small>Step · rock · epic</small>Review today's jobs</th>
+      <th class="step"><small>Step · rock · epic</small>Take call-ins</th>
+      <th class="step"><small>Step · rock · epic</small>Confirm the crew</th>
+      <th class="step"><small>Step · rock · epic</small>Find stranded jobs</th>
+      <th class="step"><small>Step · rock · epic</small>Reshuffle the board</th>
+      <th class="step"><small>Step · rock · epic</small>Confirm with techs</th>
+      <th class="step"><small>Step · rock · epic</small>Send new windows</th>
+      <th class="step"><small>Step · rock · epic</small>Answer "where's my tech"</th>
+      <th class="step"><small>Step · rock · epic</small>Review the day</th>
+      <th class="step"><small>Step · rock · epic</small>Report to the owner</th>
+    </tr>
+  </thead>
+
+  <tbody class="slice now">
+    <tr class="slice-head"><th colspan="12"><span class="label">NOW</span>Dispatchers recover from a sick call in ten minutes, without calling every customer by hand<span class="rests">Rests on: techs will accept a reshuffle from their phone (Assumption) · customers read texts within the hour (Inference)</span></th></tr>
+    <tr>
+      <th class="side"></th>
+      <td><div class="card"><span class="who">Dispatcher</span>sees today's board</div></td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card"><span class="who">Dispatcher</span>logs a sick call</div></td>
+      <td><div class="card"><span class="who">Dispatcher</span>marks the tech unavailable</div></td>
+      <td><div class="card"><span class="who">Dispatcher</span>sees stranded jobs highlighted</div></td>
+      <td><div class="card added"><span class="who">Dispatcher</span>accepts a suggested reshuffle</div></td>
+      <td><div class="card"><span class="who">Tech</span>accepts the new job on the phone</div></td>
+      <td><div class="card added"><span class="who">Dispatcher</span>sends new windows in one tap</div></td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+    </tr>
+  </tbody>
+
+  <tbody class="slice next">
+    <tr class="slice-head"><th colspan="12"><span class="label">NEXT</span>Customers trust the new arrival window without calling the office<span class="rests">Rests on: a tracking link reduces "where's my tech" calls (Assumption, testing)</span></th></tr>
+    <tr>
+      <th class="side"></th>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card"><span class="who">Dispatcher</span>includes a live tracking link</div></td>
+      <td><div class="card"><span class="who">Customer</span>opens the tracking link</div><div class="card"><span class="who">Customer</span>rebooks by replying to a text</div></td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+    </tr>
+  </tbody>
+
+  <tbody class="slice later">
+    <tr class="slice-head"><th colspan="12"><span class="label">LATER</span>The day plans itself around who's working</th></tr>
+    <tr>
+      <th class="side"></th>
+      <td><div class="card"><span class="who">Dispatcher</span>gets a draft day from availability</div></td>
+      <td><div class="card"><span class="who">Dispatcher</span>sees risky jobs flagged early</div></td>
+      <td><div class="card"><span class="who">Dispatcher</span>sees time-off read in automatically</div></td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card"><span class="who">Dispatcher</span>sees stranded jobs predicted</div></td>
+      <td><div class="card"><span class="who">Dispatcher</span>approves a re-plan made without them</div></td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card"><span class="who">Owner</span>reads a summary of the day</div></td>
+      <td><div class="card"><span class="who">Owner</span>gets a daily digest</div></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="legend">
+  <span><span class="swatch" style="background:var(--activity)"></span>Activity (boulder)</span>
+  <span><span class="swatch" style="background:#fff3e0;border-left:3px solid var(--activity-edge)"></span>Step (rock): an epic, stays in the backbone</span>
+  <span><span class="swatch" style="background:var(--task)"></span>Task (stone): a user story, in the lanes</span>
+  <span><span class="swatch" style="background:var(--task);border:1px dashed var(--task-edge)"></span>Added for this outcome</span>
+  <span>Dashed cell: no tasks in this slice, on purpose</span>
+</div>
+</div>
+
+<div class="notes">
+  <section><h2>Order that matters</h2><ul><li>Check who's working → Match techs to jobs</li><li>Match techs to jobs → Tell customers</li></ul></section>
+  <section><h2>What changed during the session</h2><ul><li>People in the story: before "dispatcher and customer," after "dispatcher, tech, customer." Techs have to accept a reshuffle, so "Tech accepts the new job on the phone" joined Now under "Confirm with techs"</li></ul></section>
+  <section><h2>Next steps</h2><ul><li>Write the Now lane's user stories in full, with acceptance criteria</li><li>Roll up for stakeholders: the Now lane's steps become epics in the roadmap's release plan</li><li>Test what Now rests on: will techs accept from their phones?</li><li>Find the walking skeleton for Now if the build has real unknowns</li></ul></section>
+</div>
+
+</body>
+</html>

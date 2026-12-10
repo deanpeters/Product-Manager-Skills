@@ -100,6 +100,20 @@ def main() -> int:
     for skill in sorted(on_disk - mapped):
         errors.append(f"skill '{skill}' has no bundle home (add it to a motion or to core)")
 
+    # Activity plugins reuse skills that already have a home; they are not homes.
+    for aname, activity in (cfg.get("activity_plugins") or {}).items():
+        activity = activity or {}
+        for field in ("summary", "entry", "stops"):
+            if not activity.get(field):
+                errors.append(f"activity plugin '{aname}' is missing '{field}'")
+        named = [s for stop in (activity.get("stops") or {}).values() for s in (stop or [])]
+        for skill in sorted(set(named + (activity.get("core") or [])) - on_disk):
+            errors.append(f"activity plugin '{aname}' names unknown skill '{skill}'")
+        for skill in sorted(set(activity.get("core") or []) - set(core)):
+            errors.append(f"activity plugin '{aname}' lists '{skill}' under core, but it is not a Core skill")
+        if activity.get("entry") and activity["entry"] not in named:
+            errors.append(f"activity plugin '{aname}' entry '{activity['entry']}' is not in any stop")
+
     nav = navigator_path(args.skills_dir)
     if os.path.isfile(nav):
         text = open(nav, encoding="utf-8").read()

@@ -38,6 +38,7 @@ Prioritization and roadmaps
 
 - [`prioritization-advisor`](skills/prioritization-advisor/SKILL.md)
 - [`roadmap-planning`](skills/roadmap-planning/SKILL.md)
+- [`now-next-later-roadmap`](skills/now-next-later-roadmap/SKILL.md)
 
 ### Delegate
 

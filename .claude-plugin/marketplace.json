@@ -5,7 +5,7 @@
     "email": "dean.peters@productside.com"
   },
   "metadata": {
-    "description": "95 battle-tested product management skills for Claude Code \u2014 discovery, strategy, finance, career, lifecycle, and more.",
+    "description": "97 battle-tested product management skills for Claude Code \u2014 discovery, strategy, finance, career, lifecycle, and more.",
     "version": "0.86.0"
   },
   "plugins": [
@@ -53,7 +53,7 @@
     {
       "name": "pm-define",
       "source": "./plugins/pm-define",
-      "description": "Shape a solution worth building and test the bet. 9 skills (De-risk, Differentiate); shared helper skills included.",
+      "description": "Shape a solution worth building and test the bet. 10 skills (De-risk, Differentiate); shared helper skills included.",
       "category": "lifecycle-bundle",
       "tags": [
         "pm",
@@ -66,7 +66,7 @@
     {
       "name": "pm-develop",
       "source": "./plugins/pm-develop",
-      "description": "Turn the chosen solution into buildable work. 16 skills (Document, Draft, Decide, Delegate, Drumbeat); shared helper skills included.",
+      "description": "Turn the chosen solution into buildable work. 17 skills (Document, Draft, Decide, Delegate, Drumbeat); shared helper skills included.",
       "category": "lifecycle-bundle",
       "tags": [
         "pm",
@@ -108,6 +108,17 @@
         "diplomacy",
         "demystify",
         "delineate"
+      ]
+    },
+    {
+      "name": "pm-story-mapping",
+      "source": "./plugins/pm-story-mapping",
+      "description": "Story mapping as a chain: frame, empathize, open up, position, map and split (with Lawrence's patterns), envision, surface assumptions, (for software) stories, and a Now / Next / Later roadmap. 15 skills; start with user-story-mapping-workshop.",
+      "category": "activity-plugin",
+      "tags": [
+        "pm",
+        "activity",
+        "story-mapping"
       ]
     },
     {
@@ -758,6 +769,19 @@
       "strict": false
     },
     {
+      "name": "competitive-matrix",
+      "source": "./skills/competitive-matrix",
+      "description": "Place your product and the persona's real alternatives on a benefit vs. differentiation 2x2.",
+      "category": "strategy",
+      "tags": [
+        "pm",
+        "positioning",
+        "competitive-alternatives",
+        "differentiation"
+      ],
+      "strict": false
+    },
+    {
       "name": "positioning-statement",
       "source": "./skills/positioning-statement",
       "description": "Create a Geoffrey Moore-style positioning statement for your product.",
@@ -1067,6 +1091,19 @@
         "roadmap",
         "planning",
         "workflow"
+      ],
+      "strict": false
+    },
+    {
+      "name": "now-next-later-roadmap",
+      "source": "./skills/now-next-later-roadmap",
+      "description": "Build a Now / Next / Later roadmap of outcomes sorted by confidence, with a release plan underneath.",
+      "category": "strategy",
+      "tags": [
+        "pm",
+        "roadmap",
+        "now-next-later",
+        "outcomes"
       ],
       "strict": false
     },

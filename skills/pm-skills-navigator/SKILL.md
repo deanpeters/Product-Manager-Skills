@@ -136,13 +136,13 @@ This block is generated from `pm-skills.config.yaml`. Don't edit it here; run
 **Define** (Discover + Define): Shape a solution worth building and test the bet.
 
 - **De-risk** (Hypotheses, probes, experiments, measurement): [`derisk-measurement-advisor`](../derisk-measurement-advisor/SKILL.md), [`lean-ux-canvas`](../lean-ux-canvas/SKILL.md), [`pol-probe-advisor`](../pol-probe-advisor/SKILL.md), [`pol-probe`](../pol-probe/SKILL.md), [`recommendation-canvas`](../recommendation-canvas/SKILL.md), [`epic-hypothesis`](../epic-hypothesis/SKILL.md)
-- **Differentiate** (Positioning and competitive sales tools): [`positioning-statement`](../positioning-statement/SKILL.md), [`positioning-workshop`](../positioning-workshop/SKILL.md), [`battle-card-builder`](../battle-card-builder/SKILL.md)
+- **Differentiate** (Positioning and competitive sales tools): [`competitive-matrix`](../competitive-matrix/SKILL.md), [`positioning-statement`](../positioning-statement/SKILL.md), [`positioning-workshop`](../positioning-workshop/SKILL.md), [`battle-card-builder`](../battle-card-builder/SKILL.md)
 
 **Develop** (Create): Turn the chosen solution into buildable work.
 
 - **Document** (PRDs, press releases, storyboards): [`prd-development`](../prd-development/SKILL.md), [`press-release`](../press-release/SKILL.md), [`storyboard`](../storyboard/SKILL.md)
 - **Draft** (User stories, splitting, story mapping, epic breakdown): [`user-story`](../user-story/SKILL.md), [`user-story-splitting`](../user-story-splitting/SKILL.md), [`user-story-mapping`](../user-story-mapping/SKILL.md), [`user-story-mapping-workshop`](../user-story-mapping-workshop/SKILL.md), [`epic-breakdown-advisor`](../epic-breakdown-advisor/SKILL.md)
-- **Decide** (Prioritization and roadmaps): [`prioritization-advisor`](../prioritization-advisor/SKILL.md), [`roadmap-planning`](../roadmap-planning/SKILL.md)
+- **Decide** (Prioritization and roadmaps): [`prioritization-advisor`](../prioritization-advisor/SKILL.md), [`roadmap-planning`](../roadmap-planning/SKILL.md), [`now-next-later-roadmap`](../now-next-later-roadmap/SKILL.md)
 - **Delegate** (Work with AI agents: orchestration, context engineering, readiness): [`agent-orchestration-advisor`](../agent-orchestration-advisor/SKILL.md), [`ai-shaped-readiness-advisor`](../ai-shaped-readiness-advisor/SKILL.md), [`context-engineering-advisor`](../context-engineering-advisor/SKILL.md)
 - **Drumbeat** (Execution rhythm: backlog refinement, sprint planning, release readiness): [`backlog-refinement-advisor`](../backlog-refinement-advisor/SKILL.md), [`sprint-planning`](../sprint-planning/SKILL.md), [`release-readiness`](../release-readiness/SKILL.md)
 
