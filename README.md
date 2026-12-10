@@ -27,6 +27,8 @@
 
 ---
 
+> **About this fork.** This is Mizanur Rahman's fork of [Dean Peters' Product Manager Skills](https://github.com/deanpeters/Product-Manager-Skills); all original frameworks are his work. The fork adds a **one-file Claude skill** that bundles the whole library, two new sub-skills (`ui-design`, `interactive-prototype`) and three workflows (`/design-ui`, `/prototype`, `/idea-to-product`, which includes market analysis in the PRD). See [`claude-umbrella/`](claude-umbrella/README.md) to download and install it. Same licence: CC BY-NC-SA 4.0.
+
 ## Why This Exists
 
 Generic AI output is a PM's worst enemy. When you tell your agent "write a PRD" without shared context, you get a generic document that no stakeholder trusts and no engineer can act on.

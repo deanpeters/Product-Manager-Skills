@@ -228,3 +228,4 @@ skills-backup-*.tar.gz
 
 # Local marketplace working docs (do not commit yet)
 docs/marketplace/
+claude-umbrella/build/
