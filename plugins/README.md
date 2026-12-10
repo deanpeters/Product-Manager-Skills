@@ -13,4 +13,4 @@
 
 ## Activity plugins
 
-- [`pm-story-mapping`](pm-story-mapping/README.md): Story mapping as a chain: frame, empathize, open up, position, map and split (with Lawrence's patterns), envision, surface assumptions, (for software) stories, and a Now / Next / Later roadmap.
+- [`storymap`](storymap/README.md): Story mapping as a chain: frame, empathize, open up, position, map and split (with Lawrence's patterns), envision, surface assumptions, (for software) stories, and a Now / Next / Later roadmap.

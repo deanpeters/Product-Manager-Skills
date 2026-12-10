@@ -9,10 +9,13 @@ Generated from `pm-skills.config.yaml`. Do not edit here: change the skill in [`
 ## Install
 
 ```
-/plugin install pm-story-mapping --marketplace deanpeters/Product-Manager-Skills
+/plugin marketplace add deanpeters/Product-Manager-Skills
+/plugin install storymap@pm-skills
 ```
 
 ## The chain
+
+Every skill is called as `/storymap:<skill>`, e.g. `/storymap:user-story-mapping-workshop`.
 
 1. **Frame:** [`problem-statement`](skills/problem-statement/SKILL.md)
 2. **Empathize:** [`proto-persona`](skills/proto-persona/SKILL.md), [`jobs-to-be-done`](skills/jobs-to-be-done/SKILL.md)

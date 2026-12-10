@@ -54,7 +54,7 @@ def check_marketplace(skills: set[str]) -> list[str]:
     bundles = [p for p in plugins if p.get("source") in ("./", ".")]
     # Lifecycle-bundle entries point at generated plugins/<name>/ folders
     # (scripts/build-plugins.py); each must exist and carry a plugin manifest.
-    # Activity plugins (e.g. pm-story-mapping) are generated the same way.
+    # Activity plugins (e.g. storymap) are generated the same way.
     lifecycle = [p for p in plugins if p.get("category") in ("lifecycle-bundle", "activity-plugin")]
     for entry in lifecycle:
         src = entry.get("source", "")

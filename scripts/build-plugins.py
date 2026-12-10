@@ -12,7 +12,7 @@ and upserts one entry per bundle into .claude-plugin/marketplace.json
 (every other entry in that file is left exactly as it is).
 
 It does the same for each `activity_plugins:` entry (e.g. story-mapping ->
-plugins/pm-story-mapping/): one activity walked as a chain of skills that live in
+plugins/storymap/, named by its `plugin:` field): one activity walked as a chain of skills that live in
 the bundles, plus only the Core skills that activity lists.
 
 skills/ stays the ONLY place anyone edits. plugins/ is build output, like dist/.
@@ -160,8 +160,14 @@ def activity_skills(activity: dict) -> list[str]:
     return out
 
 
+def activity_plugin_name(aname: str, activity: dict) -> str:
+    """Activity plugins may set a short `plugin:` name; it becomes the /<name>:<skill> namespace."""
+    return activity.get("plugin") or plugin_name(aname)
+
+
 def activity_readme(aname: str, activity: dict) -> str:
     entry = activity["entry"]
+    pname = activity_plugin_name(aname, activity)
     lines = [
         f"# PM Skills: {aname.replace('-', ' ').title()}",
         "",
@@ -177,10 +183,13 @@ def activity_readme(aname: str, activity: dict) -> str:
         "## Install",
         "",
         "```",
-        f"/plugin install {plugin_name(aname)} --marketplace deanpeters/Product-Manager-Skills",
+        f"/plugin marketplace add deanpeters/Product-Manager-Skills",
+        f"/plugin install {pname}@pm-skills",
         "```",
         "",
         "## The chain",
+        "",
+        f"Every skill is called as `/{pname}:<skill>`, e.g. `/{pname}:{entry}`.",
         "",
     ]
     for i, (sname, skills) in enumerate(activity["stops"].items(), 1):
@@ -208,13 +217,13 @@ def write_manifest(dest: str, manifest: dict) -> None:
 def build_activities(out_dir: str, cfg: dict, version: str) -> dict[str, dict]:
     entries: dict[str, dict] = {}
     for aname, activity in (cfg.get("activity_plugins") or {}).items():
-        pname = plugin_name(aname)
+        pname = activity_plugin_name(aname, activity)
         dest = os.path.join(out_dir, pname)
         own = activity_skills(activity)
         keep = set(own) | set(activity.get("core") or [])
         for s in sorted(keep):
             copy_skill(s, dest, keep)
-        desc = f"{activity['summary']} {len(own)} skills; start with {activity['entry']}."
+        desc = f"{activity['summary']} {len(keep)} skills; start with {activity['entry']}."
         write_manifest(dest, {
             "name": pname,
             "description": desc,
@@ -284,7 +293,7 @@ def build(out_dir: str, cfg: dict, version: str) -> dict[str, dict]:
             + "\n".join(f"- [`{plugin_name(b)}`]({plugin_name(b)}/README.md): {d['summary']}" for b, d in cfg["bundles"].items())
             + "\n"
             + ("\n## Activity plugins\n\n"
-               + "\n".join(f"- [`{plugin_name(a)}`]({plugin_name(a)}/README.md): {d['summary']}" for a, d in activities.items())
+               + "\n".join(f"- [`{activity_plugin_name(a, d)}`]({activity_plugin_name(a, d)}/README.md): {d['summary']}" for a, d in activities.items())
                + "\n" if activities else "")
         )
     return entries

@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "97 battle-tested product management skills for Claude Code \u2014 discovery, strategy, finance, career, lifecycle, and more.",
-    "version": "0.86.0"
+    "version": "0.87.0"
   },
   "plugins": [
     {
@@ -111,9 +111,9 @@
       ]
     },
     {
-      "name": "pm-story-mapping",
-      "source": "./plugins/pm-story-mapping",
-      "description": "Story mapping as a chain: frame, empathize, open up, position, map and split (with Lawrence's patterns), envision, surface assumptions, (for software) stories, and a Now / Next / Later roadmap. 15 skills; start with user-story-mapping-workshop.",
+      "name": "storymap",
+      "source": "./plugins/storymap",
+      "description": "Story mapping as a chain: frame, empathize, open up, position, map and split (with Lawrence's patterns), envision, surface assumptions, (for software) stories, and a Now / Next / Later roadmap. 16 skills; start with user-story-mapping-workshop.",
       "category": "activity-plugin",
       "tags": [
         "pm",

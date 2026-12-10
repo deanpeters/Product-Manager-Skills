@@ -151,6 +151,7 @@ core: [workshop-facilitation, pm-skills-navigator, autonomous-investigation, pm-
 # ---------------------------------------------------------------------------
 activity_plugins:
   story-mapping:
+    plugin: storymap   # the namespace: /storymap:<skill>
     summary: "Story mapping as a chain: frame, empathize, open up, position, map and split (with Lawrence's patterns), envision, surface assumptions, (for software) stories, and a Now / Next / Later roadmap."
     entry: user-story-mapping-workshop
     stops:

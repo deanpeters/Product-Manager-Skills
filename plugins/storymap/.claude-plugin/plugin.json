@@ -1,7 +1,7 @@
 {
-  "name": "pm-story-mapping",
-  "description": "Story mapping as a chain: frame, empathize, open up, position, map and split (with Lawrence's patterns), envision, surface assumptions, (for software) stories, and a Now / Next / Later roadmap. 15 skills; start with user-story-mapping-workshop.",
-  "version": "0.86",
+  "name": "storymap",
+  "description": "Story mapping as a chain: frame, empathize, open up, position, map and split (with Lawrence's patterns), envision, surface assumptions, (for software) stories, and a Now / Next / Later roadmap. 16 skills; start with user-story-mapping-workshop.",
+  "version": "0.87",
   "author": {
     "name": "Dean Peters"
   },

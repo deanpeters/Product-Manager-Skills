@@ -1,4 +1,4 @@
-# Plan: the `pm-story-mapping` plugin, a workshop-led chain of skills
+# Plan: the `storymap` plugin, a workshop-led chain of skills
 
 **Date:** Dec 10, 2026 · **Status:** Phases A0, A, B and C done Dec 10 (uncommitted); Phase D awaits Dean. Later on Dec 10: added stop 9, Roadmap (`now-next-later-roadmap`, new; `roadmap-planning`), so the plugin is 16 skills · **Builder doc**
 **Why this exists:** `HANDOFF.md` (Dec 7 addendum). Claude and Codex each put one of this library's
@@ -117,7 +117,7 @@ the source canvas.
 ### Phase B: package it (smallest extension of what exists)
 1. `pm-skills.config.yaml`: add an `activity_plugins:` key listing `story-mapping` with its
    members and entry point. The skills keep their one home in a lifecycle bundle
-2. `scripts/build-plugins.py`: generate `plugins/pm-story-mapping/` and its `marketplace.json`
+2. `scripts/build-plugins.py`: generate `plugins/storymap/` and its `marketplace.json`
    entry from that key; include only the Core skills a plugin lists (here, `workshop-facilitation`)
 3. `scripts/check-bundles.py`: validate that activity plugins name real skills, without applying
    the one-home rule to them
@@ -126,14 +126,14 @@ the source canvas.
 5. No ZIP for Claude Desktop in this pass
 
 ### Phase C: check that it works (plumbing only, not evaluation)
-1. Real install: `/plugin install pm-story-mapping@pm-skills` in a clean Claude Code session on
+1. Real install: `/plugin install storymap@pm-skills` in a clean Claude Code session on
    the subscription login (never an API key)
 2. Probe: list the skills it loaded; confirm only the plugin's members and the built-ins
 3. Dry run on the morning backbone: does the workshop start, offer stops sensibly, and stay away
    from stories?
 
 ### Phase D: the two side-by-sides (Claude Code, subscription login)
-1. **Plugin vs plugin:** Jeff's plugin (front door `story-mapping-guide`) and `pm-story-mapping`
+1. **Plugin vs plugin:** Jeff's plugin (front door `story-mapping-guide`) and `storymap`
    (front door the workshop), both installed natively, on chapter 5 "getting ready for the day."
    Record versions, membership, entry point, mode, and which stops each actually used
 2. **Skill vs skill:** pairs that do the same thinking job (e.g. `frame-the-story` and
@@ -156,5 +156,5 @@ Commit only when Dean says so.
 ## 4. Decisions for Dean
 3. **Persistent map file:** the person's own markdown map that any stop can read and none requires,
    or keep the no-schema rule and name it as a difference from Jeff's plugin?
-Decided Dec 10: axes x = benefit, y = differentiation; plugin name `pm-story-mapping`; runtime Claude
+Decided Dec 10: axes x = benefit, y = differentiation; plugin name `storymap` (namespace `/storymap:<skill>`; renamed from `pm-story-mapping` Dec 10); runtime Claude
 Code on the subscription login.

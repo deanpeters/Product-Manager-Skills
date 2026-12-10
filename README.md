@@ -20,7 +20,7 @@ You should see Claude name the skill it is using and start asking you questions.
 
 [![GitHub stars](https://img.shields.io/github/stars/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/stargazers) [![GitHub forks](https://img.shields.io/github/forks/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/forks) [![GitHub watchers](https://img.shields.io/github/watchers/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/watchers) [![Contributors](https://img.shields.io/github/contributors/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/graphs/contributors) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
-[![Version](https://img.shields.io/badge/version-v0.86-blue?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/releases/latest) ![Skills](https://img.shields.io/badge/skills-97-informational?style=flat-square) [![Last commit](https://img.shields.io/github/last-commit/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/commits/main) [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin%20Marketplace-5C4EE5?style=flat-square)](https://code.claude.com/docs/en/plugin-marketplaces)
+[![Version](https://img.shields.io/badge/version-v0.87-blue?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/releases/latest) ![Skills](https://img.shields.io/badge/skills-97-informational?style=flat-square) [![Last commit](https://img.shields.io/github/last-commit/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/commits/main) [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin%20Marketplace-5C4EE5?style=flat-square)](https://code.claude.com/docs/en/plugin-marketplaces)
 
 ```text
 ╔════════════════════════════════════════════════════════════════════╗
@@ -35,7 +35,7 @@ You should see Claude name the skill it is using and start asking you questions.
 ║   97 battle-tested skills + 6 command workflows                    ║
 ║   Claude Code • Cursor • Codex  • n8n • OpenClaw • and more ...    ║
 ║                                                                    ║
-║   v0.86 • November 13, 2026 • CC BY-NC-SA 4.0                      ║
+║   v0.87 • December 10, 2026 • CC BY-NC-SA 4.0                      ║
 ╚════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -105,6 +105,8 @@ Product work unfolds in an order: set the outcome before you investigate, invest
 | **Develop** | How do we turn the chosen solution into buildable work? | [prd-development](skills/prd-development/SKILL.md), [user-story](skills/user-story/SKILL.md), [prioritization-advisor](skills/prioritization-advisor/SKILL.md) | `/plugin install pm-develop@pm-skills` |
 | **Deliver** | How do we price it, take it to market, and retire it well? | [finance-based-pricing-advisor](skills/finance-based-pricing-advisor/SKILL.md), [lifecycle-play-advisor](skills/lifecycle-play-advisor/SKILL.md) | `/plugin install pm-deliver@pm-skills` |
 | **Drive** | How do I work with stakeholders and grow my career? | [stakeholder-mapping](skills/stakeholder-mapping/SKILL.md), [director-readiness-advisor](skills/director-readiness-advisor/SKILL.md) | `/plugin install pm-drive@pm-skills` |
+
+**Running a story mapping session?** Install the activity plugin instead: `/plugin install storymap@pm-skills`, then start with `/storymap:user-story-mapping-workshop`. It walks the whole activity (frame, empathize, open up, position, map and split, envision, surface assumptions, stories, roadmap) and offers each skill as a stop along the way.
 
 **Not sure which bundle?** Ask the [pm-skills-navigator](skills/pm-skills-navigator/SKILL.md): describe what's on your desk, and in about five minutes it tells you where the work really is and which skill to open first.
 
@@ -307,6 +309,13 @@ See [docs/Platform Guides for PMs.md](docs/Platform%20Guides%20for%20PMs.md) for
 ---
 
 ## What's New
+
+**v0.87 — December 10, 2026 · Story Mapping, Start to Finish**
+- **A new kind of plugin: `storymap`.** One activity, walked as a chain of 16 skills. Install with `/plugin install storymap@pm-skills`, start with `/storymap:user-story-mapping-workshop`; every skill still runs on its own
+- **Boulders, rocks, stones:** activities break into 1-4 steps (epics), steps into 1-4 tasks (user stories), using Richard Lawrence's splitting patterns as the hammer. Now / Next / Later lanes hold the user stories
+- **Two new skills:** [`competitive-matrix`](skills/competitive-matrix/SKILL.md) (benefit vs. true differentiation, against every real alternative, including the spreadsheet someone built in 2015) and [`now-next-later-roadmap`](skills/now-next-later-roadmap/SKILL.md) (business outcome → product outcomes → epics; leave 40-50% of capacity for walk-ins)
+- **Visuals you can open and print:** the story map, the opportunity solution tree, and the roadmap now come out as self-contained HTML pages, each with a worked example
+- Library at **97 skills** · full story in the [release note](docs/announcements/2026-12-10-v0-87-story-mapping-start-to-finish.md)
 
 **v0.86 — November 13, 2026 · The Everyday Work of Product, Now on the Map**
 - **12 new skills fill the map:** Discover gains *Dig* ([`survey-design-advisor`](skills/survey-design-advisor/SKILL.md), [`usage-data-investigation`](skills/usage-data-investigation/SKILL.md), [`discovery-habits-advisor`](skills/discovery-habits-advisor/SKILL.md)) and *Decode* ([`research-synthesis`](skills/research-synthesis/SKILL.md), [`assumption-mapping`](skills/assumption-mapping/SKILL.md)); Develop gains *Drumbeat* ([`backlog-refinement-advisor`](skills/backlog-refinement-advisor/SKILL.md), [`sprint-planning`](skills/sprint-planning/SKILL.md), [`release-readiness`](skills/release-readiness/SKILL.md)); Drive gains *Delineate* ([`decision-rights-matrix`](skills/decision-rights-matrix/SKILL.md), [`pm-role-charter`](skills/pm-role-charter/SKILL.md)); Deliver gains *Deepen* ([`activation-design`](skills/activation-design/SKILL.md), [`retention-diagnostic-advisor`](skills/retention-diagnostic-advisor/SKILL.md))

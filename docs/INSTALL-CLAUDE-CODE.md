@@ -37,6 +37,16 @@ The library follows the product lifecycle. Install the bundle for the phase you'
 
 Each bundle includes a few shared helper skills (the facilitation rulebook among them), so it works on its own. If you want several bundles, the all-in-one plugin is simpler: installing multiple bundles repeats those shared helpers once per bundle.
 
+## Install an Activity Plugin
+
+Some work is one activity from start to finish. An activity plugin packages it as a chain of skills, led by a workshop that offers each one when the session needs it.
+
+| Plugin | Install | Start with |
+|---|---|---|
+| Story mapping | `/plugin install storymap@pm-skills` | `/storymap:user-story-mapping-workshop` |
+
+The plugin's name is the namespace: every skill in it is called as `/storymap:<skill>`.
+
 ## Install Individual Skills
 
 Prefer to start small? Add the marketplace and install only the skill you need:
