@@ -77,7 +77,7 @@ BUSINESS OUTCOME      What's in it for the business      "Cut first-year churn f
 PRODUCT OUTCOMES      What's in it for the customer      "Dispatchers recover from a sick call in ten minutes"
       ▲ ladders up
 EPICS                 What we'll build to get there      "If we suggest a reshuffle techs can accept,
-                                                          recovery drops under ten minutes (6 weeks)"
+                                                          recovery drops under ten minutes" (4-week box)
 ```
 
 Read it **up** to check: every epic should say which product outcome it moves, and every product
@@ -155,9 +155,17 @@ roadmap telling the truth.**
   from a sick call in ten minutes"). Measurable, about people, solution-neutral. These are the
   roadmap's goals
 - **Epic (tactical, an output):** a solution hypothesis bounded by a time box: "If we [build this] for [these
-  people], we expect [the product outcome] to move by [how much], within [time box]." Two limits
-  keep it honest: **the time box** (when we stop and check) and **the hypothesis's scope** (only
-  what it takes to test that one bet). See `skills/epic-hypothesis/SKILL.md`
+  people], we expect [the product outcome] to move by [how much]." Two limits keep it honest:
+  - **The time box: how long we have to complete the epic.** Not how long the feature runs before
+    we measure. It caps the user stories that fit inside, so there's no epic that never ends. When
+    time runs out, the epic is done; scope flexes, time doesn't. Use **1, 2, or 4 weeks**
+  - **The hypothesis's scope:** only the stories it takes to test that one bet
+  See `skills/epic-hypothesis/SKILL.md`
+
+**Why 1, 2, or 4 weeks.** Fixed time, variable scope, influenced by Shape Up (Ryan Singer, Basecamp):
+decide how much time the problem deserves before deciding what to build. Small boxes stack: a 4
+and a 2, or three 2s, shape a **six-week bet**, and six-week bets fit inside a planning increment
+(a SAFe PI, a quarter) without fighting the cadence the organization already runs.
 
 The test: if a roadmap item could ship and nothing changes for anyone, it's an epic or a feature,
 and it belongs in the release plan under an outcome, not on the roadmap.
@@ -231,6 +239,9 @@ Work outcome by outcome, never from a list of epics looking for a home.
 it may be serving an outcome missing from the roadmap (go back to Step 2), or it's an orphan. Orphans
 are allowed; leave them for the team to place in the space outside the outcome plan.
 
+**Time box check:** every epic is 1, 2, or 4 weeks, the time to complete it. If its stories don't
+fit, cut stories or split the epic (`skills/user-story-splitting/SKILL.md`); don't stretch the box.
+
 **Capacity check:** add up the outcome epics' time boxes against the team's capacity. Stop at 50-60%.
 For the riskiest assumptions, see `skills/assumption-mapping/SKILL.md`.
 
@@ -277,7 +288,7 @@ BUSINESS OUTCOME: Cut first-year churn among 10-40 truck HVAC shops from 18% to 
 
 NOW (>80%)   Dispatchers recover from a sick call in ten minutes
   Epic to do: If we suggest a reshuffle and text customers in one tap, recovery drops under
-  ten minutes (6-week time box)
+  ten minutes (4-week time box)
 NEXT (~50%)  Customers trust the new window without calling the office
   Epic to validate: If customers can see their tech's location, "where's my tech" calls drop
   Tiny Acts of Discovery: fake-door "track your tech" link in 3 shops; does call volume drop?
@@ -326,6 +337,14 @@ belongs in Next, with evidence.
 **Symptom:** Product outcomes nobody can link to the business outcome
 **Consequence:** A roadmap of good intentions that the business can't prioritize.
 **Fix:** Draw the line from each product outcome to the business outcome. Cut what you can't link.
+
+### Pitfall 8: The Epic That Never Ends
+**Symptom:** An epic with no time box, or a time box read as "how long until we measure," so stories
+keep getting added and it's always "almost done"
+**Consequence:** The epic eats the capacity meant for other outcomes, and nobody can say when the bet
+was placed or whether it paid off.
+**Fix:** The time box is how long you have to complete the epic: 1, 2, or 4 weeks. Only the stories
+that fit go in. When time's up, the epic ends and you decide what's next.
 
 ## References
 

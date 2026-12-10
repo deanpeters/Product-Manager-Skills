@@ -26,12 +26,12 @@ Everything ladders up: epics → product outcomes → business outcome.
 ## RELEASE PLAN: tactical (epics, each under the outcome it serves)
 
 ### NOW: Epics to do
-| Ladders up to (product outcome) | Epic: if we [build this] for [these people], we expect [outcome] to move by [how much] | Time box |
+| Ladders up to (product outcome) | Epic: if we [build this] for [these people], we expect [outcome] to move by [how much] | Time box to complete it (1, 2, or 4 weeks) |
 |---|---|---|
 | [...] | [...] | [...] |
 
 ### NEXT: Epics to validate
-| Ladders up to (product outcome) | Epic (solution hypothesis) | Time box |
+| Ladders up to (product outcome) | Epic (solution hypothesis) | Time box to complete it (1, 2, or 4 weeks) |
 |---|---|---|
 | [...] | [...] | [...] |
 
@@ -61,7 +61,7 @@ Everything ladders up: epics → product outcomes → business outcome.
 
 ## Checks
 - [ ] Ladder, top rung: one business outcome, and every product outcome says how it moves it
-- [ ] Ladder, bottom rung: every outcome epic names the product outcome it moves; each has a time box and one hypothesis
+- [ ] Ladder, bottom rung: every outcome epic names the product outcome it moves; each has a time box to complete it (1, 2, or 4 weeks) and one hypothesis
 - [ ] Capacity: outcome epics take 50-60% of capacity; the rest is left for walk-ins, orphan epics, and keep-the-lights-on work
 - [ ] No dates and no quarters anywhere on the roadmap layer
 - [ ] Every Now item has evidence behind its confidence

@@ -26,8 +26,8 @@ morning chaos" more than price or features.
 ### NOW: Epics to do
 | Ladders up to | Epic | Time box |
 |---|---|---|
-| Recover from a sick call in ten minutes | If we show stranded jobs and suggest a reshuffle techs can accept, dispatchers recover in under ten minutes | 6 weeks |
-| Recover from a sick call in ten minutes | If customers get the new window in one tap, dispatchers stop spending the recovery on the phone | 3 weeks |
+| Recover from a sick call in ten minutes | If we show stranded jobs and suggest a reshuffle techs can accept, dispatchers recover in under ten minutes | 4 weeks |
+| Recover from a sick call in ten minutes | If customers get the new window in one tap, dispatchers stop spending the recovery on the phone | 2 weeks |
 
 ### NEXT: Epics to validate
 | Ladders up to | Epic | Time box |
@@ -55,7 +55,7 @@ morning chaos" more than price or features.
 
 **Why this works:**
 - **The story map's outcomes survived.** Each slice became a product outcome, word for word, on
-  the strategic layer. The epics sit underneath, each a time-boxed bet on its outcome.
+  the strategic layer. The epics sit underneath, each a time-boxed bet on its outcome. The two Now epics, 4 weeks and 2, shape one six-week bet.
 - **The outcomes governed the epics, and the plan left room.** The two Now epics take about 55%
   of the team's capacity. When a "parts inventory" epic came up that no outcome on this roadmap
   explains, it didn't have to fight the roadmap: it went into the other 45%, alongside support

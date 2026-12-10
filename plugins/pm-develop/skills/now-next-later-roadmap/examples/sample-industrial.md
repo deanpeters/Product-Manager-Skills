@@ -27,12 +27,12 @@ integrator fixes things anyway.
 ### NOW: Epics to do
 | Ladders up to | Epic | Time box |
 |---|---|---|
-| Know why a line stopped | If managers see slot-level faults remotely, inside the plant's network rules, time-to-cause drops from next-day to under 15 minutes | One quarter (plant IT approvals set the pace) |
+| Know why a line stopped | If managers see slot-level faults remotely, inside the plant's network rules, time-to-cause drops from next-day to under 15 minutes | 4 weeks (plant IT approval is secured before the box starts, not inside it) |
 
 ### NEXT: Epics to validate
 | Ladders up to | Epic | Time box |
 |---|---|---|
-| Keep the senior tech's know-how | If techs can attach notes to a slot and see "last time this happened," repeat faults get fixed faster on any shift | 8 weeks |
+| Keep the senior tech's know-how | If techs can attach notes to a slot and see "last time this happened," repeat faults get fixed faster on any shift | 4 weeks |
 
 ### NEXT: Tiny Acts of Discovery
 | Assumption | Test | Result that moves it to Now |

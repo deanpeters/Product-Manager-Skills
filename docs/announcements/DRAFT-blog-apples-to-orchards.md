@@ -1,0 +1,226 @@
+<!-- DRAFT for Dean. Not linked from anywhere. Loosely follows (and lovingly parodies) the structure of
+Jeff Patton's "I taught Claude to map my way, time will tell if I regret it" (Nov 30, 2026):
+https://jpattonassociates.com/story-mapping-claude-plugin/
+[TBD] markers need the plugin-vs-plugin side-by-side before this goes out. -->
+
+# Jeff Patton taught Claude to map his way. I compared an apple to his orchard, so I planted one too.
+
+## tl;dr
+
+If you just want to try it, skip this whole thing:
+
+```
+/plugin marketplace add deanpeters/Product-Manager-Skills
+/plugin install storymap@pm-skills
+```
+
+Then type `/storymap:user-story-mapping-workshop` and tell it what you're mapping. It hands you
+the map as a picture, too. You'll need
+Claude Code. You'll also need a sense of humor, but that's true of most of my work.
+
+And go read [Jeff's article](https://jpattonassociates.com/story-mapping-claude-plugin/) first.
+It's better than this one, and he wrote the book. Literally.
+
+## Do as Jeff says, not as I did
+
+On November 30, Jeff Patton released a story mapping plugin for Claude and wrote about it. He was
+kind enough to mention my library. He suspected he'd "duplicated a whole bunch of Dean Peters
+product management skills," and in his appendix he said my workshop skill was "closer to how I'd do
+it than I'd like to admit."
+
+I'm going to be dining out on that sentence for a while.
+
+Then he offered extra credit to anyone who could tell him what I'd done better. And I, being a
+product manager with an AI agent and no supervision, immediately set out to answer that.
+
+Here's how that went.
+
+### What I really should have done…
+
+**Compared apples to apples.** Jeff built a plugin of 16 skills organized around one activity:
+story mapping. My AI agents (yes, plural, I had Claude *and* Codex on it, because if you're going
+to make a mistake you should make it with redundancy) compared his whole plugin against *one* of my
+skills. Then against my workshop skill. Four fresh sessions, very rigorous, extremely wrong.
+
+That's not a comparison. That's holding up an apple next to an orchard and announcing the apple is
+"more focused."
+
+**Noticed that the unit of comparison is the activity, not the file.** Jeff's plugin is a
+connected package. Mine was a pile of good skills sitting on a shelf, waiting for someone to know
+which ones go together. Those are different things to hand a PM, and no amount of grading outputs
+would fix that.
+
+**Not let the robots grade the homework.** The first evaluations scored outputs against a rubric.
+Story mapping is about shared understanding between people. A rubric can't tell you whether a
+team understood each other. Jeff makes this exact point in his article. I should have read it
+twice.
+
+### What I did do, once I stopped digging
+
+I built the orchard. It's called `storymap`, it's an installable plugin, and it walks story mapping
+as one activity. It landed at 16 skills.
+
+I swear I didn't count his.
+
+## What I did, maybe different from Jeff…
+
+### Small tools, chained together
+
+I'm a Unix person at heart. The Unix philosophy says: write programs that do one thing well, and
+make them work together. `ls` lists. `grep` finds. Pipe them and you get something neither could do
+alone.
+
+That's how the library works. Every skill does one thing and runs on its own. The plugin is the
+pipe: a workshop skill that walks the activity (frame, empathize, open up, position, map and
+split, envision, surface assumptions, stories, roadmap) and offers each skill as a stop *when the
+session needs it*. You don't have to visit every stop. Which brings me to…
+
+### There's more to a map than the map, so I gave the stuff around it its own skills
+
+Jeff says the map is only part of it, and he's right. Where we differ is mostly packaging. He
+built product thinking into his plugin. I already had most of it in the library, so the plugin
+borrows from the shelf: problem statements, proto-personas, jobs to be done, opportunity solution
+trees, storyboards, assumption mapping.
+
+Two things were missing, so I built them:
+
+- **A competitive matrix.** Benefit on one axis, true differentiation on the other, plotted
+  against every real alternative. And the alternative that beats you usually isn't a competitor.
+  It's doing nothing. It's doing it by hand. It's hiring somebody. It's the spreadsheet Mikey wrote
+  in 2015 with a macro that nobody understands but everyone is afraid to turn off. And now, it's
+  somebody in IT rolling their own AI over a long weekend.
+- **A Now / Next / Later roadmap.** Outcome-based, after Janna Bastow and Todd Lombardo. A business
+  outcome at the top, product outcomes laddering up to it, epics laddering up to those.
+
+### Boulders, rocks, and stones
+
+Here's the picture I use when I teach this. An activity is a boulder. Hit it with a hammer and it
+breaks into one to four big rocks: the steps, which in software are basically epics. Hit each
+rock again and you get one to four small stones: the tasks, which are usually your user stories.
+
+The hammer has a name: Richard Lawrence and Peter Green's story splitting patterns. They work on
+both swings, because an epic and a story are the same kind of thing at different sizes.
+
+If a boulder breaks into seven rocks, you don't have a big boulder. You have two boulders.
+
+### Stories in the lanes, epics on the roadmap
+
+The map slices into Now, Next, and Later, and the lanes hold user stories. That's the level of
+detail the engineering team needs. The roadmap rolls it up: the steps above those stories become
+the epics in the release plan, and they ladder up to the outcomes. It's one ladder, read at two
+heights, by two audiences.
+
+### It draws pictures now
+
+Jeff's plugin visualizes everything, and when I saw that, I'll admit I was jealous. A story map is
+a wall of sticky notes. A markdown table of a story map is a spreadsheet wearing a costume.
+
+So as of this release, mine draws too. Three skills now hand you a page as well as the text:
+
+- **The story map:** boulders and rocks across the top, Now / Next / Later lanes of user stories
+  underneath, and empty cells left visible so you can see what each slice skips on purpose
+- **The opportunity solution tree:** the outcome on top, opportunities in the customer's words,
+  solutions under each, and the one you picked with its experiment hanging off it
+- **The Now / Next / Later roadmap:** the business outcome up top, three confidence columns, the
+  release plan of time-boxed epics under a dotted line, and a capacity bar showing the room you
+  left for walk-ins
+
+They tell one story, too: the tree picks the solution, the map breaks it into stories, the roadmap
+rolls the stories back up into epics and outcomes.
+
+Each one is a single HTML file. No scripts, nothing pulled from the web. It opens offline, it
+prints landscape, and you can email it to the VP who won't install anything.
+
+[Screenshots: the three Fieldlight dispatch examples]
+
+### I don't follow Jeff religiously, either
+
+I love Jeff's book. I also steal from other people, because that's what practitioners do.
+
+**My slices come from Janna Bastow.** Jeff slices a map by outcome, and so do I. But the three
+lanes I draw, Now, Next, and Later, are borrowed from Janna's Now / Next / Later roadmap. Using
+the same three words on the map and the roadmap means the engineers and the executives are finally
+arguing about the same thing.
+
+**My epics come from Shape Up.** Deep in my heart, I'm a Basecamp guy. Ryan Singer's *Shape Up*
+taught me fixed time, variable scope. So every epic gets a tight time box: **one, two, or four
+weeks**. And that box is how long we have to *finish the epic*, not how long we wait to see if the
+feature worked. It caps the user stories that fit inside. When the time's up, the epic's done.
+That's how you avoid the epic that never ends. You know the one. It's been "almost done" since
+March.
+
+Those little boxes stack. A four and a two, or three twos, shape a **six-week bet**. And six-week
+bets slip quietly inside a Program Increment, which keeps the hyperscrumdamentalists happy. They
+get their PI. I get my bets. Everybody gets their ceremonies.
+
+## Why it'll bug you, because it bugs me too…
+
+### It'll walk you through the whole workflow
+
+Yes. It's annoying. I know. Jeff's does it too, and he apologizes for it, and now I'm apologizing
+for mine. Solidarity.
+
+But some people want the whole workflow. If you're new to this, or your team keeps building the
+right thing for the wrong problem, the walk is the point.
+
+And if you just want a map? We're granular. `user-story-mapping` is a standalone skill. Install
+that one skill and it maps, and nothing else. That's the Unix thing again. Nobody makes you install
+the whole operating system to use `cat`.
+
+### It'll ask what your customers use instead
+
+Every opportunity gets positioned. That means the plugin will, at some point, gently ask whether
+your brilliant new feature actually beats Mikey's spreadsheet. Sometimes it won't. Better to find
+that out from a plugin than from a renewal call.
+
+### It'll make you leave room
+
+The roadmap only lets you plan 50 to 60 percent of the team's capacity for outcome work. The rest
+is for walk-ins, orphan epics, and keeping the lights on. Your VP will hate this. Your VP has also
+never seen a quarter go to plan, so.
+
+### It'll speak in my voice
+
+Jeff warns that his speaks in his voice. Mine speaks in mine, which is a pedagogue's voice. It
+explains *why*. Every skill in the library tries to leave you knowing more than when you started,
+so you can pass it on. I call that sending the ladder down. You'll call it "wordy." We're both right.
+
+## You should still try it and let me know!
+
+- **It starts where you are.** Paste in what you've got and it reads back what it knows, what it's
+  assuming, and what's missing, before it builds anything.
+- **It knows when to stop.** Map your morning routine and it won't turn your shower into epics.
+  Everyday maps stop at the map.
+- **It gives you something to take home.** Jeff's makes you a PDF. Mine makes you HTML pages.
+  Different format, same instinct: people need something to put on the wall.
+
+## Extra credit: what did Dean do better?
+
+Jeff asked. Here's my homework, and it's not the answer he might expect.
+
+[TBD after the plugin-vs-plugin side-by-side on chapter 5's "getting ready for the day." Lessons
+from the differences, in both directions. No scores, no winner. What his plugin taught me, what
+mine might teach him, and what neither of us does yet.]
+
+## So, just install it and tell me how it goes
+
+Like Jeff's, this is a release to learn. Both plugins are free, both are built by people who've
+spent years teaching this stuff in rooms full of sticky notes, and both are going to be wrong in
+ways neither of us can see yet. Try them both. Tell us what you find.
+
+Have fun, and tell me how it goes.
+
+## The Appendix: things you should try before mine
+
+- **Jeff Patton's story mapping plugin.** My take: start here. He wrote the book, and the plugin
+  is the book, with opinions, in a terminal. [link from Jeff's article]
+- **`storymap`.** My take: the orchard. Install it when you want the whole walk.
+  `/plugin install storymap@pm-skills`
+- **`user-story-mapping`.** My take: the apple. Install it when you just want a map.
+- **`user-story-mapping-workshop`.** Jeff's take, not mine: "closer to how I'd do it than I'd like
+  to admit." I changed it on December 10, partly because of his article, so his take is now about a
+  previous version. Tell him it's even closer.
+- **Jeff Patton, *User Story Mapping* (2014).** My take: if you've got the plugin but not the book,
+  you've got it backwards.
+- **Richard Lawrence & Peter Green, *The Humanizing Work Guide to Splitting User Stories*.** My
+  take: the hammer.
