@@ -1,6 +1,6 @@
 # Plan: the `storymap` plugin, a workshop-led chain of skills
 
-**Date:** Dec 10, 2026 · **Status:** Phases A0, A, B and C done Dec 10 (uncommitted); Phase D awaits Dean. Later on Dec 10: added stop 9, Roadmap (`now-next-later-roadmap`, new; `roadmap-planning`), so the plugin is 16 skills · **Builder doc**
+**Date:** Dec 10, 2026 · **Status:** Done. Phases A0-C shipped in v0.87 (Dec 10) as the `storymap` plugin, 16 skills. Phase D ran headless the same day ([readout](../../testbed/user-story-mapping/readouts/2026-12-10-plugin-vs-plugin/README.md)); live sessions and skill vs skill are still to come. Phase E: `10DEC26.md` · **Builder doc**
 **Why this exists:** `HANDOFF.md` (Dec 7 addendum). Claude and Codex each put one of this library's
 skills next to Jeff Patton's whole 17-skill plugin. That compared a single skill with a whole
 package. Before another side-by-side, the library needs a package-sized entrant of its own.

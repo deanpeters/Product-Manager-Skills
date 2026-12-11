@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!--
+  Story map visual, generated from getting-ready-for-work-story-map.md (the grid there is the source).
+  Built from the story-map-visual template. This is a two-tier map (activities with tasks, as transcribed),
+  so the backbone has one row. Everyday Now Map: tasks are tasks, not user stories.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Map: Getting Ready for Work</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #d9e2ec; --paper: #ffffff;
+    --activity: #ffe0b2; --activity-edge: #f57c00;
+    --task: #fff9c4; --task-edge: #f9a825;
+    --fast: #e57373; --lux: #61d2ad; --vac: #74a0ee;
+    --question: #bbdefb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #f5f7fa; }
+  header { margin-bottom: 16px; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--muted); }
+  .meta b { color: var(--ink); }
+  .scroll { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  table.map { border-collapse: separate; border-spacing: 8px 6px; min-width: 100%; }
+  th, td { vertical-align: top; text-align: left; }
+  th.corner { width: 20px; }
+  th.activity { min-width: 120px; background: var(--activity); border-top: 4px solid var(--activity-edge); border-radius: 6px; padding: 8px 10px; font-size: 14px; }
+  th.activity small { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+  th.activity.new { border-top-style: dashed; }
+  .flow { color: var(--muted); font-size: 12px; padding: 0 2px 4px; }
+  tr.slice-head th { padding: 10px 10px 4px; font-weight: 600; border-top: 2px dashed var(--muted); }
+  tr.slice-head .label { display: inline-block; padding: 2px 8px; margin-right: 8px; border-radius: 4px; color: #fff; font-size: 12px; letter-spacing: .04em; }
+  tr.slice-head .rests { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 3px; }
+  tbody.fast .label { background: var(--fast); } tbody.fast th.side { border-left: 6px solid var(--fast); }
+  tbody.lux .label { background: var(--lux); color: var(--ink); } tbody.lux th.side { border-left: 6px solid var(--lux); }
+  tbody.vac .label { background: var(--vac); } tbody.vac th.side { border-left: 6px solid var(--vac); }
+  th.side { width: 20px; }
+  .card { background: var(--task); border-left: 4px solid var(--task-edge); border-radius: 4px; padding: 6px 8px; margin-bottom: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .card.added { border-left-style: dashed; }
+  td.empty { border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); font-style: italic; font-size: 12px; padding: 6px 8px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 10px; margin: 2px 4px 0 0; }
+  .tag.question { background: var(--question); }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+  .notes section { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .notes h2 { font-size: 14px; margin: 0 0 6px; }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; color: var(--muted); font-size: 12px; align-items: center; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+  @media print { body { background: #fff; padding: 0; font-size: 11px; } .scroll { border: 0; overflow: visible; } th.activity { min-width: 0; } @page { size: landscape; margin: 8mm; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Story Map: Getting Ready for Work</h1>
+  <div class="meta">
+    <span><b>Kind of map:</b> Now Map (everyday routine)</span>
+    <span><b>For:</b> One person getting ready for work, with spouse, daughter and dog (Assumption)</span>
+    <span><b>Why it matters:</b> The same morning has to work for very different goals (Assumption)</span>
+    <span><b>Source:</b> Jeff Patton, <i>User Story Mapping</i>, ch. 5</span>
+    <span><b>Date:</b> 2026-12-10</span>
+  </div>
+</header>
+
+<div class="scroll">
+<div class="flow">The story, left to right →  ·  Three alternative mornings on one backbone (alternatives, not a sequence)</div>
+<table class="map">
+  <thead>
+    <tr>
+      <th class="corner"></th>
+      <th class="activity"><small>Activity</small>Wake up</th>
+      <th class="activity"><small>Activity</small>Get exercise</th>
+      <th class="activity"><small>Activity</small>Check in with the outside world</th>
+      <th class="activity"><small>Activity</small>Get cleaned up</th>
+      <th class="activity"><small>Activity</small>Get dressed</th>
+      <th class="activity"><small>Activity</small>Commute to breakfast</th>
+      <th class="activity"><small>Activity</small>Make breakfast</th>
+      <th class="activity"><small>Activity</small>Do household chores</th>
+      <th class="activity"><small>Activity</small>Spend quality time with family</th>
+      <th class="activity new"><small>Activity · added</small>Close up the house</th>
+      <th class="activity"><small>Activity</small>Prepare for work</th>
+      <th class="activity"><small>Activity</small>Commute to work</th>
+    </tr>
+  </thead>
+
+  <tbody class="slice fast">
+    <tr class="slice-head"><th colspan="13"><span class="label">⚡ OUT THE DOOR FAST</span>I overslept, but I leave on time without forgetting anything that matters (out in ~10 minutes, with keys, phone and medication)<span class="rests">Rests on: a glance at the weather changes what I wear; spouse can cover the kids; the dog needs out regardless (Assumptions)</span></th></tr>
+    <tr>
+      <th class="side"></th>
+      <td><div class="card">Stop alarm</div><div class="card">Get out of bed</div></td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card">Check weather<br><span class="tag question">assumption</span></div></td>
+      <td><div class="card added">Splash water on face</div><div class="card">Brush teeth</div><div class="card">Apply deodorant</div><div class="card">Take medication</div></td>
+      <td><div class="card">Put on clothes</div><div class="card">Gather pocket items</div></td>
+      <td><div class="card">Go downstairs</div></td>
+      <td><div class="card added">Grab something portable</div><div class="card added">Ask spouse to cover the kids<br><span class="tag question">assumption</span></div></td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card added">Let the dog out<br><span class="tag question">assumption</span></div></td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card">Gather belongings</div><div class="card">Say goodbye</div></td>
+      <td><div class="card">Leave for work</div><div class="card added">Buy coffee on the way</div></td>
+    </tr>
+  </tbody>
+
+  <tbody class="slice lux">
+    <tr class="slice-head"><th colspan="13"><span class="label">🌿 THE LUXURIOUS MORNING</span>I start work rested, unhurried, and connected to my family (nothing rushed; real time with spouse and daughter)<span class="rests">Rests on: about two hours free; family is up and around; no alarm needed (Assumptions). Luxurious isn't "everything": email, news and chores stay below the line</span></th></tr>
+    <tr>
+      <th class="side"></th>
+      <td><div class="card added">Wake up without an alarm</div><div class="card">Get out of bed</div></td>
+      <td><div class="card">Dress for exercise</div><div class="card">Exercise</div><div class="card">Stretch or meditate</div></td>
+      <td><div class="card">Check weather</div><div class="card added">Read the paper</div></td>
+      <td><div class="card added">Take a long shower</div><div class="card">Brush teeth</div><div class="card">Shave</div><div class="card">Apply deodorant</div><div class="card">Take medication</div></td>
+      <td><div class="card">Put on clothes</div><div class="card">Gather pocket items</div></td>
+      <td><div class="card">Go downstairs</div></td>
+      <td><div class="card">Coordinate family</div><div class="card">Prepare food</div><div class="card">Eat breakfast</div><div class="card added">Eat together at the table</div></td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card">Walk dog with spouse</div><div class="card">Help daughter with homework</div></td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card">Gather belongings</div><div class="card">Say goodbye</div><div class="card">Make coffee</div><div class="card">Gather mail</div></td>
+      <td><div class="card">Leave for work</div></td>
+    </tr>
+  </tbody>
+
+  <tbody class="slice vac">
+    <tr class="slice-head"><th colspan="13"><span class="label">✈️ VACATION DEPARTURE</span>We leave for two weeks with the house shut down and nothing important left behind (we make the flight; nobody asks "did we lock up?")<span class="rests">Rests on: packed the night before; dog sitter arranged; mail hold placed; whole family travels together (Assumptions, all done before the map starts)</span></th></tr>
+    <tr>
+      <th class="side"></th>
+      <td><div class="card">Stop alarm</div><div class="card">Get out of bed</div></td>
+      <td class="empty">empty, by choice</td>
+      <td><div class="card">Check weather (destination)</div><div class="card added">Check flight status</div></td>
+      <td><div class="card">Brush teeth</div><div class="card">Wash</div><div class="card">Apply deodorant</div><div class="card">Take medication</div><div class="card added">Pack toiletries and two weeks of medication</div></td>
+      <td><div class="card">Put on clothes</div><div class="card">Gather pocket items</div><div class="card added">Grab passports and tickets</div></td>
+      <td><div class="card">Go downstairs</div></td>
+      <td><div class="card">Coordinate family</div><div class="card">Eat breakfast</div><div class="card added">Eat up what's left in the fridge</div></td>
+      <td><div class="card">Wash dishes</div><div class="card">Clean kitchen</div><div class="card added">Take out the trash</div><div class="card added">Empty the fridge</div></td>
+      <td><div class="card added">Hand the dog to the sitter</div></td>
+      <td><div class="card added">Lock doors and windows</div><div class="card added">Set the thermostat</div><div class="card added">Unplug appliances</div></td>
+      <td><div class="card">Gather belongings (the luggage)</div></td>
+      <td><div class="card added">Leave for the airport</div></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="legend">
+  <span><span class="swatch" style="background:var(--activity)"></span>Activity (the backbone never moves)</span>
+  <span><span class="swatch" style="background:var(--activity);border-top:2px dashed var(--activity-edge)"></span>Activity added during the session</span>
+  <span><span class="swatch" style="background:var(--task)"></span>Task</span>
+  <span><span class="swatch" style="background:var(--task);border:1px dashed var(--task-edge)"></span>Added for this outcome only</span>
+  <span><span class="swatch" style="background:var(--question)"></span>Assumption</span>
+  <span>Dashed cell: no tasks in this slice, on purpose</span>
+</div>
+</div>
+
+<div class="notes">
+  <section><h2>Order that matters</h2><ul>
+    <li>Wake up → everything else</li>
+    <li>Get exercise → Get cleaned up → Get dressed</li>
+    <li>Go downstairs → Make breakfast → (vacation) Wash dishes, Empty the fridge</li>
+    <li>Hand the dog off, Close up the house, Gather belongings → Leave</li>
+  </ul></section>
+  <section><h2>What changed during the session</h2><ul>
+    <li>Fast slice, family time: empty → "Let the dog out" (a need hidden inside a family activity)</li>
+    <li>Luxurious slice: Stop alarm → Wake up without an alarm</li>
+    <li>Backbone: 11 → 12 activities, adding Close up the house (empty in the two work mornings)</li>
+    <li>Commute to work holds "Leave for the airport" on vacation: the story may really be "Leaving the house for the day"</li>
+  </ul></section>
+  <section><h2>What this map teaches</h2><ul>
+    <li>Slice by outcome, never by importance: Stop alarm and Wash dishes are above the line in one slice, below in another</li>
+    <li>Empty columns show what each morning gives up</li>
+    <li>Slicing adds and reshapes tasks, not just cuts them</li>
+    <li>An outcome that needs a new column is telling you the map's scope</li>
+  </ul></section>
+  <section><h2>Next steps</h2><ul>
+    <li>Try a fourth, hard outcome ("Sick kid, I'm working from home")</li>
+    <li>Group the 12 activities into 3-6 boulders and see if the story reads better</li>
+    <li>Walk the map with someone else and ask where their morning differs</li>
+  </ul></section>
+</div>
+
+</body>
+</html>

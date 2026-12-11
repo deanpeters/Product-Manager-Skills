@@ -74,6 +74,11 @@ observed behavior. Delight/sentiment and learning gains require appropriate huma
 
 ## Status and preserved history
 
+**Dec 10, 2026: plugin vs plugin.** Jeff Patton's `story-mapping` v0.15.1 against Dean Peters's
+`storymap` v0.87 (16 skills each), headless at Dean's choice, lessons without scores:
+[readout](readouts/2026-12-10-plugin-vs-plugin/README.md). Next: live sessions with Dean driving,
+then skill vs skill. The notes below describe the Dec 6 state.
+
 Dean has authorized the documentation work and Chapter 5 reruns in ChatGPT without more questions.
 Four fresh subagent trials have now produced review artifacts and actual source-bounded exchanges.
 The [current Guided readouts](readouts/2026-12-06-four-fresh-guided/README.md) follow the agreed

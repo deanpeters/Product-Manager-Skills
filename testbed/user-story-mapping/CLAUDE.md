@@ -1,5 +1,17 @@
 # User story mapping: side-by-side instructions
 
+## Update, December 10, 2026 (Dean's decisions; these supersede conflicting rules below)
+
+- **Unit of comparison:** plugin vs plugin first (Jeff's `story-mapping` against Dean's `storymap`),
+  then skill vs skill. Not one skill against a whole plugin
+- **Headless Claude Code runs are allowed when Dean chooses them**, with the subscription login (no API
+  key, no `--bare`), the entrant's opt-outs set, and web tools blocked. An AI may play the person
+  when Dean chooses it; say so, and never claim human learning from it
+- **Lessons, not scores.** Write what each approach can teach and what neither does. No 0-3 ratings, no
+  winner. Live sessions with a person remain the stronger evidence
+- **Readouts belong in `readouts/` (tracked);** `runs/` stays git-ignored scratch
+- First run under these rules: [`user-story-mapping/readouts/2026-12-10-plugin-vs-plugin/`](readouts/2026-12-10-plugin-vs-plugin/README.md)
+
 Read the [lab contract](../CLAUDE.md), [suite brief](README.md),
 [Guided Context Capture](../../docs/guided-context-capture.md) and [harness safeguards](../harness/README.md).
 

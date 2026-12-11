@@ -14,7 +14,9 @@
 - **Roadmap:** business outcome → product outcomes → epics; horizons are confidence (>80 / ~50 / <30); outcome epics capped at 50-60% of capacity; orphan epics allowed, placed by the human
 - **Competitive matrix:** x = benefit, y = true differentiation; alternatives include doing nothing, manual work, hiring someone, homegrown tools, and roll-your-own AI
 - **Visuals:** self-contained HTML (no scripts/network) in `assets/` + a Fieldlight example, for the story map, the opportunity solution tree, and the roadmap
-- **Next:** real install test, then side-by-sides (plugin vs plugin, then skill vs skill) on Patton ch. 5's morning routine; see `HANDOFF.md`
+- **Epic time box (do not regress):** how long we have to *complete* the epic, which caps its stories; 1, 2, or 4 weeks (Shape Up); boxes stack into six-week bets inside a PI
+- **First plugin-vs-plugin side-by-side ran Dec 10** (headless, Dean's choice): `testbed/user-story-mapping/readouts/2026-12-10-plugin-vs-plugin/`. Blog draft replying to Jeff Patton: `docs/announcements/DRAFT-blog-apples-to-orchards.md`
+- **Handoff brief: `10DEC26.md`.** Next: fold Jeff's lessons (versions of a step, thin not short, fewer people / smaller slice) into the story-mapping skills; finish the blog; live sessions; real install test
 
 **Nov 12, 2026 session (unreleased, on main). Handoff brief: `12NOV26.md`**
 - **Guided Context Capture:** `skills/workshop-facilitation/SKILL.md` upgraded (Known/Assumed/Missing/Conflicting read-back, completion summary before generating, `(Recommended)` decision ladder, ranked Assumptions to Validate, replay-on-correction, resume recap). Explainer: `docs/guided-context-capture.md`. Skills **link** to the rulebook; never copy its text

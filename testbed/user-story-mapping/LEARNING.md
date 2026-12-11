@@ -4,6 +4,20 @@
 > findings about either coach. One try per entrant, one scenario, one model. Treat every
 > entry as a lead to confirm, not a finding.
 
+## Dec 10, 2026: plugin vs plugin, lessons in both directions
+
+The unit of comparison is now fixed: Jeff's 16-skill `story-mapping` plugin against Dean's 16-skill
+`storymap` plugin, chapter 5 morning, three alternative outcomes. One headless session each, an AI
+playing the person. [Readout](readouts/2026-12-10-plugin-vs-plugin/README.md).
+
+- **From Jeff's:** slice by choosing versions of a step (good / better / best); thin, not short;
+  fewer people make a smaller slice; spend "best" where the outcome lives; place new cards under
+  existing steps and rename the backbone before adding columns
+- **From Dean's:** empty columns named as costs; assumptions under each slice; the core that
+  survives every slice; ripples said before → after; a take-home even for practice
+- **Neither:** asked about variations, so "no hot water" and "working from home" never came up
+- **Limit:** behavior, not learning. Live sessions are next
+
 ## The biggest lesson so far: we were testing the wrong thing
 
 The canon-2 shakedown below handed each coach a finished map and graded the slices it produced,

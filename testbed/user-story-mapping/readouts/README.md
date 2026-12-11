@@ -1,6 +1,12 @@
 # Story-mapping side-by-sides
 
-## Current: four fresh Guided subagent sessions
+## Latest: plugin vs plugin (Dec 10, 2026)
+
+[Jeff Patton's `story-mapping` v0.15.1 and Dean Peters's `storymap` v0.87](2026-12-10-plugin-vs-plugin/README.md),
+the chapter 5 morning with three alternative outcomes. Headless Claude Code at Dean's choice, an AI
+playing the person, lessons in both directions, no scores. The sections below are earlier work.
+
+## Dec 6: four fresh Guided subagent sessions
 
 [Open the two session-based readouts](2026-12-06-four-fresh-guided/README.md).
 

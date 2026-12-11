@@ -198,9 +198,69 @@ so you can pass it on. I call that sending the ladder down. You'll call it "word
 
 Jeff asked. Here's my homework, and it's not the answer he might expect.
 
-[TBD after the plugin-vs-plugin side-by-side on chapter 5's "getting ready for the day." Lessons
-from the differences, in both directions. No scores, no winner. What his plugin taught me, what
-mine might teach him, and what neither of us does yet.]
+So this time I did it right. Plugin against plugin, orchard against orchard. Same model, two fresh
+sessions, nothing else loaded. Both got Jeff's own morning map from chapter 5 of his book, and the
+same three asks, one at a time: I overslept; give me a luxurious morning; what about the morning I
+leave for a two-week vacation?
+
+A caveat before anyone tweets anything: I had Claude play the person, one session each. That tells
+you how the plugins *behave*. It doesn't tell you what a human *learns*. That part needs real
+people, and it's next.
+
+Both plugins got the big lesson right. The three mornings are alternatives on one backbone, not
+releases stacked on each other. Both noticed the vacation morning didn't fit the map. Both said
+so out loud. That's the part I'd have bet on.
+
+The differences are where it got interesting. No winner. This isn't about whose plugin is better.
+It's about what *you* can take from each, so you can build your own practice. That's the whole
+point of a side-by-side: lessons in the deltas, for everyone.
+
+### What you can learn from Jeff
+
+His coach opened with a line I wish I'd written: *you don't slice by choosing which steps to keep;
+you slice by choosing how well to do each step.* Leap out of bed, get up, or wake before the alarm.
+Good enough, better, best, stacked under each step. My skills teach "above or below the line," and
+they mention tasks changing shape, but they never name *versions of a step* as the thing you slice.
+That's a gap, and I'm closing it. The rest of what I'm stealing, with gratitude, and what you should
+steal too:
+
+- **Thin, not short.** Every slice runs from the beginning of the story to the end. Otherwise
+  you're clean, in your pajamas, at home
+- **Fewer people, smaller slice.** The overslept morning is for one person. The luxurious one
+  serves a spouse, a daughter, and a dog
+- **Spend "best" where the outcome lives.** A luxurious morning doesn't need luxurious deodorant
+- **When the map doesn't fit, fix the names first.** "Prepare for work" became "Prepare to leave."
+  Mine bolted on a new column. His was the better habit
+
+### What you can learn from Dean
+
+Offered the same way, as things worth trying in your own practice, not as points scored:
+
+- **Make the empty columns say what they cost.** Rushing costs you exercise. The luxurious morning
+  gives up chores. An empty column isn't a gap; it's a trade-off you can point at
+- **Write the assumptions under each slice.** "Rests on: dog sitter arranged, mail hold placed."
+  When nobody knows, label it instead of making it up
+- **Find the core.** The tasks that survive every morning (teeth, medication, clothes, keys) are
+  the routine's real core, and in software, the seed of your thinnest slice
+- **Say the ripples out loud.** When a later decision changes an earlier one, show before and
+  after instead of quietly rewriting the map
+- **Hand people something to keep.** Even a practice run ended with a page you can print and put on
+  the wall
+
+### What neither of us did (yet)
+
+Patton's book fills the map with variations: no hot water, working from
+home. Neither plugin asked. Both proposed the slices and let the person nod along. A real person
+would push back, and that's where the real learning is.
+
+Which brings me to the real lesson for anyone reading. Don't pick a plugin and outsource your
+judgment to it. Run both. Notice where they differ. Keep what fits how you work, and teach it to
+the next person. That's how you build your own greatness of practice.
+
+So, Jeff: extra credit submitted. I think we both did some things better. I'm stealing four of
+yours. Take any of mine you like.
+
+[Screenshot: the storymap plugin's three-morning map]
 
 ## So, just install it and tell me how it goes
 

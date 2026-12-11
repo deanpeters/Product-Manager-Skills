@@ -1,3 +1,10 @@
+## Current handoff — December 10, 2026
+
+**Read [`10DEC26.md`](10DEC26.md) first.** v0.87 shipped the `storymap` activity plugin (the fix
+for the Dec 7 unit-of-comparison failure below), and the first plugin-vs-plugin side-by-side ran
+the same day: [readout](testbed/user-story-mapping/readouts/2026-12-10-plugin-vs-plugin/README.md).
+The Dec 7 addendum below is history.
+
 ## Current handoff addendum — December 7, 2026
 
 ### Both Claude and Codex failed to compare apples to apples

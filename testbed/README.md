@@ -49,6 +49,10 @@ is optional; do not assume collaboration or contact anyone without explicit inst
 
 ## Current story-mapping work
 
+**Dec 10, 2026:** the first plugin-vs-plugin side-by-side ran headless, at Dean's choice:
+[readout](user-story-mapping/readouts/2026-12-10-plugin-vs-plugin/README.md). The rules it followed
+are at the top of [CLAUDE.md](CLAUDE.md). The notes below describe the Dec 6 state.
+
 [Chapter 5 suite and recorded choices](user-story-mapping/README.md). Dean has authorized the
 side-by-sides in ChatGPT, without more confirmation. The earlier Opus choice was superseded;
 external Claude/Opus scripts remain blocked. Do not switch surfaces without instruction.
