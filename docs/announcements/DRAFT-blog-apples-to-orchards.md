@@ -37,23 +37,36 @@ Here's how that went.
 
 ### What I really should have done…
 
-**Compared apples to apples.** Jeff built a plugin of 16 skills organized around one activity:
-story mapping. My AI agents (yes, plural, I had Claude *and* Codex on it, because if you're going
-to make a mistake you should make it with redundancy) compared his whole plugin against *one* of my
-skills. Then against my workshop skill. Four fresh sessions, very rigorous, extremely wrong.
+#### Take a good hard look at all the other story mapping plugins
+
+Jeff admits he only glanced at the other skills before building his. I did the opposite. I looked
+so hard I compared the wrong thing.
+
+Jeff built a plugin of 16 skills organized around one activity: story mapping. My AI agents (yes,
+plural, I had Claude *and* Codex on it, because if you're going to make a mistake you should make it
+with redundancy) compared his whole plugin against *one* of my skills. Then against my workshop
+skill. Four fresh sessions, very rigorous, extremely wrong.
 
 That's not a comparison. That's holding up an apple next to an orchard and announcing the apple is
 "more focused."
 
-**Noticed that the unit of comparison is the activity, not the file.** Jeff's plugin is a
-connected package. Mine was a pile of good skills sitting on a shelf, waiting for someone to know
-which ones go together. Those are different things to hand a PM, and no amount of grading outputs
-would fix that.
+#### Actually follow the process I preach
 
-**Not let the robots grade the homework.** The first evaluations scored outputs against a rubric.
-Story mapping is about shared understanding between people. A rubric can't tell you whether a
-team understood each other. Jeff makes this exact point in his article. I should have read it
-twice.
+Jeff should have story-mapped his own plugin before building it. I should have done what I tell
+every PM I coach: compare like to like, and judge a thing by the job it does for a person.
+
+The unit of comparison is the activity, not the file. Jeff's plugin is a connected package. Mine
+was a pile of good skills sitting on a shelf, waiting for someone to know which ones go together.
+Those are different things to hand a PM. And my first evaluations scored outputs against a rubric,
+which is how a programmer tests a function, not how a designer judges a coach. Story mapping is
+about shared understanding between people. A rubric can't tell you whether a team understood
+each other. Jeff makes this exact point in his article. I should have read it twice.
+
+#### Really build an MVP
+
+Jeff confesses his plugin is too big to be an MVP. Mine also has 16 skills.
+
+MVP, my foot.
 
 ### What I did do, once I stopped digging
 
@@ -179,6 +192,14 @@ The roadmap only lets you plan 50 to 60 percent of the team's capacity for outco
 is for walk-ins, orphan epics, and keeping the lights on. Your VP will hate this. Your VP has also
 never seen a quarter go to plan, so.
 
+### It'll keep testing your confidence
+
+Jeff's keeps asking how sure you are. So does mine, and it's a little obsessive about it. Every
+claim gets a label: **Fact** (someone saw it), **Inference** (we worked it out from facts), or
+**Assumption** (we're guessing, and we'll say so). The roadmap won't let you put something in Now
+unless you're more than 80% sure, and Later only gets experiments. If you came for a confident
+plan, it'll hand you an honest one instead.
+
 ### It'll speak in my voice
 
 Jeff warns that his speaks in his voice. Mine speaks in mine, which is a pedagogue's voice. It
@@ -187,12 +208,33 @@ so you can pass it on. I call that sending the ladder down. You'll call it "word
 
 ## You should still try it and let me know!
 
-- **It starts where you are.** Paste in what you've got and it reads back what it knows, what it's
-  assuming, and what's missing, before it builds anything.
-- **It knows when to stop.** Map your morning routine and it won't turn your shower into epics.
-  Everyday maps stop at the map.
-- **It gives you something to take home.** Jeff's makes you a PDF. Mine makes you HTML pages.
-  Different format, same instinct: people need something to put on the wall.
+### There are lots of cool things it does
+
+- **It draws.** The story map, the opportunity solution tree, and the roadmap, as pages you can
+  print (more on that above)
+- **It positions.** Every opportunity gets checked against the real alternatives, Mikey's
+  spreadsheet included
+- **It splits like a pro.** Lawrence's patterns, named as it uses them, so you learn the moves
+
+### It'll comfortably ask you lots of questions
+
+One at a time, with numbered choices and a recommendation, so you're never staring at a blank
+box. And it shows its work: before building anything, it reads back what it knows, what it's
+assuming, what's missing, and what conflicts. You correct it once, and it tells you what that
+changed.
+
+### It'll start from where you are
+
+Paste in a pile of notes, a half-finished map, or nothing at all. It uses what you gave it and only
+asks about what's actually missing. Show up with a whole map, like Jeff's morning, and it skips
+straight to slicing. And it knows where to stop: map your morning routine and it won't turn your
+shower into epics. Everyday maps stop at the map.
+
+### It'll visualize everything and give you a cool take-home
+
+Jeff's makes you a PDF. Mine makes you HTML pages: the map, the tree, and the roadmap, each one a
+single file that opens offline and prints. It even made one when the session was "just practice."
+Different format, same instinct: people need something to put on the wall.
 
 ## Extra credit: what did Dean do better?
 
@@ -270,17 +312,30 @@ ways neither of us can see yet. Try them both. Tell us what you find.
 
 Have fun, and tell me how it goes.
 
-## The Appendix: things you should try before mine
+## The Appendix: things you should try before, alongside, or instead of mine
 
 - **Jeff Patton's story mapping plugin.** My take: start here. He wrote the book, and the plugin
-  is the book, with opinions, in a terminal. [link from Jeff's article]
-- **`storymap`.** My take: the orchard. Install it when you want the whole walk.
-  `/plugin install storymap@pm-skills`
-- **`user-story-mapping`.** My take: the apple. Install it when you just want a map.
+  is the book, with opinions, in a terminal. https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/
+- **Jeff Patton, *User Story Mapping* (2014).** My take: if you've got the plugin but not the book,
+  you've got it backwards.
+- **`storymap`** (Dean Peters, Product-Manager-Skills). My take: the orchard. Install it when you
+  want the whole walk. `/plugin install storymap@pm-skills`
+- **`user-story-mapping`.** My take: the apple. Install it alone when you just want a map.
 - **`user-story-mapping-workshop`.** Jeff's take, not mine: "closer to how I'd do it than I'd like
   to admit." I changed it on December 10, partly because of his article, so his take is now about a
   previous version. Tell him it's even closer.
-- **Jeff Patton, *User Story Mapping* (2014).** My take: if you've got the plugin but not the book,
-  you've got it backwards.
+- **`opportunity-solution-tree`.** My take: the step everyone skips. Three ways to solve it before
+  you fall in love with one.
+- **`competitive-matrix`.** My take: the one that makes you meet Mikey's spreadsheet.
+- **`user-story-splitting`.** My take: the hammer, with all the patterns named.
+- **`now-next-later-roadmap`.** My take: where the map goes to meet the executives.
+- **Teresa Torres, *Continuous Discovery Habits* (2021).** My take: where opportunity solution trees
+  come from. Read it before you draw one.
 - **Richard Lawrence & Peter Green, *The Humanizing Work Guide to Splitting User Stories*.** My
-  take: the hammer.
+  take: the hammer's owner's manual.
+- **Janna Bastow (ProdPad) on Now / Next / Later roadmaps.** My take: the three words that finally
+  let engineers and executives argue about the same thing.
+- **Ryan Singer, *Shape Up* (Basecamp, 2019).** My take: fixed time, variable scope. The reason my
+  epics are 1, 2, or 4 weeks and never "until it's done."
+- **C. Todd Lombardo et al., *Product Roadmaps Relaunched* (2017).** My take: outcome roadmaps,
+  explained to the people who still want dates.
