@@ -94,7 +94,7 @@ bundles:
         skills: [prioritization-advisor, roadmap-planning, now-next-later-roadmap]
       delegate:
         summary: "Work with AI agents: orchestration, context engineering, readiness"
-        skills: [agent-orchestration-advisor, ai-shaped-readiness-advisor, context-engineering-advisor]
+        skills: [agent-orchestration-advisor, ai-evaluation-plan, ai-shaped-readiness-advisor, context-engineering-advisor]
       drumbeat:
         summary: "Execution rhythm: backlog refinement, sprint planning, release readiness"
         skills: [backlog-refinement-advisor, sprint-planning, release-readiness]

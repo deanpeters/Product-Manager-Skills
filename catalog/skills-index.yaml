@@ -1,5 +1,5 @@
 generated_from: skills/*/SKILL.md
-count: 97
+count: 98
 skills:
 - name: acquisition-channel-advisor
   description: Evaluate acquisition channels using unit economics, customer quality,
@@ -38,6 +38,20 @@ skills:
     \ complex, repetitive tasks into parallel, specialized AI agents rather than linear,\
     \ sequential processes. Covers the 4 dimensions of orchestration, agent boundary\
     \ design, launch control tower monitoring, and evaluation frameworks."
+- name: ai-evaluation-plan
+  description: 'Plan evals for an AI feature: find real failure modes, turn each into
+    a pass/fail check, and gate releases on them. Use before shipping or changing
+    a prompt, model, or retrieval setup.'
+  type: component
+  path: skills/ai-evaluation-plan/SKILL.md
+  bundle: develop
+  motion: delegate
+  intent: Turn "is the AI good enough to ship?" into a release gate the team agreed
+    before anyone sees the scores. Starts from reading real outputs, turns each recurring
+    failure into a binary check with a named type (code, calibrated judge, or human),
+    builds a test set from routine traffic, known failures, and edge cases, marks
+    which checks block a release, and keeps the gate honest with online monitoring
+    and an escape-rate measure.
 - name: ai-shaped-readiness-advisor
   description: Assess whether your product work is AI-first or AI-shaped. Use when
     evaluating AI maturity and choosing the next team capability to build.
