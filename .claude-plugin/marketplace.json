@@ -5,7 +5,7 @@
     "email": "dean.peters@productside.com"
   },
   "metadata": {
-    "description": "97 battle-tested product management skills for Claude Code \u2014 discovery, strategy, finance, career, lifecycle, and more.",
+    "description": "98 battle-tested product management skills for Claude Code \u2014 discovery, strategy, finance, career, lifecycle, and more.",
     "version": "0.87.0"
   },
   "plugins": [
@@ -66,7 +66,7 @@
     {
       "name": "pm-develop",
       "source": "./plugins/pm-develop",
-      "description": "Turn the chosen solution into buildable work. 17 skills (Document, Draft, Decide, Delegate, Drumbeat); shared helper skills included.",
+      "description": "Turn the chosen solution into buildable work. 18 skills (Document, Draft, Decide, Delegate, Drumbeat); shared helper skills included.",
       "category": "lifecycle-bundle",
       "tags": [
         "pm",
@@ -298,6 +298,20 @@
         "competitive",
         "research",
         "citations"
+      ],
+      "strict": false
+    },
+    {
+      "name": "ai-evaluation-plan",
+      "source": "./skills/ai-evaluation-plan",
+      "description": "Plan evals for an AI feature: failure modes, pass/fail checks, test set, and a release gate.",
+      "category": "ai",
+      "tags": [
+        "pm",
+        "ai",
+        "evaluation",
+        "llm",
+        "quality"
       ],
       "strict": false
     },

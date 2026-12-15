@@ -45,6 +45,7 @@ Prioritization and roadmaps
 Work with AI agents: orchestration, context engineering, readiness
 
 - [`agent-orchestration-advisor`](skills/agent-orchestration-advisor/SKILL.md)
+- [`ai-evaluation-plan`](skills/ai-evaluation-plan/SKILL.md)
 - [`ai-shaped-readiness-advisor`](skills/ai-shaped-readiness-advisor/SKILL.md)
 - [`context-engineering-advisor`](skills/context-engineering-advisor/SKILL.md)
 

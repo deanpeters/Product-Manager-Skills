@@ -1,16 +1,17 @@
 # Skill Catalog
 
-All **97 skills** in this library. Each links to its individual download ZIP in this folder — click, download, unzip, and upload the `SKILL.md` to Claude. No terminal required.
+All **98 skills** in this library. Each links to its individual download ZIP in this folder — click, download, unzip, and upload the `SKILL.md` to Claude. No terminal required.
 
 > New here? Read [`README.md`](README.md) first — it explains how to pick a pack and install.
 
-## Component Skills (38)
+## Component Skills (39)
 
 _Self-contained artifacts and templates._
 
 | Skill | What it does |
 |---|---|
 | [`activation-design`](activation-design.zip) | Define the moment a new customer first gets real value, then design the shortest path to it. Use when trials stall, installs sit idle, or onboarding is a checklist nobody finishes. |
+| [`ai-evaluation-plan`](ai-evaluation-plan.zip) | Plan evals for an AI feature: find real failure modes, turn each into a pass/fail check, and gate releases on them. Use before shipping or changing a prompt, model, or retrieval setup. |
 | [`altitude-horizon-framework`](altitude-horizon-framework.zip) | Understand the PM-to-Director transition through altitude and horizon thinking. Use when diagnosing scope, time-horizon, or leadership-level gaps. |
 | [`assumption-mapping`](assumption-mapping.zip) | List the assumptions behind an idea and rank them by importance and evidence. Use when a plan feels solid and you need to find the beliefs it rests on before you commit. |
 | [`company-research`](company-research.zip) | Create a company research brief with executive quotes, product strategy, and org context. Use when preparing for interviews, competitive analysis, partnerships, or market-entry work. |
@@ -238,6 +239,7 @@ Turn the chosen solution into buildable work.
 **Delegate**: Work with AI agents: orchestration, context engineering, readiness
 
 - [`agent-orchestration-advisor`](agent-orchestration-advisor.zip): Design multi-agent AI workflows with clear boundaries, handoffs, and monitoring. Use when a complex PM task should run as parallel specialized agents instead of one linear process.
+- [`ai-evaluation-plan`](ai-evaluation-plan.zip): Plan evals for an AI feature: find real failure modes, turn each into a pass/fail check, and gate releases on them. Use before shipping or changing a prompt, model, or retrieval setup.
 - [`ai-shaped-readiness-advisor`](ai-shaped-readiness-advisor.zip): Assess whether your product work is AI-first or AI-shaped. Use when evaluating AI maturity and choosing the next team capability to build.
 - [`context-engineering-advisor`](context-engineering-advisor.zip): Diagnose context stuffing vs. context engineering. Use when an AI workflow feels bloated, brittle, or hard to steer reliably.
 

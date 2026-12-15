@@ -142,6 +142,7 @@ Prioritization and roadmaps
 Work with AI agents: orchestration, context engineering, readiness
 
 - `agent-orchestration-advisor` - Design multi-agent AI workflows with clear boundaries, handoffs, and monitoring. Use when a complex PM task should run as parallel specialized agents instead of one linear process.
+- `ai-evaluation-plan` - Plan evals for an AI feature: find real failure modes, turn each into a pass/fail check, and gate releases on them. Use before shipping or changing a prompt, model, or retrieval setup.
 - `ai-shaped-readiness-advisor` - Assess whether your product work is AI-first or AI-shaped. Use when evaluating AI maturity and choosing the next team capability to build.
 - `context-engineering-advisor` - Diagnose context stuffing vs. context engineering. Use when an AI workflow feels bloated, brittle, or hard to steer reliably.
 
